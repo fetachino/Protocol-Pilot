@@ -1,0 +1,38 @@
+# Secrets and local env files. Never commit real keys.
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+backend/.coverage
+backend/coverage.json
+backend/storage/
+backend/data/eval/eval.db*
+
+# Node and Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/.open-next/
+frontend/coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local tools and raw recording files
+demo/raw/
+demo/audio/*.wav
+.DS_Store
+Thumbs.db
+
+# Local logs
+*.log
+logs/
