@@ -52,6 +52,39 @@ jobs:
           name: backend-coverage
           path: backend/coverage.xml
 
+  postgres:
+    name: Postgres + pgvector tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: protocolpilot
+          POSTGRES_PASSWORD: protocolpilot
+          POSTGRES_DB: protocolpilot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U protocolpilot -d protocolpilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install and run the full suite on PostgreSQL
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql+psycopg://protocolpilot:protocolpilot@localhost:5432/protocolpilot
+          APP_ENV: test
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -q
+
   frontend:
     name: Frontend tests and build
     runs-on: ubuntu-latest
@@ -75,3 +108,97 @@ jobs:
           npm run lint --if-present
           npm run test --if-present
           npm run build
+
+  evaluation:
+    name: Evaluation accuracy gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend dependencies
+        working-directory: backend
+        run: python -m pip install -r requirements.txt
+      - name: Run labeled synthetic evaluation
+        working-directory: backend
+        env:
+          DATABASE_URL: sqlite:///./storage/eval-ci.db
+          APP_ENV: test
+        run: python scripts/run_eval.py --no-tests
+      - name: Check accuracy thresholds
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("docs/eval_results.json").read_text(encoding="utf-8"))
+          checks = {
+              "eligibility accuracy": report["eligibility"]["accuracy"],
+              "citation accuracy": report["citation"]["accuracy"],
+              "visit accuracy": report["visits"]["accuracy"],
+              "amendment F1": report["amendments"]["f1"],
+          }
+          for name, value in checks.items():
+              print(f"{name}: {value:.1%}")
+              if value < 0.95:
+                  raise SystemExit(f"{name} is below the 95% gate: {value}")
+          if report["citation"].get("rules_checked", 0) == 0:
+              raise SystemExit("No rules were checked for citations.")
+          print(f"cost per document: ${report['cost']['per_document_usd']:.4f}")
+          print(f"median latency: {report['latency_ms']['median']:.1f} ms")
+          PY
+      - name: Upload evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-report
+          path: |
+            docs/EVALUATION.md
+            docs/eval_results.json
+
+  e2e:
+    name: Browser smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend, Playwright, and frontend
+        run: |
+          python -m pip install -r backend/requirements.txt playwright
+          python -m playwright install --with-deps chromium
+          cd frontend
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Start API and static frontend
+        working-directory: backend
+        env:
+          DATABASE_URL: sqlite:///./storage/e2e.db
+          APP_ENV: test
+        run: |
+          mkdir -p storage
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/api.log 2>&1 &
+          python -m http.server 3000 --bind 127.0.0.1 --directory ../frontend/out > /tmp/web.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/health
+      - name: Run browser smoke test
+        run: python demo/ui_smoke.py
+      - name: Upload smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-screenshots
+          path: demo/raw/screens/
+          if-no-files-found: ignore

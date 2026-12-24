@@ -408,14 +408,26 @@ export default function AboutPage() {
                       Test pass rate
                       <br />
                       <small className="muted">
-                        {tests?.passed ?? 0} of {tests?.total ?? 0} executed tests, {tests?.skipped ?? 0} PostgreSQL-only skipped locally, {tests?.failed ?? 0} failed
+                        {tests?.passed ?? 0} of {tests?.total ?? 0} executed tests
+                        {tests?.backend
+                          ? ` · backend ${tests.backend.passed ?? 0}/${tests.backend.total ?? 0}`
+                          : ""}
+                        {tests?.frontend
+                          ? ` · frontend ${tests.frontend.passed ?? 0}/${tests.frontend.total ?? 0}`
+                          : ""}
+                        {tests?.skipped ? ` · ${tests.skipped} skipped locally` : ""}
+                        {tests?.failed ? ` · ${tests.failed} failed` : ""}
                       </small>
                     </td>
                     <td>{formatPercent(tests?.pass_rate, 1)}</td>
                   </tr>
                   <tr>
-                    <td>Test coverage</td>
-                    <td>{tests?.coverage_percent !== undefined ? `${tests.coverage_percent.toFixed(1)}%` : "n/a"}</td>
+                    <td>
+                      Backend test coverage
+                      <br />
+                      <small className="muted">{tests?.coverage_scope ?? "pytest-cov"}</small>
+                    </td>
+                    <td>{formatPercent(tests?.coverage ?? tests?.coverage_percent, 1)}</td>
                   </tr>
                   <tr>
                     <td>Median pipeline latency (per document)</td>

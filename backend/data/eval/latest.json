@@ -1,0 +1,607 @@
+{
+  "generated_at": "2026-12-24T00:48:28.487388Z",
+  "dataset": {
+    "documents": 8,
+    "base_protocols": 4,
+    "amendments": 4,
+    "patients": 12,
+    "protocol_numbers": [
+      "HT-301",
+      "HT-402",
+      "HT-501",
+      "HT-601"
+    ]
+  },
+  "eligibility": {
+    "true_positive": 92,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  },
+  "citation": {
+    "accuracy": 1.0,
+    "correct": 224,
+    "rules_checked": 224
+  },
+  "visits": {
+    "true_positive": 48,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  },
+  "amendments": {
+    "true_positive": 30,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "exact_match_accuracy": 1.0,
+    "amendments_checked": 4
+  },
+  "changes": [
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "endpoint",
+      "title": "EP1 primary endpoint changed",
+      "old_text": "Change from baseline in HbA1c at Week 24.",
+      "new_text": "Change from baseline in HbA1c at Week 24 compared with placebo.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium",
+      "confidence": 0.96
+    },
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "inclusion",
+      "title": "I1 inclusion criterion changed",
+      "old_text": "Age 18 years or older at the time of informed consent.",
+      "new_text": "Age 21 years or older at the time of informed consent.",
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "inclusion",
+      "title": "I4 inclusion criterion changed",
+      "old_text": "Estimated glomerular filtration rate (eGFR) of at least 45 mL/min/1.73 m2.",
+      "new_text": "Estimated glomerular filtration rate (eGFR) of at least 50 mL/min/1.73 m2.",
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "inclusion",
+      "title": "I8 inclusion criterion changed",
+      "old_text": "Investigator believes the participant is likely to adhere to the study schedule.",
+      "new_text": "Investigator believes the participant is likely to adhere to the study schedule and visit plan.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "high",
+      "confidence": 0.6
+    },
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "change_type": "added",
+      "rule_type": "exclusion",
+      "title": "E7 exclusion criterion added",
+      "old_text": "",
+      "new_text": "Known history of medullary thyroid carcinoma.",
+      "fields_changed": [],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "visit",
+      "title": "V4 visit changed",
+      "old_text": "Visit 4 \u2014 Week 12 Follow-up (Day 84 \u00b1 5): Vital signs; HbA1c; Lipid panel; Adherence check.",
+      "new_text": "Visit 4 \u2014 Week 12 Follow-up (Day 84 \u00b1 7): Vital signs; HbA1c; Lipid panel; Adherence check.",
+      "fields_changed": [
+        "timing"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "change_type": "added",
+      "rule_type": "safety",
+      "title": "S5 safety rule added",
+      "old_text": "",
+      "new_text": "Report any suspected pancreatitis event to the sponsor within 24 hours.",
+      "fields_changed": [],
+      "significance": "high",
+      "confidence": 0.94
+    },
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "data",
+      "title": "D1 data rule changed",
+      "old_text": "Enter all visit data in the electronic data capture system within 3 business days of the visit.",
+      "new_text": "Enter all visit data in the electronic data capture system within 2 business days of the visit.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium",
+      "confidence": 0.93
+    },
+    {
+      "file": "HT-402_v2.0_amendment.pdf",
+      "change_type": "added",
+      "rule_type": "endpoint",
+      "title": "EP4 secondary endpoint added",
+      "old_text": "",
+      "new_text": "Change from baseline in 6-minute walk distance at Week 26.",
+      "fields_changed": [],
+      "significance": "medium",
+      "confidence": 0.96
+    },
+    {
+      "file": "HT-402_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "inclusion",
+      "title": "I4 inclusion criterion changed",
+      "old_text": "Estimated glomerular filtration rate (eGFR) of at least 30 mL/min/1.73 m2.",
+      "new_text": "Estimated glomerular filtration rate (eGFR) of at least 45 mL/min/1.73 m2.",
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-402_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "inclusion",
+      "title": "I5 inclusion criterion changed",
+      "old_text": "Stable dose of a beta-blocker for at least 4 weeks before screening.",
+      "new_text": "Stable dose of a beta-blocker for at least 6 weeks before screening.",
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-402_v2.0_amendment.pdf",
+      "change_type": "added",
+      "rule_type": "exclusion",
+      "title": "E5 exclusion criterion added",
+      "old_text": "",
+      "new_text": "Known history of severe aortic stenosis.",
+      "fields_changed": [],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-402_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "visit",
+      "title": "V5 visit changed",
+      "old_text": "Visit 5 \u2014 Week 26 Follow-up (Day 182 \u00b1 7): Kansas City Cardiomyopathy Questionnaire; Vital signs; Safety labs.",
+      "new_text": "Visit 5 \u2014 Week 26 Follow-up (Day 182 \u00b1 10): Kansas City Cardiomyopathy Questionnaire; Vital signs; Safety labs.",
+      "fields_changed": [
+        "timing"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-402_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "safety",
+      "title": "S3 safety rule changed",
+      "old_text": "Check serum potassium within 7 days after any dose increase.",
+      "new_text": "Check serum potassium within 3 days after any dose increase.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "high",
+      "confidence": 0.94
+    },
+    {
+      "file": "HT-402_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "data",
+      "title": "D1 data rule changed",
+      "old_text": "Enter all visit data in the electronic data capture system within 3 business days of the visit.",
+      "new_text": "Enter all visit data in the electronic data capture system within 2 business days of the visit.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium",
+      "confidence": 0.93
+    },
+    {
+      "file": "HT-501_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "endpoint",
+      "title": "EP3 secondary endpoint changed",
+      "old_text": "Duration of response through Week 52.",
+      "new_text": "Duration of response through Week 104.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium",
+      "confidence": 0.96
+    },
+    {
+      "file": "HT-501_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "inclusion",
+      "title": "I3 inclusion criterion changed",
+      "old_text": "Eastern Cooperative Oncology Group (ECOG) performance status score of 1 or less.",
+      "new_text": "Eastern Cooperative Oncology Group (ECOG) performance status score of 0 or less.",
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-501_v2.0_amendment.pdf",
+      "change_type": "added",
+      "rule_type": "exclusion",
+      "title": "E5 exclusion criterion added",
+      "old_text": "",
+      "new_text": "Known history of interstitial lung disease.",
+      "fields_changed": [],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-501_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "visit",
+      "title": "V3 visit changed",
+      "old_text": "Visit 3 \u2014 Cycle 1 Day 15 (Day 15 \u00b1 3): Vital signs; Safety labs; Adverse event review.",
+      "new_text": "Visit 3 \u2014 Cycle 1 Day 15 (Day 15 \u00b1 5): Vital signs; Safety labs; Adverse event review.",
+      "fields_changed": [
+        "timing"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-501_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "safety",
+      "title": "S2 safety rule changed",
+      "old_text": "Hold study drug if absolute neutrophil count falls below 1.0 x 10^9/L.",
+      "new_text": "Hold study drug if absolute neutrophil count falls below 1.5 x 10^9/L.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "high",
+      "confidence": 0.94
+    },
+    {
+      "file": "HT-501_v2.0_amendment.pdf",
+      "change_type": "added",
+      "rule_type": "safety",
+      "title": "S5 safety rule added",
+      "old_text": "",
+      "new_text": "Hold study drug if total bilirubin exceeds 2 times the upper limit of normal.",
+      "fields_changed": [],
+      "significance": "high",
+      "confidence": 0.94
+    },
+    {
+      "file": "HT-501_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "data",
+      "title": "D2 data rule changed",
+      "old_text": "Report any dose-limiting toxicity to the medical monitor within 24 hours.",
+      "new_text": "Report any dose-limiting toxicity to the medical monitor within 12 hours.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium",
+      "confidence": 0.93
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "endpoint",
+      "title": "EP1 primary endpoint changed",
+      "old_text": "Annual rate of moderate or severe COPD exacerbations through Week 52.",
+      "new_text": "Annual rate of moderate or severe COPD exacerbations through Week 52 compared with placebo.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium",
+      "confidence": 0.96
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "inclusion",
+      "title": "I1 inclusion criterion changed",
+      "old_text": "Age 40 years or older at the time of informed consent.",
+      "new_text": "Age 45 years or older at the time of informed consent.",
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "inclusion",
+      "title": "I3 inclusion criterion changed",
+      "old_text": "Post-bronchodilator FEV1 percent predicted between 30% and 70% at screening.",
+      "new_text": "Post-bronchodilator FEV1 percent predicted between 35% and 70% at screening.",
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "change_type": "added",
+      "rule_type": "exclusion",
+      "title": "E6 exclusion criterion added",
+      "old_text": "",
+      "new_text": "Known alpha-1 antitrypsin deficiency.",
+      "fields_changed": [],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "visit",
+      "title": "V4 visit changed",
+      "old_text": "Visit 4 \u2014 Week 13 Follow-up (Day 91 \u00b1 5): Spirometry; Vital signs; Adverse event review.",
+      "new_text": "Visit 4 \u2014 Week 13 Follow-up (Day 91 \u00b1 7): Spirometry; Vital signs; Adverse event review.",
+      "fields_changed": [
+        "timing"
+      ],
+      "significance": "high",
+      "confidence": 0.95
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "safety",
+      "title": "S2 safety rule changed",
+      "old_text": "Hold study drug if a COPD exacerbation requires hospitalization.",
+      "new_text": "Hold study drug if a COPD exacerbation requires hospitalization or an emergency room visit.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "high",
+      "confidence": 0.94
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "change_type": "added",
+      "rule_type": "safety",
+      "title": "S5 safety rule added",
+      "old_text": "",
+      "new_text": "Report any suspected pneumonia event to the sponsor within 24 hours.",
+      "fields_changed": [],
+      "significance": "high",
+      "confidence": 0.94
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "change_type": "changed",
+      "rule_type": "data",
+      "title": "D1 data rule changed",
+      "old_text": "Enter all visit data in the electronic data capture system within 3 business days of the visit.",
+      "new_text": "Enter all visit data in the electronic data capture system within 2 business days of the visit.",
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium",
+      "confidence": 0.93
+    }
+  ],
+  "latency_ms": {
+    "median": 114.33,
+    "p95": 124.25,
+    "mean": 104.37
+  },
+  "cost": {
+    "total_usd": 0.0,
+    "per_document_usd": 0.0,
+    "mode": "offline deterministic (no paid LLM calls)"
+  },
+  "tests": {
+    "passed": 59,
+    "failed": 0,
+    "skipped": 2,
+    "total": 59,
+    "pass_rate": 1.0,
+    "coverage": 0.9239,
+    "coverage_scope": "Backend Python app, measured by pytest-cov.",
+    "backend": {
+      "passed": 42,
+      "failed": 0,
+      "skipped": 2,
+      "total": 42,
+      "pass_rate": 1.0,
+      "coverage": 0.9239,
+      "note": "pytest with pytest-cov on the backend test suite. Skipped tests are PostgreSQL and pgvector checks that run in the CI Postgres job."
+    },
+    "frontend": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "total": 17,
+      "pass_rate": 1.0,
+      "suites": 10,
+      "note": "Vitest + Testing Library on the frontend."
+    },
+    "note": "Combined backend pytest and frontend Vitest suites."
+  },
+  "per_document": [
+    {
+      "file": "HT-301_v1.0.pdf",
+      "protocol_number": "HT-301",
+      "kind": "base",
+      "rules": 30,
+      "ingestion_ms": 114.33,
+      "extraction_ms": 1.73,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "protocol_number": "HT-301",
+      "kind": "amendment",
+      "rules": 32,
+      "ingestion_ms": 71.15,
+      "extraction_ms": 1.15,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "changes": {
+        "expected": 8,
+        "detected": 8,
+        "exact_match": true
+      }
+    },
+    {
+      "file": "HT-402_v1.0.pdf",
+      "protocol_number": "HT-402",
+      "kind": "base",
+      "rules": 26,
+      "ingestion_ms": 77.78,
+      "extraction_ms": 1.25,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "file": "HT-402_v2.0_amendment.pdf",
+      "protocol_number": "HT-402",
+      "kind": "amendment",
+      "rules": 28,
+      "ingestion_ms": 124.25,
+      "extraction_ms": 2.05,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "changes": {
+        "expected": 7,
+        "detected": 7,
+        "exact_match": true
+      }
+    },
+    {
+      "file": "HT-501_v1.0.pdf",
+      "protocol_number": "HT-501",
+      "kind": "base",
+      "rules": 26,
+      "ingestion_ms": 115.96,
+      "extraction_ms": 1.86,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "file": "HT-501_v2.0_amendment.pdf",
+      "protocol_number": "HT-501",
+      "kind": "amendment",
+      "rules": 28,
+      "ingestion_ms": 111.15,
+      "extraction_ms": 1.99,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "changes": {
+        "expected": 7,
+        "detected": 7,
+        "exact_match": true
+      }
+    },
+    {
+      "file": "HT-601_v1.0.pdf",
+      "protocol_number": "HT-601",
+      "kind": "base",
+      "rules": 26,
+      "ingestion_ms": 104.94,
+      "extraction_ms": 1.95,
+      "tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "protocol_number": "HT-601",
+      "kind": "amendment",
+      "rules": 28,
+      "ingestion_ms": 115.43,
+      "extraction_ms": 2.1,
+      "tokens": 0,
+      "cost_usd": 0.0,
+      "changes": {
+        "expected": 8,
+        "detected": 8,
+        "exact_match": true
+      }
+    }
+  ],
+  "amendments_detail": [
+    {
+      "file": "HT-301_v2.0_amendment.pdf",
+      "protocol_number": "HT-301",
+      "expected": 8,
+      "detected": 8,
+      "true_positive": 8,
+      "false_positive": 0,
+      "false_negative": 0,
+      "exact_match": true
+    },
+    {
+      "file": "HT-402_v2.0_amendment.pdf",
+      "protocol_number": "HT-402",
+      "expected": 7,
+      "detected": 7,
+      "true_positive": 7,
+      "false_positive": 0,
+      "false_negative": 0,
+      "exact_match": true
+    },
+    {
+      "file": "HT-501_v2.0_amendment.pdf",
+      "protocol_number": "HT-501",
+      "expected": 7,
+      "detected": 7,
+      "true_positive": 7,
+      "false_positive": 0,
+      "false_negative": 0,
+      "exact_match": true
+    },
+    {
+      "file": "HT-601_v2.0_amendment.pdf",
+      "protocol_number": "HT-601",
+      "expected": 8,
+      "detected": 8,
+      "true_positive": 8,
+      "false_positive": 0,
+      "false_negative": 0,
+      "exact_match": true
+    }
+  ]
+}
