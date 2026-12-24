@@ -24,6 +24,7 @@ if not EXTERNAL_PG:
 os.environ["AUTO_SEED"] = "false"
 os.environ["APP_ENV"] = "test"
 os.environ["LLM_PROVIDER"] = "offline"
+os.environ["RATE_LIMIT_PER_MINUTE"] = "100000"
 os.environ.pop("REDIS_URL", None)
 os.environ["PYTHONIOENCODING"] = "utf-8"
 
@@ -43,14 +44,34 @@ def pdf_bytes(filename: str) -> bytes:
     return (DATA_DIR / "protocols" / filename).read_bytes()
 
 
+TOKENS: dict[str, str] = {}
+
+
 @pytest.fixture(scope="session")
 def client():
-    """Start the app once and clear old rows."""
+    """Start the app once, clear old rows, and sign in as the demo coordinator."""
     init_db()
     with SessionLocal() as db:
         reset_all_data(db)
     with TestClient(app) as test_client:
+        coordinator = test_client.post("/api/auth/login", json={"user_key": "coordinator"}).json()["token"]
+        reviewer = test_client.post("/api/auth/login", json={"user_key": "reviewer"}).json()["token"]
+        TOKENS["coordinator"] = coordinator
+        TOKENS["reviewer"] = reviewer
+        test_client.headers.update({"Authorization": f"Bearer {coordinator}"})
         yield test_client
+
+
+@pytest.fixture
+def coordinator_headers():
+    """Auth header for the demo study coordinator."""
+    return {"Authorization": f"Bearer {TOKENS['coordinator']}"}
+
+
+@pytest.fixture
+def reviewer_headers():
+    """Auth header for the demo principal reviewer."""
+    return {"Authorization": f"Bearer {TOKENS['reviewer']}"}
 
 
 @pytest.fixture(scope="session", autouse=True)

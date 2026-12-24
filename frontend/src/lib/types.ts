@@ -1,5 +1,17 @@
 // Shared API types. They match docs/API.md and the FastAPI serializers.
 
+export interface DemoUser {
+  key: string;
+  name: string;
+  role: "coordinator" | "reviewer" | string;
+  title: string;
+}
+
+export interface AuthSession {
+  token: string;
+  user: DemoUser;
+}
+
 export type RuleType = "inclusion" | "exclusion" | "visit" | "endpoint" | "safety" | "data";
 
 export type ScreeningStatus = "eligible" | "ineligible" | "needs_review" | "not_screened";
@@ -363,6 +375,8 @@ export interface HealthPayload {
   queue: string;
   llm_provider: string;
   vector_store: string;
+  auth?: string;
+  ocr?: string;
 }
 
 export interface AskResponse {

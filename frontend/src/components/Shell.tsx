@@ -4,8 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { getHealth, getApiSource, subscribeApiSource, type ApiSource } from "@/lib/api";
+import {
+  getApiSource,
+  getCurrentUser,
+  getDemoUsers,
+  getHealth,
+  getStoredToken,
+  loginDemoUser,
+  signOutDemoUser,
+  subscribeApiSource,
+  type ApiSource,
+} from "@/lib/api";
 import { REPO_URL } from "@/lib/agents";
+import type { DemoUser } from "@/lib/types";
 
 import Logo from "./Logo";
 
@@ -23,6 +34,9 @@ function isActivePath(pathname: string, href: string): boolean {
 export default function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
   const [source, setSource] = useState<ApiSource | null>(() => getApiSource());
+  const [demoUsers, setDemoUsers] = useState<DemoUser[]>([]);
+  const [demoUser, setDemoUser] = useState<DemoUser | null>(null);
+  const [switching, setSwitching] = useState(false);
 
   useEffect(() => {
     const unsubscribe = subscribeApiSource(setSource);
@@ -38,6 +52,56 @@ export default function Shell({ children }: { children: ReactNode }) {
       window.removeEventListener("pp-api-source", onSource);
     };
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function startDemoSession() {
+      try {
+        const payload = await getDemoUsers();
+        if (cancelled) return;
+        setDemoUsers(payload.demo_accounts);
+        let active: DemoUser | null = null;
+        if (getStoredToken()) {
+          try {
+            const me = await getCurrentUser();
+            active = me.user;
+          } catch {
+            signOutDemoUser();
+          }
+        }
+        if (!active) {
+          const fallback = payload.demo_accounts.find((account) => account.key === "coordinator") ?? payload.demo_accounts[0];
+          if (fallback) {
+            const session = await loginDemoUser(fallback.key);
+            active = session.user;
+          }
+        }
+        if (!cancelled) setDemoUser(active);
+      } catch {
+        if (!cancelled) {
+          setDemoUsers([]);
+          setDemoUser(null);
+        }
+      }
+    }
+    startDemoSession();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function switchDemoUser(event: React.ChangeEvent<HTMLSelectElement>) {
+    const key = event.target.value;
+    setSwitching(true);
+    try {
+      const session = await loginDemoUser(key);
+      setDemoUser(session.user);
+    } catch {
+      // Keep the old session if the API call fails.
+    } finally {
+      setSwitching(false);
+    }
+  }
 
   const statusLabel =
     source === "live" ? "Live API connected" : source === "snapshot" ? "Snapshot mode" : "Checking API";
@@ -74,6 +138,35 @@ export default function Shell({ children }: { children: ReactNode }) {
             );
           })}
         </nav>
+
+        {demoUsers.length > 0 ? (
+          <div className="session-card">
+            <label className="side-label" htmlFor="demo-user-select">
+              Demo session
+            </label>
+            <select
+              id="demo-user-select"
+              className="session-select"
+              value={demoUser?.key ?? ""}
+              onChange={switchDemoUser}
+              disabled={switching}
+            >
+              {!demoUser ? <option value="">Signing in…</option> : null}
+              {demoUsers.map((account) => (
+                <option key={account.key} value={account.key}>
+                  {account.title} · {account.name}
+                </option>
+              ))}
+            </select>
+            <span className="session-note">
+              {demoUser
+                ? demoUser.role === "reviewer"
+                  ? "Can resolve clinical reviews."
+                  : "Can upload, screen, and edit checklists."
+                : "Starting demo session…"}
+            </span>
+          </div>
+        ) : null}
 
         <div className="sidebar-stamp" aria-hidden="true">
           <span>Synthetic data only</span>

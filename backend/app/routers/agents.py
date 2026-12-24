@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from ..agents.roster import AGENTS
 from ..agents.service import run_agent_huddle
+from ..auth import require_role
 from ..db import get_db
 from ..models import AgentRun, Protocol
 from ..services.serializers import get_active_version, serialize_run_with_messages
@@ -38,7 +39,11 @@ def get_protocol_agents(protocol_id: int, db: Session = Depends(get_db)) -> dict
 
 
 @router.post("/protocols/{protocol_id}/agents/run", status_code=201)
-def run_agents(protocol_id: int, db: Session = Depends(get_db)) -> dict:
+def run_agents(
+    protocol_id: int,
+    db: Session = Depends(get_db),
+    _user: dict = Depends(require_role("coordinator")),
+) -> dict:
     protocol = db.get(Protocol, protocol_id)
     if protocol is None:
         raise HTTPException(status_code=404, detail="Protocol not found.")

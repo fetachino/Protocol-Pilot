@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:59:05.241760Z",
+  "generated_at": "2026-12-24T18:36:18.996048Z",
   "dashboard": {
     "stats": {
       "protocols": 4,
@@ -22,7 +22,7 @@
         "description": "A randomized, double-blind study of Bronchiva in adults with moderate to severe chronic obstructive",
         "active_version_id": 8,
         "version_label": "2.0 Amendment 1",
-        "created_at": "2026-12-24T01:59:04.593987Z",
+        "created_at": "2026-12-24T18:36:18.460537Z",
         "counts": {
           "rules_total": 28,
           "eligibility": 11,
@@ -55,7 +55,7 @@
         "description": "An open-label study of OncoRise in adults with advanced solid tumors to assess safety and early",
         "active_version_id": 6,
         "version_label": "2.0 Amendment 1",
-        "created_at": "2026-12-24T01:59:04.302576Z",
+        "created_at": "2026-12-24T18:36:18.213857Z",
         "counts": {
           "rules_total": 28,
           "eligibility": 11,
@@ -88,7 +88,7 @@
         "description": "A randomized, placebo-controlled study of Cardiavex in adults with heart failure and reduced ejection",
         "active_version_id": 4,
         "version_label": "2.0 Amendment 1",
-        "created_at": "2026-12-24T01:59:03.990707Z",
+        "created_at": "2026-12-24T18:36:17.960531Z",
         "counts": {
           "rules_total": 28,
           "eligibility": 11,
@@ -121,7 +121,7 @@
         "description": "A randomized, double-blind, placebo-controlled study of GLX-301 in adults with type 2 diabetes over 24",
         "active_version_id": 2,
         "version_label": "2.0 Amendment 1",
-        "created_at": "2026-12-24T01:59:03.575103Z",
+        "created_at": "2026-12-24T18:36:17.630533Z",
         "counts": {
           "rules_total": 32,
           "eligibility": 15,
@@ -302,7 +302,7 @@
         },
         "citations": [],
         "confidence": 0.93,
-        "created_at": "2026-12-24T01:59:04.784912Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       },
       {
         "id": 50,
@@ -336,7 +336,7 @@
         },
         "citations": [],
         "confidence": 0.94,
-        "created_at": "2026-12-24T01:59:04.784912Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       },
       {
         "id": 51,
@@ -392,7 +392,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.784912Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       },
       {
         "id": 52,
@@ -419,7 +419,7 @@
         },
         "citations": [],
         "confidence": 0.92,
-        "created_at": "2026-12-24T01:59:04.784912Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       },
       {
         "id": 53,
@@ -447,7 +447,7 @@
           }
         ],
         "confidence": 0.92,
-        "created_at": "2026-12-24T01:59:04.784912Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       },
       {
         "id": 54,
@@ -477,7 +477,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.784912Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       }
     ],
     "latest_run": {
@@ -486,9 +486,9 @@
       "version_id": 8,
       "run_type": "protocol_huddle",
       "status": "completed",
-      "started_at": "2026-12-24T01:59:04.783906Z",
-      "finished_at": "2026-12-24T01:59:04.782640Z",
-      "latency_ms": 10.16,
+      "started_at": "2026-12-24T18:36:18.616070Z",
+      "finished_at": "2026-12-24T18:36:18.616070Z",
+      "latency_ms": 7.76,
       "tokens": 0,
       "cost_usd": 0.0,
       "summary": "All six agents approved: every rule has a valid citation and no low confidence items were found.",
@@ -599,7 +599,7 @@
           },
           "citations": [],
           "confidence": 0.93,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 50,
@@ -633,7 +633,7 @@
           },
           "citations": [],
           "confidence": 0.94,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 51,
@@ -689,7 +689,7 @@
             }
           ],
           "confidence": 0.96,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 52,
@@ -716,7 +716,7 @@
           },
           "citations": [],
           "confidence": 0.92,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 53,
@@ -744,7 +744,7 @@
             }
           ],
           "confidence": 0.92,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 54,
@@ -774,7 +774,7 @@
             }
           ],
           "confidence": 0.96,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         }
       ]
     },
@@ -786,10 +786,10 @@
       "amendment_change_f1": 1.0,
       "amendment_exact_match": 1.0,
       "test_pass_rate": 1.0,
-      "test_coverage": 0.9248,
+      "test_coverage": 0.9429,
       "cost_per_document_usd": 0.0,
-      "median_latency_ms": 143.1,
-      "generated_at": "2026-12-24T01:57:29.119713Z"
+      "median_latency_ms": 120.36,
+      "generated_at": "2026-12-24T18:34:27.785974Z"
     },
     "video_url": "demo/protocolpilot-demo.mp4"
   },
@@ -800,7 +800,9 @@
     "database": "sqlite",
     "queue": "inline",
     "llm_provider": "offline",
-    "vector_store": "sqlite-cosine"
+    "vector_store": "sqlite-cosine",
+    "auth": "demo roles + signed token",
+    "ocr": "tesseract"
   },
   "agents": {
     "agents": [
@@ -859,9 +861,9 @@
       "version_id": 8,
       "run_type": "protocol_huddle",
       "status": "completed",
-      "started_at": "2026-12-24T01:59:04.783906Z",
-      "finished_at": "2026-12-24T01:59:04.782640Z",
-      "latency_ms": 10.16,
+      "started_at": "2026-12-24T18:36:18.616070Z",
+      "finished_at": "2026-12-24T18:36:18.616070Z",
+      "latency_ms": 7.76,
       "tokens": 0,
       "cost_usd": 0.0,
       "summary": "All six agents approved: every rule has a valid citation and no low confidence items were found.",
@@ -972,7 +974,7 @@
           },
           "citations": [],
           "confidence": 0.93,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 50,
@@ -1006,7 +1008,7 @@
           },
           "citations": [],
           "confidence": 0.94,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 51,
@@ -1062,7 +1064,7 @@
             }
           ],
           "confidence": 0.96,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 52,
@@ -1089,7 +1091,7 @@
           },
           "citations": [],
           "confidence": 0.92,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 53,
@@ -1117,7 +1119,7 @@
             }
           ],
           "confidence": 0.92,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         },
         {
           "id": 54,
@@ -1147,7 +1149,7 @@
             }
           ],
           "confidence": 0.96,
-          "created_at": "2026-12-24T01:59:04.784912Z"
+          "created_at": "2026-12-24T18:36:18.616070Z"
         }
       ]
     }
@@ -1156,8 +1158,8 @@
     "documents_processed": 8,
     "total_rules": 224,
     "citation_coverage": 1.0,
-    "median_pipeline_latency_ms": 131.55,
-    "p95_pipeline_latency_ms": 190.23,
+    "median_pipeline_latency_ms": 107.47,
+    "p95_pipeline_latency_ms": 165.1,
     "cost_per_document_usd": 0.0,
     "total_tokens": 0,
     "total_cost_usd": 0.0,
@@ -1169,14 +1171,14 @@
       "amendment_change_f1": 1.0,
       "amendment_exact_match": 1.0,
       "test_pass_rate": 1.0,
-      "test_coverage": 0.9248,
+      "test_coverage": 0.9429,
       "cost_per_document_usd": 0.0,
-      "median_latency_ms": 143.1,
-      "generated_at": "2026-12-24T01:57:29.119713Z"
+      "median_latency_ms": 120.36,
+      "generated_at": "2026-12-24T18:34:27.785974Z"
     }
   },
   "evaluation": {
-    "generated_at": "2026-12-24T01:57:29.119713Z",
+    "generated_at": "2026-12-24T18:34:27.785974Z",
     "dataset": {
       "documents": 8,
       "base_protocols": 4,
@@ -1600,9 +1602,9 @@
       }
     ],
     "latency_ms": {
-      "median": 143.1,
-      "p95": 243.66,
-      "mean": 156.13
+      "median": 120.36,
+      "p95": 190.48,
+      "mean": 133.42
     },
     "cost": {
       "total_usd": 0.0,
@@ -1610,20 +1612,20 @@
       "mode": "offline deterministic (no paid LLM calls)"
     },
     "tests": {
-      "passed": 63,
+      "passed": 78,
       "failed": 0,
       "skipped": 2,
-      "total": 63,
+      "total": 78,
       "pass_rate": 1.0,
-      "coverage": 0.9248,
+      "coverage": 0.9429,
       "coverage_scope": "Backend Python app, measured by pytest-cov.",
       "backend": {
-        "passed": 46,
+        "passed": 61,
         "failed": 0,
         "skipped": 2,
-        "total": 46,
+        "total": 61,
         "pass_rate": 1.0,
-        "coverage": 0.9248,
+        "coverage": 0.9429,
         "note": "pytest with pytest-cov on the backend test suite. Skipped tests are PostgreSQL and pgvector checks that run in the CI Postgres job."
       },
       "frontend": {
@@ -1643,8 +1645,8 @@
         "protocol_number": "HT-301",
         "kind": "base",
         "rules": 30,
-        "ingestion_ms": 243.66,
-        "extraction_ms": 3.67,
+        "ingestion_ms": 190.48,
+        "extraction_ms": 3.51,
         "tokens": 0,
         "cost_usd": 0.0
       },
@@ -1653,8 +1655,8 @@
         "protocol_number": "HT-301",
         "kind": "amendment",
         "rules": 32,
-        "ingestion_ms": 158.26,
-        "extraction_ms": 2.41,
+        "ingestion_ms": 142.31,
+        "extraction_ms": 2.39,
         "tokens": 0,
         "cost_usd": 0.0,
         "changes": {
@@ -1668,8 +1670,8 @@
         "protocol_number": "HT-402",
         "kind": "base",
         "rules": 26,
-        "ingestion_ms": 133.2,
-        "extraction_ms": 2.11,
+        "ingestion_ms": 177.74,
+        "extraction_ms": 2.09,
         "tokens": 0,
         "cost_usd": 0.0
       },
@@ -1678,8 +1680,8 @@
         "protocol_number": "HT-402",
         "kind": "amendment",
         "rules": 28,
-        "ingestion_ms": 182.4,
-        "extraction_ms": 3.78,
+        "ingestion_ms": 116.45,
+        "extraction_ms": 2.21,
         "tokens": 0,
         "cost_usd": 0.0,
         "changes": {
@@ -1693,8 +1695,8 @@
         "protocol_number": "HT-501",
         "kind": "base",
         "rules": 26,
-        "ingestion_ms": 127.94,
-        "extraction_ms": 2.08,
+        "ingestion_ms": 102.47,
+        "extraction_ms": 1.96,
         "tokens": 0,
         "cost_usd": 0.0
       },
@@ -1703,8 +1705,8 @@
         "protocol_number": "HT-501",
         "kind": "amendment",
         "rules": 28,
-        "ingestion_ms": 127.92,
-        "extraction_ms": 2.35,
+        "ingestion_ms": 113.75,
+        "extraction_ms": 2.06,
         "tokens": 0,
         "cost_usd": 0.0,
         "changes": {
@@ -1718,8 +1720,8 @@
         "protocol_number": "HT-601",
         "kind": "base",
         "rules": 26,
-        "ingestion_ms": 132.55,
-        "extraction_ms": 2.05,
+        "ingestion_ms": 103.78,
+        "extraction_ms": 2.04,
         "tokens": 0,
         "cost_usd": 0.0
       },
@@ -1728,8 +1730,8 @@
         "protocol_number": "HT-601",
         "kind": "amendment",
         "rules": 28,
-        "ingestion_ms": 143.1,
-        "extraction_ms": 2.19,
+        "ingestion_ms": 120.36,
+        "extraction_ms": 2.17,
         "tokens": 0,
         "cost_usd": 0.0,
         "changes": {
@@ -1793,7 +1795,7 @@
       "description": "A randomized, double-blind study of Bronchiva in adults with moderate to severe chronic obstructive",
       "active_version_id": 8,
       "version_label": "2.0 Amendment 1",
-      "created_at": "2026-12-24T01:59:04.593987Z",
+      "created_at": "2026-12-24T18:36:18.460537Z",
       "counts": {
         "rules_total": 28,
         "eligibility": 11,
@@ -1826,7 +1828,7 @@
       "description": "An open-label study of OncoRise in adults with advanced solid tumors to assess safety and early",
       "active_version_id": 6,
       "version_label": "2.0 Amendment 1",
-      "created_at": "2026-12-24T01:59:04.302576Z",
+      "created_at": "2026-12-24T18:36:18.213857Z",
       "counts": {
         "rules_total": 28,
         "eligibility": 11,
@@ -1859,7 +1861,7 @@
       "description": "A randomized, placebo-controlled study of Cardiavex in adults with heart failure and reduced ejection",
       "active_version_id": 4,
       "version_label": "2.0 Amendment 1",
-      "created_at": "2026-12-24T01:59:03.990707Z",
+      "created_at": "2026-12-24T18:36:17.960531Z",
       "counts": {
         "rules_total": 28,
         "eligibility": 11,
@@ -1892,7 +1894,7 @@
       "description": "A randomized, double-blind, placebo-controlled study of GLX-301 in adults with type 2 diabetes over 24",
       "active_version_id": 2,
       "version_label": "2.0 Amendment 1",
-      "created_at": "2026-12-24T01:59:03.575103Z",
+      "created_at": "2026-12-24T18:36:17.630533Z",
       "counts": {
         "rules_total": 32,
         "eligibility": 15,
@@ -1925,7 +1927,7 @@
       "phase": "Phase 3",
       "indication": "Chronic obstructive pulmonary disease",
       "description": "A randomized, double-blind study of Bronchiva in adults with moderate to severe chronic obstructive",
-      "created_at": "2026-12-24T01:59:04.593987Z",
+      "created_at": "2026-12-24T18:36:18.460537Z",
       "is_demo": true,
       "active_version": {
         "id": 8,
@@ -1934,9 +1936,9 @@
         "filename": "HT-601_v2.0_amendment.pdf",
         "source_type": "amendment",
         "page_count": 7,
-        "uploaded_at": "2026-12-24T01:59:04.722561Z",
+        "uploaded_at": "2026-12-24T18:36:18.566012Z",
         "is_active": true,
-        "extraction_ms": 2.39,
+        "extraction_ms": 2.13,
         "tokens": 0,
         "cost_usd": 0.0
       },
@@ -2909,7 +2911,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.804630Z"
+            "created_at": "2026-12-24T18:36:18.634412Z"
           }
         },
         {
@@ -3113,7 +3115,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.807942Z"
+            "created_at": "2026-12-24T18:36:18.637356Z"
           }
         },
         {
@@ -3317,7 +3319,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.809459Z"
+            "created_at": "2026-12-24T18:36:18.638342Z"
           }
         },
         {
@@ -3521,7 +3523,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.811476Z"
+            "created_at": "2026-12-24T18:36:18.638342Z"
           }
         },
         {
@@ -3725,7 +3727,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.813479Z"
+            "created_at": "2026-12-24T18:36:18.638342Z"
           }
         },
         {
@@ -3929,7 +3931,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.814479Z"
+            "created_at": "2026-12-24T18:36:18.643189Z"
           }
         },
         {
@@ -4133,7 +4135,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.815477Z"
+            "created_at": "2026-12-24T18:36:18.644766Z"
           }
         },
         {
@@ -4337,7 +4339,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.817666Z"
+            "created_at": "2026-12-24T18:36:18.645149Z"
           }
         },
         {
@@ -4541,7 +4543,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.818669Z"
+            "created_at": "2026-12-24T18:36:18.645149Z"
           }
         },
         {
@@ -4745,7 +4747,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.819671Z"
+            "created_at": "2026-12-24T18:36:18.648601Z"
           }
         },
         {
@@ -4949,7 +4951,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.820879Z"
+            "created_at": "2026-12-24T18:36:18.649596Z"
           }
         },
         {
@@ -5153,7 +5155,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.823074Z"
+            "created_at": "2026-12-24T18:36:18.650668Z"
           }
         }
       ],
@@ -5176,7 +5178,7 @@
           "changed": 6,
           "total": 8
         },
-        "created_at": "2026-12-24T01:59:04.767832Z",
+        "created_at": "2026-12-24T18:36:18.604157Z",
         "changes": [
           {
             "id": 23,
@@ -5318,9 +5320,9 @@
         "version_id": 8,
         "run_type": "protocol_huddle",
         "status": "completed",
-        "started_at": "2026-12-24T01:59:04.783906Z",
-        "finished_at": "2026-12-24T01:59:04.782640Z",
-        "latency_ms": 10.16,
+        "started_at": "2026-12-24T18:36:18.616070Z",
+        "finished_at": "2026-12-24T18:36:18.616070Z",
+        "latency_ms": 7.76,
         "tokens": 0,
         "cost_usd": 0.0,
         "summary": "All six agents approved: every rule has a valid citation and no low confidence items were found.",
@@ -5431,7 +5433,7 @@
             },
             "citations": [],
             "confidence": 0.93,
-            "created_at": "2026-12-24T01:59:04.784912Z"
+            "created_at": "2026-12-24T18:36:18.616070Z"
           },
           {
             "id": 50,
@@ -5465,7 +5467,7 @@
             },
             "citations": [],
             "confidence": 0.94,
-            "created_at": "2026-12-24T01:59:04.784912Z"
+            "created_at": "2026-12-24T18:36:18.616070Z"
           },
           {
             "id": 51,
@@ -5521,7 +5523,7 @@
               }
             ],
             "confidence": 0.96,
-            "created_at": "2026-12-24T01:59:04.784912Z"
+            "created_at": "2026-12-24T18:36:18.616070Z"
           },
           {
             "id": 52,
@@ -5548,7 +5550,7 @@
             },
             "citations": [],
             "confidence": 0.92,
-            "created_at": "2026-12-24T01:59:04.784912Z"
+            "created_at": "2026-12-24T18:36:18.616070Z"
           },
           {
             "id": 53,
@@ -5576,7 +5578,7 @@
               }
             ],
             "confidence": 0.92,
-            "created_at": "2026-12-24T01:59:04.784912Z"
+            "created_at": "2026-12-24T18:36:18.616070Z"
           },
           {
             "id": 54,
@@ -5606,7 +5608,7 @@
               }
             ],
             "confidence": 0.96,
-            "created_at": "2026-12-24T01:59:04.784912Z"
+            "created_at": "2026-12-24T18:36:18.616070Z"
           }
         ]
       }
@@ -5619,7 +5621,7 @@
       "phase": "Phase 1/2",
       "indication": "Advanced solid tumors",
       "description": "An open-label study of OncoRise in adults with advanced solid tumors to assess safety and early",
-      "created_at": "2026-12-24T01:59:04.302576Z",
+      "created_at": "2026-12-24T18:36:18.213857Z",
       "is_demo": true,
       "active_version": {
         "id": 6,
@@ -5628,9 +5630,9 @@
         "filename": "HT-501_v2.0_amendment.pdf",
         "source_type": "amendment",
         "page_count": 7,
-        "uploaded_at": "2026-12-24T01:59:04.429375Z",
+        "uploaded_at": "2026-12-24T18:36:18.316238Z",
         "is_active": true,
-        "extraction_ms": 2.05,
+        "extraction_ms": 2.06,
         "tokens": 0,
         "cost_usd": 0.0
       },
@@ -6599,7 +6601,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.506494Z"
+            "created_at": "2026-12-24T18:36:18.388351Z"
           }
         },
         {
@@ -6803,7 +6805,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.508745Z"
+            "created_at": "2026-12-24T18:36:18.388351Z"
           }
         },
         {
@@ -7007,7 +7009,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.511141Z"
+            "created_at": "2026-12-24T18:36:18.391262Z"
           }
         },
         {
@@ -7211,7 +7213,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.513142Z"
+            "created_at": "2026-12-24T18:36:18.393222Z"
           }
         },
         {
@@ -7415,7 +7417,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.514138Z"
+            "created_at": "2026-12-24T18:36:18.394026Z"
           }
         },
         {
@@ -7619,7 +7621,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.516579Z"
+            "created_at": "2026-12-24T18:36:18.394026Z"
           }
         },
         {
@@ -7823,7 +7825,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.517585Z"
+            "created_at": "2026-12-24T18:36:18.394026Z"
           }
         },
         {
@@ -8027,7 +8029,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.519585Z"
+            "created_at": "2026-12-24T18:36:18.398794Z"
           }
         },
         {
@@ -8231,7 +8233,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.521115Z"
+            "created_at": "2026-12-24T18:36:18.399460Z"
           }
         },
         {
@@ -8435,7 +8437,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.522111Z"
+            "created_at": "2026-12-24T18:36:18.399460Z"
           }
         },
         {
@@ -8639,7 +8641,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.524111Z"
+            "created_at": "2026-12-24T18:36:18.399460Z"
           }
         },
         {
@@ -8843,7 +8845,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.525113Z"
+            "created_at": "2026-12-24T18:36:18.399460Z"
           }
         }
       ],
@@ -8866,7 +8868,7 @@
           "changed": 5,
           "total": 7
         },
-        "created_at": "2026-12-24T01:59:04.471054Z",
+        "created_at": "2026-12-24T18:36:18.358511Z",
         "changes": [
           {
             "id": 16,
@@ -8991,9 +8993,9 @@
         "version_id": 6,
         "run_type": "protocol_huddle",
         "status": "completed",
-        "started_at": "2026-12-24T01:59:04.486584Z",
-        "finished_at": "2026-12-24T01:59:04.485581Z",
-        "latency_ms": 10.75,
+        "started_at": "2026-12-24T18:36:18.366237Z",
+        "finished_at": "2026-12-24T18:36:18.366237Z",
+        "latency_ms": 7.6,
         "tokens": 0,
         "cost_usd": 0.0,
         "summary": "All six agents approved: every rule has a valid citation and no low confidence items were found.",
@@ -9104,7 +9106,7 @@
             },
             "citations": [],
             "confidence": 0.93,
-            "created_at": "2026-12-24T01:59:04.488577Z"
+            "created_at": "2026-12-24T18:36:18.371035Z"
           },
           {
             "id": 38,
@@ -9138,7 +9140,7 @@
             },
             "citations": [],
             "confidence": 0.94,
-            "created_at": "2026-12-24T01:59:04.488577Z"
+            "created_at": "2026-12-24T18:36:18.371035Z"
           },
           {
             "id": 39,
@@ -9194,7 +9196,7 @@
               }
             ],
             "confidence": 0.96,
-            "created_at": "2026-12-24T01:59:04.488577Z"
+            "created_at": "2026-12-24T18:36:18.371035Z"
           },
           {
             "id": 40,
@@ -9221,7 +9223,7 @@
             },
             "citations": [],
             "confidence": 0.92,
-            "created_at": "2026-12-24T01:59:04.488577Z"
+            "created_at": "2026-12-24T18:36:18.371035Z"
           },
           {
             "id": 41,
@@ -9249,7 +9251,7 @@
               }
             ],
             "confidence": 0.92,
-            "created_at": "2026-12-24T01:59:04.488577Z"
+            "created_at": "2026-12-24T18:36:18.371035Z"
           },
           {
             "id": 42,
@@ -9279,7 +9281,7 @@
               }
             ],
             "confidence": 0.96,
-            "created_at": "2026-12-24T01:59:04.488577Z"
+            "created_at": "2026-12-24T18:36:18.371035Z"
           }
         ]
       }
@@ -9292,7 +9294,7 @@
       "phase": "Phase 3",
       "indication": "Heart failure with reduced ejection fraction",
       "description": "A randomized, placebo-controlled study of Cardiavex in adults with heart failure and reduced ejection",
-      "created_at": "2026-12-24T01:59:03.990707Z",
+      "created_at": "2026-12-24T18:36:17.960531Z",
       "is_demo": true,
       "active_version": {
         "id": 4,
@@ -9301,9 +9303,9 @@
         "filename": "HT-402_v2.0_amendment.pdf",
         "source_type": "amendment",
         "page_count": 7,
-        "uploaded_at": "2026-12-24T01:59:04.114229Z",
+        "uploaded_at": "2026-12-24T18:36:18.070836Z",
         "is_active": true,
-        "extraction_ms": 2.18,
+        "extraction_ms": 2.15,
         "tokens": 0,
         "cost_usd": 0.0
       },
@@ -10263,7 +10265,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.191515Z"
+            "created_at": "2026-12-24T18:36:18.138565Z"
           }
         },
         {
@@ -10467,7 +10469,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.195561Z"
+            "created_at": "2026-12-24T18:36:18.141639Z"
           }
         },
         {
@@ -10671,7 +10673,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.197558Z"
+            "created_at": "2026-12-24T18:36:18.143048Z"
           }
         },
         {
@@ -10875,7 +10877,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.199557Z"
+            "created_at": "2026-12-24T18:36:18.145278Z"
           }
         },
         {
@@ -11079,7 +11081,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.200753Z"
+            "created_at": "2026-12-24T18:36:18.146229Z"
           }
         },
         {
@@ -11283,7 +11285,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.202776Z"
+            "created_at": "2026-12-24T18:36:18.147273Z"
           }
         },
         {
@@ -11487,7 +11489,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.205729Z"
+            "created_at": "2026-12-24T18:36:18.148938Z"
           }
         },
         {
@@ -11691,7 +11693,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.207780Z"
+            "created_at": "2026-12-24T18:36:18.149699Z"
           }
         },
         {
@@ -11895,7 +11897,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.208734Z"
+            "created_at": "2026-12-24T18:36:18.149699Z"
           }
         },
         {
@@ -12099,7 +12101,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.211641Z"
+            "created_at": "2026-12-24T18:36:18.149699Z"
           }
         },
         {
@@ -12303,7 +12305,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.212644Z"
+            "created_at": "2026-12-24T18:36:18.149699Z"
           }
         },
         {
@@ -12507,7 +12509,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:04.214646Z"
+            "created_at": "2026-12-24T18:36:18.154988Z"
           }
         }
       ],
@@ -12530,7 +12532,7 @@
           "changed": 5,
           "total": 7
         },
-        "created_at": "2026-12-24T01:59:04.155666Z",
+        "created_at": "2026-12-24T18:36:18.104981Z",
         "changes": [
           {
             "id": 9,
@@ -12655,9 +12657,9 @@
         "version_id": 4,
         "run_type": "protocol_huddle",
         "status": "completed",
-        "started_at": "2026-12-24T01:59:04.168198Z",
-        "finished_at": "2026-12-24T01:59:04.168198Z",
-        "latency_ms": 8.48,
+        "started_at": "2026-12-24T18:36:18.116107Z",
+        "finished_at": "2026-12-24T18:36:18.116107Z",
+        "latency_ms": 7.86,
         "tokens": 0,
         "cost_usd": 0.0,
         "summary": "All six agents approved: every rule has a valid citation and no low confidence items were found.",
@@ -12768,7 +12770,7 @@
             },
             "citations": [],
             "confidence": 0.93,
-            "created_at": "2026-12-24T01:59:04.169718Z"
+            "created_at": "2026-12-24T18:36:18.121435Z"
           },
           {
             "id": 26,
@@ -12802,7 +12804,7 @@
             },
             "citations": [],
             "confidence": 0.94,
-            "created_at": "2026-12-24T01:59:04.169718Z"
+            "created_at": "2026-12-24T18:36:18.121435Z"
           },
           {
             "id": 27,
@@ -12858,7 +12860,7 @@
               }
             ],
             "confidence": 0.96,
-            "created_at": "2026-12-24T01:59:04.169718Z"
+            "created_at": "2026-12-24T18:36:18.121435Z"
           },
           {
             "id": 28,
@@ -12885,7 +12887,7 @@
             },
             "citations": [],
             "confidence": 0.92,
-            "created_at": "2026-12-24T01:59:04.169718Z"
+            "created_at": "2026-12-24T18:36:18.121435Z"
           },
           {
             "id": 29,
@@ -12913,7 +12915,7 @@
               }
             ],
             "confidence": 0.92,
-            "created_at": "2026-12-24T01:59:04.169718Z"
+            "created_at": "2026-12-24T18:36:18.121435Z"
           },
           {
             "id": 30,
@@ -12943,7 +12945,7 @@
               }
             ],
             "confidence": 0.96,
-            "created_at": "2026-12-24T01:59:04.169718Z"
+            "created_at": "2026-12-24T18:36:18.121435Z"
           }
         ]
       }
@@ -12956,7 +12958,7 @@
       "phase": "Phase 2b",
       "indication": "Type 2 diabetes",
       "description": "A randomized, double-blind, placebo-controlled study of GLX-301 in adults with type 2 diabetes over 24",
-      "created_at": "2026-12-24T01:59:03.575103Z",
+      "created_at": "2026-12-24T18:36:17.630533Z",
       "is_demo": true,
       "active_version": {
         "id": 2,
@@ -12965,9 +12967,9 @@
         "filename": "HT-301_v2.0_amendment.pdf",
         "source_type": "amendment",
         "page_count": 7,
-        "uploaded_at": "2026-12-24T01:59:03.781574Z",
+        "uploaded_at": "2026-12-24T18:36:17.808435Z",
         "is_active": true,
-        "extraction_ms": 3.47,
+        "extraction_ms": 2.43,
         "tokens": 0,
         "cost_usd": 0.0
       },
@@ -14068,7 +14070,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.897396Z"
+            "created_at": "2026-12-24T18:36:17.877051Z"
           }
         },
         {
@@ -14328,7 +14330,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.902116Z"
+            "created_at": "2026-12-24T18:36:17.884926Z"
           }
         },
         {
@@ -14588,7 +14590,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.904117Z"
+            "created_at": "2026-12-24T18:36:17.885927Z"
           }
         },
         {
@@ -14848,7 +14850,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.905116Z"
+            "created_at": "2026-12-24T18:36:17.887821Z"
           }
         },
         {
@@ -15108,7 +15110,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.907116Z"
+            "created_at": "2026-12-24T18:36:17.889837Z"
           }
         },
         {
@@ -15368,7 +15370,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.908115Z"
+            "created_at": "2026-12-24T18:36:17.891611Z"
           }
         },
         {
@@ -15628,7 +15630,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.909628Z"
+            "created_at": "2026-12-24T18:36:17.893083Z"
           }
         },
         {
@@ -15888,7 +15890,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.912503Z"
+            "created_at": "2026-12-24T18:36:17.893533Z"
           }
         },
         {
@@ -16148,7 +16150,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.913507Z"
+            "created_at": "2026-12-24T18:36:17.895423Z"
           }
         },
         {
@@ -16408,7 +16410,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.915505Z"
+            "created_at": "2026-12-24T18:36:17.895423Z"
           }
         },
         {
@@ -16668,7 +16670,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.916523Z"
+            "created_at": "2026-12-24T18:36:17.899013Z"
           }
         },
         {
@@ -16928,7 +16930,7 @@
                 }
               }
             ],
-            "created_at": "2026-12-24T01:59:03.918698Z"
+            "created_at": "2026-12-24T18:36:17.899013Z"
           }
         }
       ],
@@ -16951,7 +16953,7 @@
           "changed": 6,
           "total": 8
         },
-        "created_at": "2026-12-24T01:59:03.849737Z",
+        "created_at": "2026-12-24T18:36:17.854505Z",
         "changes": [
           {
             "id": 1,
@@ -17093,9 +17095,9 @@
         "version_id": 2,
         "run_type": "protocol_huddle",
         "status": "completed",
-        "started_at": "2026-12-24T01:59:03.868480Z",
-        "finished_at": "2026-12-24T01:59:03.867473Z",
-        "latency_ms": 10.66,
+        "started_at": "2026-12-24T18:36:17.863761Z",
+        "finished_at": "2026-12-24T18:36:17.863761Z",
+        "latency_ms": 4.84,
         "tokens": 0,
         "cost_usd": 0.0,
         "summary": "QA raised a human review gate, Backend applied the fix, and Compliance approved with conditions.",
@@ -17206,7 +17208,7 @@
             },
             "citations": [],
             "confidence": 0.93,
-            "created_at": "2026-12-24T01:59:03.870050Z"
+            "created_at": "2026-12-24T18:36:17.863761Z"
           },
           {
             "id": 11,
@@ -17240,7 +17242,7 @@
             },
             "citations": [],
             "confidence": 0.94,
-            "created_at": "2026-12-24T01:59:03.870050Z"
+            "created_at": "2026-12-24T18:36:17.863761Z"
           },
           {
             "id": 12,
@@ -17296,7 +17298,7 @@
               }
             ],
             "confidence": 0.96,
-            "created_at": "2026-12-24T01:59:03.870050Z"
+            "created_at": "2026-12-24T18:36:17.863761Z"
           },
           {
             "id": 13,
@@ -17323,7 +17325,7 @@
             },
             "citations": [],
             "confidence": 0.92,
-            "created_at": "2026-12-24T01:59:03.870050Z"
+            "created_at": "2026-12-24T18:36:17.863761Z"
           },
           {
             "id": 14,
@@ -17355,7 +17357,7 @@
               }
             ],
             "confidence": 0.9,
-            "created_at": "2026-12-24T01:59:03.870050Z"
+            "created_at": "2026-12-24T18:36:17.863761Z"
           },
           {
             "id": 15,
@@ -17382,7 +17384,7 @@
               }
             ],
             "confidence": 0.95,
-            "created_at": "2026-12-24T01:59:03.870050Z"
+            "created_at": "2026-12-24T18:36:17.863761Z"
           },
           {
             "id": 16,
@@ -17408,7 +17410,7 @@
               }
             ],
             "confidence": 0.93,
-            "created_at": "2026-12-24T01:59:03.870050Z"
+            "created_at": "2026-12-24T18:36:17.863761Z"
           },
           {
             "id": 17,
@@ -17437,7 +17439,7 @@
               }
             ],
             "confidence": 0.95,
-            "created_at": "2026-12-24T01:59:03.870050Z"
+            "created_at": "2026-12-24T18:36:17.863761Z"
           },
           {
             "id": 18,
@@ -17462,7 +17464,7 @@
               }
             ],
             "confidence": 0.95,
-            "created_at": "2026-12-24T01:59:03.870050Z"
+            "created_at": "2026-12-24T18:36:17.863761Z"
           }
         ]
       }
@@ -17486,7 +17488,7 @@
         "decision": null,
         "reviewer": null,
         "note": null,
-        "created_at": "2026-12-24T01:59:03.642612Z",
+        "created_at": "2026-12-24T18:36:17.687670Z",
         "resolved_at": null
       },
       {
@@ -17502,7 +17504,7 @@
         "decision": null,
         "reviewer": null,
         "note": null,
-        "created_at": "2026-12-24T01:59:03.839848Z",
+        "created_at": "2026-12-24T18:36:17.847346Z",
         "resolved_at": null
       },
       {
@@ -17518,7 +17520,7 @@
         "decision": null,
         "reviewer": null,
         "note": null,
-        "created_at": "2026-12-24T01:59:03.899941Z",
+        "created_at": "2026-12-24T18:36:17.882930Z",
         "resolved_at": null
       }
     ]
@@ -17557,7 +17559,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.824075Z"
+        "created_at": "2026-12-24T18:36:18.651720Z"
       },
       {
         "id": 82,
@@ -17587,7 +17589,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.787909Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       },
       {
         "id": 81,
@@ -17622,7 +17624,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.786914Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       },
       {
         "id": 80,
@@ -17661,7 +17663,7 @@
         },
         "citations": [],
         "confidence": 0.94,
-        "created_at": "2026-12-24T01:59:04.786914Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       },
       {
         "id": 79,
@@ -17676,11 +17678,11 @@
           "run_id": 8,
           "messages": 6,
           "fix_applied": false,
-          "latency_ms": 10.16
+          "latency_ms": 7.76
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.785912Z"
+        "created_at": "2026-12-24T18:36:18.616070Z"
       },
       {
         "id": 78,
@@ -17703,7 +17705,7 @@
         },
         "citations": [],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:04.770370Z"
+        "created_at": "2026-12-24T18:36:18.605260Z"
       },
       {
         "id": 77,
@@ -17719,7 +17721,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.760751Z"
+        "created_at": "2026-12-24T18:36:18.598534Z"
       },
       {
         "id": 76,
@@ -17736,7 +17738,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.755016Z"
+        "created_at": "2026-12-24T18:36:18.594064Z"
       },
       {
         "id": 75,
@@ -17757,11 +17759,12 @@
             "data": 3
           },
           "citation_coverage": 1.0,
-          "invalid_citations": []
+          "invalid_citations": [],
+          "ocr_pages": []
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.736732Z"
+        "created_at": "2026-12-24T18:36:18.578603Z"
       },
       {
         "id": 74,
@@ -17779,7 +17782,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.724560Z"
+        "created_at": "2026-12-24T18:36:18.566012Z"
       },
       {
         "id": 73,
@@ -17809,7 +17812,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.647230Z"
+        "created_at": "2026-12-24T18:36:18.505172Z"
       },
       {
         "id": 72,
@@ -17844,7 +17847,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.646178Z"
+        "created_at": "2026-12-24T18:36:18.504221Z"
       },
       {
         "id": 71,
@@ -17883,7 +17886,7 @@
         },
         "citations": [],
         "confidence": 0.94,
-        "created_at": "2026-12-24T01:59:04.646178Z"
+        "created_at": "2026-12-24T18:36:18.504221Z"
       },
       {
         "id": 70,
@@ -17898,11 +17901,11 @@
           "run_id": 7,
           "messages": 6,
           "fix_applied": false,
-          "latency_ms": 8.71
+          "latency_ms": 7.45
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.645830Z"
+        "created_at": "2026-12-24T18:36:18.500704Z"
       },
       {
         "id": 69,
@@ -17918,7 +17921,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.632685Z"
+        "created_at": "2026-12-24T18:36:18.488363Z"
       },
       {
         "id": 68,
@@ -17935,7 +17938,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.625244Z"
+        "created_at": "2026-12-24T18:36:18.487657Z"
       },
       {
         "id": 67,
@@ -17956,11 +17959,12 @@
             "data": 3
           },
           "citation_coverage": 1.0,
-          "invalid_citations": []
+          "invalid_citations": [],
+          "ocr_pages": []
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.608803Z"
+        "created_at": "2026-12-24T18:36:18.471735Z"
       },
       {
         "id": 66,
@@ -17978,7 +17982,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.598744Z"
+        "created_at": "2026-12-24T18:36:18.460537Z"
       }
     ],
     "3": [
@@ -18014,7 +18018,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.526109Z"
+        "created_at": "2026-12-24T18:36:18.404252Z"
       },
       {
         "id": 64,
@@ -18044,7 +18048,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.492111Z"
+        "created_at": "2026-12-24T18:36:18.371809Z"
       },
       {
         "id": 63,
@@ -18079,7 +18083,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.491108Z"
+        "created_at": "2026-12-24T18:36:18.371809Z"
       },
       {
         "id": 62,
@@ -18118,7 +18122,7 @@
         },
         "citations": [],
         "confidence": 0.94,
-        "created_at": "2026-12-24T01:59:04.491108Z"
+        "created_at": "2026-12-24T18:36:18.371809Z"
       },
       {
         "id": 61,
@@ -18133,11 +18137,11 @@
           "run_id": 6,
           "messages": 6,
           "fix_applied": false,
-          "latency_ms": 10.75
+          "latency_ms": 7.6
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.490089Z"
+        "created_at": "2026-12-24T18:36:18.371809Z"
       },
       {
         "id": 60,
@@ -18160,7 +18164,7 @@
         },
         "citations": [],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:04.473405Z"
+        "created_at": "2026-12-24T18:36:18.360937Z"
       },
       {
         "id": 59,
@@ -18176,7 +18180,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.464404Z"
+        "created_at": "2026-12-24T18:36:18.350948Z"
       },
       {
         "id": 58,
@@ -18193,7 +18197,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.458156Z"
+        "created_at": "2026-12-24T18:36:18.347009Z"
       },
       {
         "id": 57,
@@ -18214,11 +18218,12 @@
             "data": 3
           },
           "citation_coverage": 1.0,
-          "invalid_citations": []
+          "invalid_citations": [],
+          "ocr_pages": []
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.441455Z"
+        "created_at": "2026-12-24T18:36:18.330094Z"
       },
       {
         "id": 56,
@@ -18236,7 +18241,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.430726Z"
+        "created_at": "2026-12-24T18:36:18.320851Z"
       },
       {
         "id": 55,
@@ -18266,7 +18271,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.357091Z"
+        "created_at": "2026-12-24T18:36:18.255001Z"
       },
       {
         "id": 54,
@@ -18301,7 +18306,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.356089Z"
+        "created_at": "2026-12-24T18:36:18.255001Z"
       },
       {
         "id": 53,
@@ -18340,7 +18345,7 @@
         },
         "citations": [],
         "confidence": 0.94,
-        "created_at": "2026-12-24T01:59:04.355087Z"
+        "created_at": "2026-12-24T18:36:18.255001Z"
       },
       {
         "id": 52,
@@ -18355,11 +18360,11 @@
           "run_id": 5,
           "messages": 6,
           "fix_applied": false,
-          "latency_ms": 10.16
+          "latency_ms": 7.5
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.355087Z"
+        "created_at": "2026-12-24T18:36:18.255001Z"
       },
       {
         "id": 51,
@@ -18375,7 +18380,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.339174Z"
+        "created_at": "2026-12-24T18:36:18.243906Z"
       },
       {
         "id": 50,
@@ -18392,7 +18397,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.332329Z"
+        "created_at": "2026-12-24T18:36:18.238382Z"
       },
       {
         "id": 49,
@@ -18413,11 +18418,12 @@
             "data": 3
           },
           "citation_coverage": 1.0,
-          "invalid_citations": []
+          "invalid_citations": [],
+          "ocr_pages": []
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.315517Z"
+        "created_at": "2026-12-24T18:36:18.225118Z"
       },
       {
         "id": 48,
@@ -18435,7 +18441,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.305588Z"
+        "created_at": "2026-12-24T18:36:18.216646Z"
       }
     ],
     "2": [
@@ -18471,7 +18477,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.214646Z"
+        "created_at": "2026-12-24T18:36:18.154988Z"
       },
       {
         "id": 46,
@@ -18501,7 +18507,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.172736Z"
+        "created_at": "2026-12-24T18:36:18.121435Z"
       },
       {
         "id": 45,
@@ -18536,7 +18542,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.172736Z"
+        "created_at": "2026-12-24T18:36:18.121435Z"
       },
       {
         "id": 44,
@@ -18575,7 +18581,7 @@
         },
         "citations": [],
         "confidence": 0.94,
-        "created_at": "2026-12-24T01:59:04.171741Z"
+        "created_at": "2026-12-24T18:36:18.121435Z"
       },
       {
         "id": 43,
@@ -18590,11 +18596,11 @@
           "run_id": 4,
           "messages": 6,
           "fix_applied": false,
-          "latency_ms": 8.48
+          "latency_ms": 7.86
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.171741Z"
+        "created_at": "2026-12-24T18:36:18.121435Z"
       },
       {
         "id": 42,
@@ -18617,7 +18623,7 @@
         },
         "citations": [],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:04.157669Z"
+        "created_at": "2026-12-24T18:36:18.110642Z"
       },
       {
         "id": 41,
@@ -18633,7 +18639,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.150365Z"
+        "created_at": "2026-12-24T18:36:18.099434Z"
       },
       {
         "id": 40,
@@ -18650,7 +18656,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.144831Z"
+        "created_at": "2026-12-24T18:36:18.093836Z"
       },
       {
         "id": 39,
@@ -18671,11 +18677,12 @@
             "data": 3
           },
           "citation_coverage": 1.0,
-          "invalid_citations": []
+          "invalid_citations": [],
+          "ocr_pages": []
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.128135Z"
+        "created_at": "2026-12-24T18:36:18.082749Z"
       },
       {
         "id": 38,
@@ -18693,7 +18700,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.117225Z"
+        "created_at": "2026-12-24T18:36:18.071780Z"
       },
       {
         "id": 37,
@@ -18723,7 +18730,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.039676Z"
+        "created_at": "2026-12-24T18:36:18.005017Z"
       },
       {
         "id": 36,
@@ -18758,7 +18765,7 @@
           }
         ],
         "confidence": 0.96,
-        "created_at": "2026-12-24T01:59:04.038604Z"
+        "created_at": "2026-12-24T18:36:18.005017Z"
       },
       {
         "id": 35,
@@ -18797,7 +18804,7 @@
         },
         "citations": [],
         "confidence": 0.94,
-        "created_at": "2026-12-24T01:59:04.038604Z"
+        "created_at": "2026-12-24T18:36:18.005017Z"
       },
       {
         "id": 34,
@@ -18812,11 +18819,11 @@
           "run_id": 3,
           "messages": 6,
           "fix_applied": false,
-          "latency_ms": 8.51
+          "latency_ms": 7.7
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.037043Z"
+        "created_at": "2026-12-24T18:36:18.005017Z"
       },
       {
         "id": 33,
@@ -18832,7 +18839,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.025173Z"
+        "created_at": "2026-12-24T18:36:17.995154Z"
       },
       {
         "id": 32,
@@ -18849,7 +18856,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.019497Z"
+        "created_at": "2026-12-24T18:36:17.990733Z"
       },
       {
         "id": 31,
@@ -18870,11 +18877,12 @@
             "data": 3
           },
           "citation_coverage": 1.0,
-          "invalid_citations": []
+          "invalid_citations": [],
+          "ocr_pages": []
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:04.002440Z"
+        "created_at": "2026-12-24T18:36:17.971615Z"
       },
       {
         "id": 30,
@@ -18892,7 +18900,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.992774Z"
+        "created_at": "2026-12-24T18:36:17.966034Z"
       }
     ],
     "1": [
@@ -18928,7 +18936,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.918698Z"
+        "created_at": "2026-12-24T18:36:17.899013Z"
       },
       {
         "id": 28,
@@ -18954,7 +18962,7 @@
           }
         ],
         "confidence": 0.6,
-        "created_at": "2026-12-24T01:59:03.899941Z"
+        "created_at": "2026-12-24T18:36:17.882930Z"
       },
       {
         "id": 27,
@@ -18981,7 +18989,7 @@
           }
         ],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:03.874106Z"
+        "created_at": "2026-12-24T18:36:17.866236Z"
       },
       {
         "id": 26,
@@ -19011,7 +19019,7 @@
           }
         ],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:03.874106Z"
+        "created_at": "2026-12-24T18:36:17.866236Z"
       },
       {
         "id": 25,
@@ -19045,7 +19053,7 @@
           }
         ],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:03.874106Z"
+        "created_at": "2026-12-24T18:36:17.866236Z"
       },
       {
         "id": 24,
@@ -19076,7 +19084,7 @@
           }
         ],
         "confidence": 0.93,
-        "created_at": "2026-12-24T01:59:03.873054Z"
+        "created_at": "2026-12-24T18:36:17.866236Z"
       },
       {
         "id": 23,
@@ -19108,7 +19116,7 @@
           }
         ],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:03.873054Z"
+        "created_at": "2026-12-24T18:36:17.865172Z"
       },
       {
         "id": 22,
@@ -19145,7 +19153,7 @@
           }
         ],
         "confidence": 0.9,
-        "created_at": "2026-12-24T01:59:03.872120Z"
+        "created_at": "2026-12-24T18:36:17.865172Z"
       },
       {
         "id": 21,
@@ -19184,7 +19192,7 @@
         },
         "citations": [],
         "confidence": 0.94,
-        "created_at": "2026-12-24T01:59:03.871109Z"
+        "created_at": "2026-12-24T18:36:17.865172Z"
       },
       {
         "id": 20,
@@ -19199,11 +19207,11 @@
           "run_id": 2,
           "messages": 9,
           "fix_applied": true,
-          "latency_ms": 10.66
+          "latency_ms": 4.84
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.871109Z"
+        "created_at": "2026-12-24T18:36:17.865172Z"
       },
       {
         "id": 19,
@@ -19226,7 +19234,7 @@
         },
         "citations": [],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:03.853792Z"
+        "created_at": "2026-12-24T18:36:17.854505Z"
       },
       {
         "id": 18,
@@ -19250,7 +19258,7 @@
           }
         ],
         "confidence": 0.6,
-        "created_at": "2026-12-24T01:59:03.839848Z"
+        "created_at": "2026-12-24T18:36:17.847346Z"
       },
       {
         "id": 17,
@@ -19266,7 +19274,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.836639Z"
+        "created_at": "2026-12-24T18:36:17.845350Z"
       },
       {
         "id": 16,
@@ -19283,7 +19291,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.829772Z"
+        "created_at": "2026-12-24T18:36:17.839486Z"
       },
       {
         "id": 15,
@@ -19304,11 +19312,12 @@
             "data": 3
           },
           "citation_coverage": 1.0,
-          "invalid_citations": []
+          "invalid_citations": [],
+          "ocr_pages": []
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.804192Z"
+        "created_at": "2026-12-24T18:36:17.821883Z"
       },
       {
         "id": 14,
@@ -19326,7 +19335,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.784041Z"
+        "created_at": "2026-12-24T18:36:17.810876Z"
       },
       {
         "id": 13,
@@ -19353,7 +19362,7 @@
           }
         ],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:03.694413Z"
+        "created_at": "2026-12-24T18:36:17.738029Z"
       },
       {
         "id": 12,
@@ -19383,7 +19392,7 @@
           }
         ],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:03.694413Z"
+        "created_at": "2026-12-24T18:36:17.738029Z"
       },
       {
         "id": 11,
@@ -19417,7 +19426,7 @@
           }
         ],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:03.694413Z"
+        "created_at": "2026-12-24T18:36:17.737457Z"
       },
       {
         "id": 10,
@@ -19448,7 +19457,7 @@
           }
         ],
         "confidence": 0.93,
-        "created_at": "2026-12-24T01:59:03.694413Z"
+        "created_at": "2026-12-24T18:36:17.736460Z"
       },
       {
         "id": 9,
@@ -19480,7 +19489,7 @@
           }
         ],
         "confidence": 0.95,
-        "created_at": "2026-12-24T01:59:03.693412Z"
+        "created_at": "2026-12-24T18:36:17.736460Z"
       },
       {
         "id": 8,
@@ -19517,7 +19526,7 @@
           }
         ],
         "confidence": 0.9,
-        "created_at": "2026-12-24T01:59:03.693412Z"
+        "created_at": "2026-12-24T18:36:17.736460Z"
       },
       {
         "id": 7,
@@ -19556,7 +19565,7 @@
         },
         "citations": [],
         "confidence": 0.94,
-        "created_at": "2026-12-24T01:59:03.692414Z"
+        "created_at": "2026-12-24T18:36:17.735462Z"
       },
       {
         "id": 6,
@@ -19571,11 +19580,11 @@
           "run_id": 1,
           "messages": 9,
           "fix_applied": true,
-          "latency_ms": 40.77
+          "latency_ms": 39.13
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.692414Z"
+        "created_at": "2026-12-24T18:36:17.734457Z"
       },
       {
         "id": 5,
@@ -19599,7 +19608,7 @@
           }
         ],
         "confidence": 0.6,
-        "created_at": "2026-12-24T01:59:03.643616Z"
+        "created_at": "2026-12-24T18:36:17.688735Z"
       },
       {
         "id": 4,
@@ -19615,7 +19624,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.634257Z"
+        "created_at": "2026-12-24T18:36:17.677353Z"
       },
       {
         "id": 3,
@@ -19632,7 +19641,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.621838Z"
+        "created_at": "2026-12-24T18:36:17.669532Z"
       },
       {
         "id": 2,
@@ -19653,11 +19662,12 @@
             "data": 3
           },
           "citation_coverage": 1.0,
-          "invalid_citations": []
+          "invalid_citations": [],
+          "ocr_pages": []
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.600661Z"
+        "created_at": "2026-12-24T18:36:17.649494Z"
       },
       {
         "id": 1,
@@ -19675,7 +19685,7 @@
         },
         "citations": [],
         "confidence": 1.0,
-        "created_at": "2026-12-24T01:59:03.584439Z"
+        "created_at": "2026-12-24T18:36:17.638456Z"
       }
     ]
   }

@@ -13,8 +13,17 @@ from .models import Base
 settings = get_settings()
 
 
+def normalize_database_url(url: str) -> str:
+    """Use the installed psycopg 3 driver for plain PostgreSQL URLs."""
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
+
+
 def _build_engine():
-    url = settings.database_url
+    url = normalize_database_url(settings.database_url)
     if url.startswith("sqlite"):
         settings.storage_path.mkdir(parents=True, exist_ok=True)
         return create_engine(

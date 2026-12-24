@@ -25,7 +25,7 @@ from ..agents.service import run_agent_huddle
 from .amendments import change_stats, detect_changes, summarize_changes
 from .checklist import generate_checklist
 from .extractor import Extraction, extract_protocol
-from .pdf import PdfError, read_pages, safe_filename, validate_pdf
+from .pdf import PdfError, read_pages_with_meta, safe_filename, validate_pdf
 from .rag import index_chunks
 from .screening import flag_low_confidence_rules
 from .serializers import get_active_version
@@ -120,7 +120,12 @@ def _finish_version(
         entity_type="protocol_version",
         entity_id=version.id,
         summary=f"Extracted {len(rules)} rules with {valid} valid citations from {version.filename}.",
-        details={"counts": _type_counts(rules), "citation_coverage": version.meta["citation_coverage"], "invalid_citations": invalid},
+        details={
+            "counts": _type_counts(rules),
+            "citation_coverage": version.meta["citation_coverage"],
+            "invalid_citations": invalid,
+            "ocr_pages": version.meta.get("ocr_pages", []),
+        },
         citations=[],
         confidence=version.meta["citation_coverage"],
     )
@@ -174,7 +179,7 @@ def ingest_base_protocol(db: Session, filename: str, data: bytes, is_demo: bool 
     clean_name = safe_filename(filename)
     try:
         validate_pdf(data, clean_name, settings.upload_max_mb)
-        pages = read_pages(data)
+        pages, page_meta = read_pages_with_meta(data)
     except PdfError as exc:
         raise IngestError(str(exc), exc.status_code) from exc
 
@@ -210,6 +215,7 @@ def ingest_base_protocol(db: Session, filename: str, data: bytes, is_demo: bool 
             source_type="base",
             page_count=len(pages),
             is_active=True,
+            meta={"ocr_pages": page_meta.get("ocr_pages", []), "ocr_engine": page_meta.get("ocr_engine")},
         )
         db.add(version)
         db.flush()
@@ -262,7 +268,7 @@ def ingest_amendment(db: Session, protocol_id: int, filename: str, data: bytes) 
     clean_name = safe_filename(filename)
     try:
         validate_pdf(data, clean_name, settings.upload_max_mb)
-        pages = read_pages(data)
+        pages, page_meta = read_pages_with_meta(data)
     except PdfError as exc:
         raise IngestError(str(exc), exc.status_code) from exc
 
@@ -288,6 +294,7 @@ def ingest_amendment(db: Session, protocol_id: int, filename: str, data: bytes) 
             source_type="amendment",
             page_count=len(pages),
             is_active=False,
+            meta={"ocr_pages": page_meta.get("ocr_pages", []), "ocr_engine": page_meta.get("ocr_engine")},
         )
         db.add(version)
         db.flush()

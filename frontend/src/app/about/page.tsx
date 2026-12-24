@@ -45,8 +45,8 @@ const BRAND_STACK = [
     title: "FastAPI",
     items: [
       "Typed endpoints with Pydantic v2 schemas and automatic OpenAPI docs at /docs.",
+      "Demo sessions with two synthetic roles, signed tokens, role checks on writes, and per-IP rate limits.",
       "Clear errors for bad uploads: 400, 413, 422, and 404 with plain messages.",
-      "Request ids, response time headers, and JSON logs on every call.",
     ],
   },
   {
@@ -56,6 +56,8 @@ const BRAND_STACK = [
       "A LangGraph StateGraph runs the six-agent huddle, including the QA fix loop.",
       "LangChain text splitters chunk protocol pages for RAG on pgvector.",
       "A deterministic hashing embedder keeps the demo reproducible at zero cost. LLM adapters plug in behind one client.",
+      "MCP tool server exposes read-only protocol tools over stdio through the official MCP Python SDK.",
+      "Scanned pages fall back to Tesseract OCR; text PDFs use pypdf first.",
     ],
   },
   {
@@ -123,6 +125,8 @@ const TOOLS_USED = [
   "SQLAlchemy",
   "LangGraph",
   "LangChain",
+  "MCP (Model Context Protocol)",
+  "MCP Python SDK",
   "pgvector",
   "Redis",
   "boto3",
@@ -144,18 +148,19 @@ const DOCS = [
   { label: "API contract", note: "Endpoints, payloads, errors", file: "docs/API.md" },
   { label: "Agent log", note: "Messages, disagreements, fixes, decisions", file: "docs/AGENT_LOG.md" },
   { label: "Evaluation report", note: "Accuracy, latency, cost, test pass rate", file: "docs/EVALUATION.md" },
+  { label: "MCP tool server", note: "Tools, client config, demo command", file: "docs/MCP.md" },
 ];
 
 const LIMITATIONS = [
   "Synthetic data only. No real patient data, no PHI, and no clinical use.",
-  "The offline extractor matches the bundled synthetic protocol layout. Real sponsor PDFs will need layout tuning and LLM extraction checks.",
-  "Scanned image PDFs are rejected because there is no OCR step.",
-  "Demo has no login. A real deployment needs SSO, roles, and rate limits.",
+  "The offline extractor uses deterministic rules over clear section headings. It handles several heading and marker styles plus OCR pages, but unusual sponsor layouts still need layout tuning and LLM extraction checks.",
+  "Demo login uses two synthetic accounts and signed tokens, not SSO or MFA. Rate limits are in memory per API process, so a multi-replica deployment needs shared limits and an identity provider.",
   "The public static site falls back to a read-only snapshot if the API is unreachable. Writes need the live API.",
-  "LLM provider adapters are wired but not used in the default demo, so reported cost is $0.00 and token counts are zero.",
-  "The Redis worker consumes event messages; uploads run inside the API request so the demo is easy to host.",
-  "AWS, Kubernetes, and Unity Catalog files are deployment references, not a billed production environment.",
-  "Scores come from a small labeled set of 8 synthetic PDFs and 12 synthetic patients. Treat them as a smoke test, not a clinical validation.",
+  "LLM provider adapters are tested with mocked clients but off in the default demo, so reported cost is $0.00 and token counts are zero. Real provider calls need your own API keys.",
+  "Uploads are processed inside the API request (20 MB cap). The Redis worker handles event logs, not bulk ingestion.",
+  "The public API runs on a temporary tunnel, and cloud manifests are reference assets because paid AWS, Databricks, and Render accounts are not provisioned in this demo.",
+  "Scores come from a small labeled set of 8 synthetic PDFs and 12 synthetic patients. Treat them as a smoke test, not clinical validation.",
+  "Automated browser checks run in Chromium; Safari and Firefox were not run in CI.",
 ];
 
 export default function AboutPage() {
@@ -245,8 +250,9 @@ export default function AboutPage() {
           </p>
           <p>
             The demo runs fully offline by default. That means anyone can open it, upload the bundled
-            synthetic PDFs, and get the same numbers without an API key. When you want LLM extraction or
-            answers, switch the provider through environment variables; no secrets belong in the repo.
+            synthetic PDFs, and get the same numbers without an API key. LLM provider adapters are
+            included and tested with mock clients, while the live demo makes no paid calls and stores no
+            keys in the repo.
           </p>
           <div className="chip-row" style={{ marginTop: 12 }}>
             {AGENT_ORDER.map((key) => (
@@ -653,6 +659,12 @@ export default function AboutPage() {
           </span>
           <span className="mini-chip mini-chip-lime">
             <strong>Vector:</strong> {health?.vector_store ?? "checking"}
+          </span>
+          <span className="mini-chip mini-chip-lime">
+            <strong>Auth:</strong> {health?.auth ?? "checking"}
+          </span>
+          <span className="mini-chip mini-chip-lime">
+            <strong>OCR:</strong> {health?.ocr ?? "checking"}
           </span>
         </div>
         <p style={{ margin: "12px 0 0", color: "rgba(244,238,225,0.66)", fontSize: "0.82rem" }}>

@@ -317,7 +317,7 @@ export default function DashboardPage() {
               {file ? "Ready to extract" : "Choose a PDF or drop it here"}
             </span>
             <span className="dropzone-hint" id="dropzone-hint">
-              PDF only, up to 20 MB. The file must have a readable text layer. Scanned image PDFs are
+              PDF only, up to 20 MB. Image-only pages use OCR. If no text can be read, the upload is
               rejected with a clear message.
             </span>
             {file ? (

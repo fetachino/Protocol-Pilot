@@ -16,10 +16,13 @@ from .db import SessionLocal, init_db
 from .logging_setup import configure_logging
 from .observability import REQUEST_COUNT, REQUEST_LATENCY, prometheus_text
 from .queue import get_event_queue
+from .rate_limit import client_key, limiter
 from .routers import agents as agents_router
+from .routers import auth as auth_router
 from .routers import metrics as metrics_router
 from .routers import operations as operations_router
 from .routers import protocols as protocols_router
+from .services.pdf import find_tesseract
 from .services.seed import seed_demo_data
 
 settings = get_settings()
@@ -76,6 +79,23 @@ async def request_context(request: Request, call_next):
     request_id = request.headers.get("X-Request-ID") or uuid.uuid4().hex[:12]
     started = time.perf_counter()
     status_code = 500
+    if request.url.path not in ("/health", "/metrics"):
+        limit = get_settings().rate_limit_per_minute
+        key = client_key(request.headers, request.client.host if request.client else None)
+        allowed, remaining, retry_after = limiter.check(key, limit)
+        if not allowed:
+            body = {"detail": "Too many requests. Please slow down and try again shortly."}
+            response = JSONResponse(status_code=429, content=body, headers={"Retry-After": str(retry_after)})
+            response.headers["X-Request-ID"] = request_id
+            response.headers["X-Response-Time-Ms"] = f"{(time.perf_counter() - started) * 1000:.2f}"
+            response.headers["X-RateLimit-Limit"] = str(limit)
+            response.headers["X-RateLimit-Remaining"] = "0"
+            logger.info("rate_limited", extra={"request_id": request_id, "path": request.url.path})
+            REQUEST_COUNT.labels(method=request.method, status="429").inc()
+            return response
+    else:
+        remaining = None
+        limit = None
     try:
         response = await call_next(request)
         status_code = response.status_code
@@ -88,6 +108,9 @@ async def request_context(request: Request, call_next):
     latency_ms = (time.perf_counter() - started) * 1000
     response.headers["X-Request-ID"] = request_id
     response.headers["X-Response-Time-Ms"] = f"{latency_ms:.2f}"
+    if remaining is not None and limit is not None:
+        response.headers["X-RateLimit-Limit"] = str(limit)
+        response.headers["X-RateLimit-Remaining"] = str(remaining)
     if request.url.path not in ("/metrics", "/health"):
         logger.info(
             "http_request",
@@ -115,6 +138,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 
 
 app.include_router(protocols_router.router)
+app.include_router(auth_router.router)
 app.include_router(operations_router.router)
 app.include_router(agents_router.router)
 app.include_router(metrics_router.router)
@@ -143,6 +167,8 @@ def health() -> dict:
         "queue": get_event_queue().mode,
         "llm_provider": settings.llm_provider,
         "vector_store": "pgvector" if settings.is_postgres else "sqlite-cosine",
+        "auth": "demo roles + signed token",
+        "ocr": "tesseract" if find_tesseract() else "text-only",
     }
 
 

@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     app_env: str = "development"
     database_url: str = "sqlite:///./storage/protocolpilot.db"
     redis_url: str | None = None
-    cors_origins: str = "*"
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000,https://fetachino.github.io"
     storage_dir: str = "./storage"
     data_dir: str = str(DATA_DIR)
     eval_report_path: str = str(REPO_DIR / "docs" / "eval_results.json")
@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     upload_max_mb: int = 20
     auto_seed: bool = True
     max_audit_limit: int = 500
+    rate_limit_per_minute: int = 240
+    auth_token_hours: int = 12
+    # OCR fallback for image-only PDF pages. Tesseract must be installed.
+    tesseract_cmd: str | None = None
 
     # File storage. If the bucket is set, the S3 adapter is used.
     aws_s3_bucket: str | None = None

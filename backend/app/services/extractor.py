@@ -13,16 +13,26 @@ from dataclasses import asdict, dataclass, field
 from ..citations import clean_space, normalize_for_match
 
 HEADING_RE = re.compile(r"^(\d+)\.\s+([A-Z][A-Z0-9 &/,()\-]+)$")
+NUMBERED_HEADING_RE = re.compile(r"^(?:(?:Section|Part)\s+)?(\d+(?:\.\d+)*)[.):]?\s+(.+)$", re.IGNORECASE)
+KNOWN_PLAIN_HEADING_RE = re.compile(
+    r"^(Inclusion\s+and\s+Exclusion\s+Criteria|Eligibility\s+Criteria|"
+    r"Schedule\s+of\s+Assessments|Schedule\s+of\s+Activities|Study\s+Endpoints|Primary\s+and\s+Secondary\s+Endpoints|"
+    r"Safety\s+Rules?|Data\s+Rules?|Study\s+Objectives|Visits?\s+and\s+Assessments?)$",
+    re.IGNORECASE,
+)
 FOOTER_RE = re.compile(
     r"^(PROTOCOL\s+\S+\s+\||ProtocolPilot synthetic dataset|Synthetic data only\.|Page\s+\d+\s*$|.*SYNTHETIC\s*-\s*NOT FOR CLINICAL USE)",
     re.IGNORECASE,
 )
-ENDPOINT_RE = re.compile(r"^(Primary|Secondary) endpoint:\s*(.*)$", re.IGNORECASE)
-ELIGIBILITY_RE = re.compile(r"^([IE])(\d+)\.\s+(.*)$")
+ENDPOINT_RE = re.compile(r"^(Primary|Secondary)\s+(?:endpoint|objective)\s*[:—–-]\s*(.*)$", re.IGNORECASE)
+ELIGIBILITY_RE = re.compile(
+    r"^(?:(?P<prefix>[IE])(?P<num>\d+)[.):-]|(?P<word>Inclusion|Exclusion)\s+(?:criterion\s+)?(?P<num2>\d+)[.):-])\s+(?P<text>.+)$",
+    re.IGNORECASE,
+)
 ELIGIBILITY_STOP_RE = re.compile(r"^(INCLUSION CRITERIA|EXCLUSION CRITERIA)$")
-VISIT_RE = re.compile(r"^Visit\s+(\d+)\s*[—–-]\s*(.+?)\s*\(([^)]+)\):\s*(.*)$")
-SAFETY_RE = re.compile(r"^Safety rule\s+(\d+):\s*(.*)$", re.IGNORECASE)
-DATA_RE = re.compile(r"^Data rule\s+(\d+):\s*(.*)$", re.IGNORECASE)
+VISIT_RE = re.compile(r"^Visit\s+(\d+)\s*(?:[—–-]|:)\s*(.+?)\s*\(([^)]+)\)\s*[:\-]\s*(.*)$", re.IGNORECASE)
+SAFETY_RE = re.compile(r"^Safety\s+rule\s*#?\s*(\d+)\s*[:—–-]\s*(.*)$", re.IGNORECASE)
+DATA_RE = re.compile(r"^Data\s+rule\s*#?\s*(\d+)\s*[:—–-]\s*(.*)$", re.IGNORECASE)
 
 
 @dataclass
@@ -73,9 +83,9 @@ def _section_key(title: str) -> str:
     upper = title.upper()
     if "ENDPOINT" in upper or "OBJECTIVE" in upper:
         return "endpoints"
-    if "ELIGIBILITY" in upper:
+    if "ELIGIBILITY" in upper or "INCLUSION" in upper or "EXCLUSION" in upper:
         return "eligibility"
-    if "SCHEDULE" in upper or "ASSESSMENT" in upper:
+    if "SCHEDULE" in upper or "ASSESSMENT" in upper or "VISIT" in upper:
         return "visits"
     if "SAFETY" in upper:
         return "safety"
@@ -84,17 +94,50 @@ def _section_key(title: str) -> str:
     return "other"
 
 
+def _looks_like_title(text: str) -> bool:
+    """Reject long sentences and lowercase body lines."""
+    words = clean_space(text).split()
+    if not words or len(words) > 10:
+        return False
+    if text.rstrip().endswith((".", ";", ":")):
+        return False
+    for word in words:
+        letters = [char for char in word if char.isalpha()]
+        if letters and not (letters[0].isupper() or all(char.isupper() for char in letters)):
+            return False
+    return True
+
+
+def _heading_from_line(line: str) -> tuple[str, str] | None:
+    """Find a section heading in common numbered or unnumbered formats."""
+    match = HEADING_RE.match(line)
+    if match:
+        return f"{match.group(1)}. {match.group(2)}", _section_key(match.group(2))
+    match = NUMBERED_HEADING_RE.match(line)
+    if match:
+        title = clean_space(match.group(2)).rstrip(":").strip()
+        key = _section_key(title)
+        if key != "other" and (_looks_like_title(title) or len(title.split()) <= 8):
+            return f"{match.group(1)}. {title}", key
+        return None
+    match = KNOWN_PLAIN_HEADING_RE.match(line)
+    if match:
+        title = clean_space(line).rstrip(":").strip()
+        return title, _section_key(title)
+    return None
+
+
 def _collect_sections(pages: list[str]) -> list[dict]:
     sections: list[dict] = []
     current: dict | None = None
     for page_number, page_text in enumerate(pages, start=1):
         for line in _page_lines(page_text):
-            match = HEADING_RE.match(line)
-            if match:
-                title = f"{match.group(1)}. {match.group(2)}"
+            heading = _heading_from_line(line)
+            if heading:
+                title, key = heading
                 current = {
                     "title": title,
-                    "key": _section_key(match.group(2)),
+                    "key": key,
                     "page": page_number,
                     "lines": [],
                 }
@@ -333,7 +376,12 @@ def _extract_eligibility(section: dict) -> list[ExtractedRule]:
     rules: list[ExtractedRule] = []
     items = _collect_items(section["lines"], ELIGIBILITY_RE, ELIGIBILITY_STOP_RE)
     for match, text in items:
-        prefix, number = match.group(1).upper(), int(match.group(2))
+        if match.group("prefix"):
+            prefix = match.group("prefix").upper()
+            number = int(match.group("num"))
+        else:
+            prefix = "I" if match.group("word").lower() == "inclusion" else "E"
+            number = int(match.group("num2"))
         kind = "inclusion" if prefix == "I" else "exclusion"
         structured = parse_structured(text)
         needs_review = structured is None
@@ -366,7 +414,7 @@ def _extract_visits(section: dict) -> list[ExtractedRule]:
         number = int(match.group(1))
         name = clean_space(match.group(2))
         timing = clean_space(match.group(3)).replace("+/-", "±").replace("+ / -", "±")
-        assessment_text = clean_space(match.group(4))
+        assessment_text = clean_space(text)
         assessments = [part.strip().rstrip(".") for part in assessment_text.split(";") if part.strip()]
         day_start, day_end = parse_timing(timing)
         structured = {
@@ -396,7 +444,8 @@ def _extract_visits(section: dict) -> list[ExtractedRule]:
 
 def _extract_numbered(section: dict, pattern: re.Pattern, code_prefix: str, rule_type: str, confidence: float) -> list[ExtractedRule]:
     rules: list[ExtractedRule] = []
-    items = _collect_items(section["lines"], pattern)
+    stop_re = DATA_RE if rule_type == "safety" else SAFETY_RE if rule_type == "data" else None
+    items = _collect_items(section["lines"], pattern, stop_re)
     for match, text in items:
         number = int(match.group(1))
         rules.append(
@@ -430,6 +479,8 @@ def extract_protocol(pages: list[str]) -> Extraction:
             rules.extend(_extract_visits(section))
         elif key == "safety":
             rules.extend(_extract_numbered(section, SAFETY_RE, "S", "safety", 0.94))
+            if "DATA" in section["title"].upper():
+                rules.extend(_extract_numbered(section, DATA_RE, "D", "data", 0.93))
         elif key == "data":
             rules.extend(_extract_numbered(section, DATA_RE, "D", "data", 0.93))
     rules.sort(key=lambda rule: (rule.page, _type_order(rule.type), _code_order(rule.code)))

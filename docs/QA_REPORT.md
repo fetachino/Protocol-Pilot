@@ -8,31 +8,39 @@ All data is synthetic. Every number below comes from a real local run or a CI ru
 | Check | Where it runs | Result |
 | --- | --- | --- |
 | Repo hygiene (no env files, no secrets) | CI job `Repo hygiene` | Pass |
-| Backend tests with coverage | CI job `Backend tests and coverage` | 46 passed, 2 skipped on SQLite, 92.5% coverage |
+| Backend tests with coverage | CI job `Backend tests and coverage` | 61 passed, 2 skipped on SQLite, 94.3% coverage |
 | PostgreSQL + pgvector tests | CI job `Postgres + pgvector tests` | Runs the full suite on `pgvector/pgvector:pg16` with no skips |
 | Frontend lint, unit tests, build | CI job `Frontend tests and build` | ESLint clean, 17 tests passed, 66 static pages built |
 | Evaluation accuracy gate | CI job `Evaluation accuracy gate` | Fails below 95% for eligibility, citations, visits, or amendment F1 |
 | Browser smoke test | CI job `Browser smoke test` | Runs the Playwright flow against a live API and static frontend |
-| Combined test pass rate | `backend/scripts/run_eval.py` | 63 of 63 executed tests passed (46 backend + 17 frontend) |
+| Combined test pass rate | `backend/scripts/run_eval.py` | 78 of 78 executed tests passed (61 backend + 17 frontend) |
 
 The two skipped backend tests are PostgreSQL-only checks. They are skipped on
 SQLite by design and run in the Postgres CI job.
+
+Backend tests include the OCR fallback tests (Tesseract), the demo session and
+role tests, the rate-limit test, the LLM adapter tests with fake provider
+clients, the MCP tool tests, the brand-name check, and YAML checks for Docker
+Compose, Render, and Kubernetes manifests.
 
 ## 2. Browser smoke test
 
 `demo/ui_smoke.py` drives the real UI with Playwright and checks:
 
-1. Home loads 4 seeded protocols and shows the live API pill.
+1. Home loads 4 seeded protocols, shows the live API pill, and signs in the
+   default Coordinator demo session.
 2. Upload of `HT-301_v1.0.pdf` runs the pipeline and opens the workspace.
 3. Screening all patients gives results and flags SYN-001 for human review.
-4. Resolving the screening review with a named reviewer saves and audits it.
-5. Ticking a checklist item saves and adds an audit row.
+4. Switching to the Reviewer demo session and resolving the screening review
+   saves and audits it.
+5. Switching back to Coordinator and ticking a checklist item saves and adds an
+   audit row.
 6. Uploading `HT-301_v2.0_amendment.pdf` detects 8 changes.
 7. The agent transcript shows a disagreement, a fix, approvals, and a flag.
 8. The audit trail lists the new rows and exports a JSON file.
 9. Ask returns a cited answer and an honest "not found" reply for a missing fact.
 10. The agents page shows 6 roster cards and the stored transcript.
-11. The about page shows the exact stack, tools used, evaluation table, docs, and video card.
+11. The about page shows the exact stack, tools used (including MCP), evaluation table, seven docs, and video card.
 12. Mobile layouts at 390 px do not overflow on home, workspace, or patients.
 13. When the API is blocked, reads fall back to the synthetic snapshot with a clear banner.
 
@@ -53,20 +61,32 @@ Screenshots from the run are saved in `demo/raw/screens/` (not tracked).
 | `docs/ARCHITECTURE.md` said the queue ran uploads | QA review of PR #16 | Docs now say uploads run inline and Redis is the event queue | PR #16 |
 | `render.yaml` used the deprecated `redis` type | QA review of PR #17 | Service type changed to `keyvalue` | `a1ed006` on PR #17 |
 | `docs/COMPLIANCE.md` listed the confidence threshold as 0.8 | QA review of PR #16 | Threshold corrected to 0.75 to match the code | `93082f9` on PR #16 |
+| Scanned PDFs with no text layer were rejected | Limitation review | Added Tesseract OCR fallback with `ocr_pages` metadata and audit details | OCR branch |
+| Write routes had no identity or role checks | Limitation review | Added demo sessions, signed tokens, Coordinator/Reviewer roles, and per-IP rate limits | Auth branch |
+| Public CORS allowed any origin by default | Limitation review | Default CORS list now allows local dev and the GitHub Pages origin only | Config change |
+| Offline extractor only accepted one heading and marker style | Limitation review | Added heading, marker, wrapped visit, and combined safety/data styles plus tests | Extractor branch |
+| LLM adapters were not covered by tests | Limitation review | Added mock provider, token cost, failure, provider builder, and worker tests | LLM test file |
+| YAML manifests were only checked by file existence | Limitation review | Compose, Render, and Kubernetes YAML are parsed in tests; Compose also checked with `docker compose config` | Infra test file |
+| Public MCP access was missing | Application review | Added a working read-only MCP tool server with stdio demo and tests | `backend/app/mcp_server.py`, `demo/mcp_demo.py`, `test_mcp.py` |
+| Render blueprint had a paid-only worker and no PORT support | Deployment review | Blueprint now creates the API, Postgres 16, and Key Value on free plans; Docker CMD uses `${PORT:-8000}` and PostgreSQL URLs normalize to psycopg 3 | `render.yaml`, `backend/Dockerfile`, `backend/app/db.py` |
+| Old project name appeared in early commits | Name review | Verified all current files use ProtocolPilot and added a brand-name test | `test_brand_name_is_consistent` |
 
-QA also reviewed PR #17 for the analytics export, Docker Compose file, Kubernetes
-manifests, AWS reference files, Databricks export, and Render blueprint. QA asked
-for a fix to `render.yaml` and noted that the test counts in this report were
-stale. Both were fixed before merge, and the numbers above come from the latest
-full run of `backend/scripts/run_eval.py` (46 backend tests and 17 frontend tests).
+QA also reviewed the OCR, demo session, extractor, MCP, and documentation
+changes. The latest full run of `backend/scripts/run_eval.py` passed all 78
+executed tests with 94.3% backend coverage.
 
 ## 4. Known limits
 
 - The labeled dataset has 4 base protocols and 4 amendments. High scores show
   the pipeline works as designed. Real protocols will be much harder.
 - The default extractor is deterministic and offline. It does not call an LLM,
-  so cost per document is $0.0000 and results repeat exactly.
+  so cost per document is $0.0000 and results repeat exactly. Provider adapters
+  are tested with fake clients only.
+- Demo login uses two synthetic accounts and signed tokens. It is not SSO or
+  MFA, and rate limits are in memory per API process.
 - The browser smoke test runs on every pull request, but it uses a local
-  SQLite database, not the deployed backend.
+  SQLite database, not the deployed backend. Automated checks run in Chromium.
 - The public static site can only show read-only snapshot data when the API is
   unreachable. Writes always need the API and never pretend to save.
+- OCR is read with Tesseract and OCR pages are recorded, but OCR output still
+  needs human review for clinical documents.

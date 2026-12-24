@@ -17,6 +17,8 @@ demo on synthetic data, so it is not a regulatory validation package.
 | Audit trail | Uploads, extraction, RAG indexing, checklist generation, screening, review flags and decisions, checklist updates, amendments, agent messages, agent runs, answers, and compliance decisions each write an audit row with actor, time, summary, details, and citations. | `backend/app/observability.py`, `backend/app/routers/operations.py` | `test_checklist_update_and_audit`, agent log section 7, browser smoke audit export step |
 | Agent traceability | Every agent message is stored with sender, receiver, kind, subject, body, structured data, citations, and confidence. Disagreements, fixes, and flags are visible in the app and in `docs/AGENT_LOG.md`. | `backend/app/agents/service.py` | `test_clean_huddle_has_six_messages_and_full_approval`, `test_low_confidence_creates_disagreement_fix_and_conditions` |
 | Synthetic data only | All four protocols, eight PDFs, twelve patients, and the labeled answers are synthetic. The UI and logs say so. | `backend/data/`, `docs/EVALUATION.md` | Dataset manifest and labels in `backend/data/` |
+| Demo roles and rate limits | Signed demo tokens separate Coordinator actions (upload, screen, checklist, amendments) from Reviewer decisions. Write routes check the role and the API limits requests per client IP. | `backend/app/auth.py`, `backend/app/rate_limit.py`, routers | `test_auth.py`, browser smoke role switch |
+| OCR evidence | Textless PDF pages go through Tesseract OCR. The version metadata and extraction audit row keep `ocr_pages`, so reviewers can see which pages came from OCR. | `backend/app/services/pdf.py`, `backend/app/services/pipeline.py` | `test_ocr.py` |
 
 ## 2. Audit actions written by the seeded demo
 
@@ -59,15 +61,18 @@ These are real events from the project, not made up examples:
 
 ## 4. Known gaps before real clinical use
 
-- **No login or roles.** The public demo has no auth. Real use needs SSO,
-  role-based access, and site-level data limits.
-- **No electronic signature.** Reviewer names are recorded, but there is no
-  21 CFR Part 11 style signature, identity proof, or two-person check.
+- **Demo login is not production identity.** Two synthetic accounts with signed
+  tokens cover role checks, but real use needs SSO, MFA, shared rate limits,
+  and site-level data limits.
+- **No electronic signature.** Reviewer names come from the signed-in demo
+  session and are recorded, but there is no 21 CFR Part 11 style signature,
+  identity proof, or two-person check.
 - **No retention or legal hold policy.** The demo reset button deletes local
   demo rows. A real system needs append-only audit storage, retention rules,
   and backup.
-- **No validated OCR.** Scanned PDFs with no text layer are rejected with a
-  clear error. Real protocols often need OCR and human validation.
+- **OCR needs human validation.** Scanned pages are read with Tesseract and the
+  pages used are recorded, but OCR is not validated for clinical documents.
+  Reviewers should check quotes from OCR pages before use.
 - **Small labeled set.** Accuracy is measured on 4 synthetic base protocols
   and 4 amendments. Real protocols vary more and need a larger validation set.
 - **No PHI controls.** The system is for synthetic data only. Real use needs
