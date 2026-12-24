@@ -486,7 +486,11 @@ export default function Workspace({ protocolId }: { protocolId: number }) {
               onClick={() => void handleScreen()}
               disabled={busy !== null}
             >
-              {busy === "screen" ? "Screening…" : screenedCount > 0 ? "Re-screen patients" : "Screen 12 patients"}
+              {busy === "screen"
+                ? "Screening…"
+                : screenedCount > 0
+                  ? "Re-screen patients"
+                  : `Screen ${counts.patients_total} patients`}
             </button>
           </div>
         </div>
@@ -1119,8 +1123,8 @@ function PatientsTab({
 
       {screened.length === 0 ? (
         <Notice tone="amber" title="No screening results yet">
-          Press “Screen all patients” to compare the 12 synthetic patients against every eligibility rule on
-          this version. Rules without a machine check go to a human reviewer.
+          Press “Screen all patients” to compare the {rows.length} synthetic patients against every
+          eligibility rule on this version. Rules without a machine check go to a human reviewer.
         </Notice>
       ) : (
         <div className="patient-list">
