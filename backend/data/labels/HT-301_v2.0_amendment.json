@@ -1,0 +1,657 @@
+{
+  "protocol_number": "HT-301",
+  "title": "A Phase 2b Study of GLX-301 in Adults With Type 2 Diabetes",
+  "short_title": "GLX-301 Type 2 Diabetes Study",
+  "sponsor": "Harborlight Therapeutics (synthetic)",
+  "phase": "Phase 2b",
+  "indication": "Type 2 diabetes",
+  "synopsis": "A randomized, double-blind, placebo-controlled study of GLX-301 in adults with type 2 diabetes over 24 weeks.",
+  "version_label": "2.0 Amendment 1",
+  "date": "20 December 2026",
+  "pdf": "HT-301_v2.0_amendment.pdf",
+  "page_count": 7,
+  "rules": [
+    {
+      "code": "EP1",
+      "type": "endpoint",
+      "subtype": "primary",
+      "text": "Change from baseline in HbA1c at Week 24 compared with placebo.",
+      "structured": {
+        "category": "primary"
+      },
+      "page": 2
+    },
+    {
+      "code": "EP2",
+      "type": "endpoint",
+      "subtype": "secondary",
+      "text": "Proportion of participants with HbA1c below 7.0% at Week 24.",
+      "structured": {
+        "category": "secondary"
+      },
+      "page": 2
+    },
+    {
+      "code": "EP3",
+      "type": "endpoint",
+      "subtype": "secondary",
+      "text": "Change from baseline in body weight at Week 24.",
+      "structured": {
+        "category": "secondary"
+      },
+      "page": 2
+    },
+    {
+      "code": "I1",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Age 21 years or older at the time of informed consent.",
+      "structured": {
+        "field": "age",
+        "op": ">=",
+        "value": 21,
+        "unit": "years"
+      },
+      "page": 3
+    },
+    {
+      "code": "I2",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Documented diagnosis of type 2 diabetes mellitus.",
+      "structured": {
+        "field": "diagnosis",
+        "op": "==",
+        "value": "type 2 diabetes mellitus"
+      },
+      "page": 3
+    },
+    {
+      "code": "I3",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "HbA1c between 7.0% and 10.5% at screening.",
+      "structured": {
+        "field": "hba1c",
+        "op": "between",
+        "value": [
+          7.0,
+          10.5
+        ],
+        "unit": "%"
+      },
+      "page": 3
+    },
+    {
+      "code": "I4",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Estimated glomerular filtration rate (eGFR) of at least 50 mL/min/1.73 m2.",
+      "structured": {
+        "field": "egfr",
+        "op": ">=",
+        "value": 50,
+        "unit": "mL/min/1.73 m2"
+      },
+      "page": 3
+    },
+    {
+      "code": "I5",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Body mass index (BMI) of at least 27.0 kg/m2.",
+      "structured": {
+        "field": "bmi",
+        "op": ">=",
+        "value": 27.0,
+        "unit": "kg/m2"
+      },
+      "page": 3
+    },
+    {
+      "code": "I6",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Stable dose of metformin for at least 8 weeks before screening.",
+      "structured": {
+        "field": "metformin_weeks",
+        "op": ">=",
+        "value": 8,
+        "unit": "weeks"
+      },
+      "page": 3
+    },
+    {
+      "code": "I7",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Willing and able to provide written informed consent.",
+      "structured": {
+        "field": "consent_capable",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "I8",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Investigator believes the participant is likely to adhere to the study schedule and visit plan.",
+      "structured": null,
+      "page": 3
+    },
+    {
+      "code": "E1",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Known history of type 1 diabetes.",
+      "structured": {
+        "field": "diabetes_type",
+        "op": "==",
+        "value": "type 1 diabetes"
+      },
+      "page": 3
+    },
+    {
+      "code": "E2",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Pregnancy, breastfeeding, or planned pregnancy during the study period.",
+      "structured": {
+        "field": "pregnant",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E3",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Severe renal impairment (eGFR less than 30 mL/min/1.73 m2).",
+      "structured": {
+        "field": "egfr",
+        "op": "<",
+        "value": 30,
+        "unit": "mL/min/1.73 m2"
+      },
+      "page": 3
+    },
+    {
+      "code": "E4",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "History of pancreatitis within the past 12 months.",
+      "structured": {
+        "field": "pancreatitis_history",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E5",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Current use of insulin or another injectable glucose-lowering drug.",
+      "structured": {
+        "field": "insulin_use",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E6",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Known allergy to the study drug or its excipients.",
+      "structured": {
+        "field": "study_drug_allergy",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E7",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Known history of medullary thyroid carcinoma.",
+      "structured": {
+        "field": "medullary_thyroid_cancer",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "V1",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 1 \u2014 Screening (Day -14 to -7): Informed consent; Demographics; Vital signs; Safety labs.",
+      "structured": {
+        "visit_number": 1,
+        "name": "Screening",
+        "timing": "Day -14 to -7",
+        "assessments": [
+          "Informed consent",
+          "Demographics",
+          "Vital signs",
+          "Safety labs"
+        ],
+        "day_start": -14,
+        "day_end": -7
+      },
+      "page": 4
+    },
+    {
+      "code": "V2",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 2 \u2014 Randomization and First Dose (Day 1): Eligibility review; Randomization; First dose; Electrocardiogram.",
+      "structured": {
+        "visit_number": 2,
+        "name": "Randomization and First Dose",
+        "timing": "Day 1",
+        "assessments": [
+          "Eligibility review",
+          "Randomization",
+          "First dose",
+          "Electrocardiogram"
+        ],
+        "day_start": 1,
+        "day_end": 1
+      },
+      "page": 4
+    },
+    {
+      "code": "V3",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 3 \u2014 Week 4 Follow-up (Day 28 \u00b1 3): Vital signs; HbA1c; Adverse event review.",
+      "structured": {
+        "visit_number": 3,
+        "name": "Week 4 Follow-up",
+        "timing": "Day 28 \u00b1 3",
+        "assessments": [
+          "Vital signs",
+          "HbA1c",
+          "Adverse event review"
+        ],
+        "day_start": 25,
+        "day_end": 31
+      },
+      "page": 4
+    },
+    {
+      "code": "V4",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 4 \u2014 Week 12 Follow-up (Day 84 \u00b1 7): Vital signs; HbA1c; Lipid panel; Adherence check.",
+      "structured": {
+        "visit_number": 4,
+        "name": "Week 12 Follow-up",
+        "timing": "Day 84 \u00b1 7",
+        "assessments": [
+          "Vital signs",
+          "HbA1c",
+          "Lipid panel",
+          "Adherence check"
+        ],
+        "day_start": 77,
+        "day_end": 91
+      },
+      "page": 4
+    },
+    {
+      "code": "V5",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 5 \u2014 Week 24 End of Treatment (Day 168 \u00b1 7): HbA1c; Body weight; Safety labs; Patient survey.",
+      "structured": {
+        "visit_number": 5,
+        "name": "Week 24 End of Treatment",
+        "timing": "Day 168 \u00b1 7",
+        "assessments": [
+          "HbA1c",
+          "Body weight",
+          "Safety labs",
+          "Patient survey"
+        ],
+        "day_start": 161,
+        "day_end": 175
+      },
+      "page": 4
+    },
+    {
+      "code": "V6",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 6 \u2014 Week 28 Safety Follow-up (Day 196 \u00b1 7): Safety labs; Adverse event review; Final visit.",
+      "structured": {
+        "visit_number": 6,
+        "name": "Week 28 Safety Follow-up",
+        "timing": "Day 196 \u00b1 7",
+        "assessments": [
+          "Safety labs",
+          "Adverse event review",
+          "Final visit"
+        ],
+        "day_start": 189,
+        "day_end": 203
+      },
+      "page": 4
+    },
+    {
+      "code": "S1",
+      "type": "safety",
+      "subtype": null,
+      "text": "Report any serious adverse event to the sponsor within 24 hours of awareness.",
+      "structured": {
+        "rule_number": 1
+      },
+      "page": 5
+    },
+    {
+      "code": "S2",
+      "type": "safety",
+      "subtype": null,
+      "text": "Hold study drug if alanine aminotransferase exceeds 3 times the upper limit of normal.",
+      "structured": {
+        "rule_number": 2
+      },
+      "page": 5
+    },
+    {
+      "code": "S3",
+      "type": "safety",
+      "subtype": null,
+      "text": "Discontinue study drug if eGFR falls below 30 mL/min/1.73 m2 on two tests.",
+      "structured": {
+        "rule_number": 3
+      },
+      "page": 5
+    },
+    {
+      "code": "S4",
+      "type": "safety",
+      "subtype": null,
+      "text": "Obtain a pregnancy test for participants of childbearing potential before every dose.",
+      "structured": {
+        "rule_number": 4
+      },
+      "page": 5
+    },
+    {
+      "code": "S5",
+      "type": "safety",
+      "subtype": null,
+      "text": "Report any suspected pancreatitis event to the sponsor within 24 hours.",
+      "structured": {
+        "rule_number": 5
+      },
+      "page": 5
+    },
+    {
+      "code": "D1",
+      "type": "data",
+      "subtype": null,
+      "text": "Enter all visit data in the electronic data capture system within 2 business days of the visit.",
+      "structured": {
+        "rule_number": 1
+      },
+      "page": 6
+    },
+    {
+      "code": "D2",
+      "type": "data",
+      "subtype": null,
+      "text": "Resolve any missing HbA1c value query within 5 business days.",
+      "structured": {
+        "rule_number": 2
+      },
+      "page": 6
+    },
+    {
+      "code": "D3",
+      "type": "data",
+      "subtype": null,
+      "text": "Store source documents in the trial master file for at least 15 years.",
+      "structured": {
+        "rule_number": 3
+      },
+      "page": 6
+    }
+  ],
+  "visits": [
+    {
+      "code": "V1",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 1 \u2014 Screening (Day -14 to -7): Informed consent; Demographics; Vital signs; Safety labs.",
+      "structured": {
+        "visit_number": 1,
+        "name": "Screening",
+        "timing": "Day -14 to -7",
+        "assessments": [
+          "Informed consent",
+          "Demographics",
+          "Vital signs",
+          "Safety labs"
+        ],
+        "day_start": -14,
+        "day_end": -7
+      },
+      "page": 4
+    },
+    {
+      "code": "V2",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 2 \u2014 Randomization and First Dose (Day 1): Eligibility review; Randomization; First dose; Electrocardiogram.",
+      "structured": {
+        "visit_number": 2,
+        "name": "Randomization and First Dose",
+        "timing": "Day 1",
+        "assessments": [
+          "Eligibility review",
+          "Randomization",
+          "First dose",
+          "Electrocardiogram"
+        ],
+        "day_start": 1,
+        "day_end": 1
+      },
+      "page": 4
+    },
+    {
+      "code": "V3",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 3 \u2014 Week 4 Follow-up (Day 28 \u00b1 3): Vital signs; HbA1c; Adverse event review.",
+      "structured": {
+        "visit_number": 3,
+        "name": "Week 4 Follow-up",
+        "timing": "Day 28 \u00b1 3",
+        "assessments": [
+          "Vital signs",
+          "HbA1c",
+          "Adverse event review"
+        ],
+        "day_start": 25,
+        "day_end": 31
+      },
+      "page": 4
+    },
+    {
+      "code": "V4",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 4 \u2014 Week 12 Follow-up (Day 84 \u00b1 7): Vital signs; HbA1c; Lipid panel; Adherence check.",
+      "structured": {
+        "visit_number": 4,
+        "name": "Week 12 Follow-up",
+        "timing": "Day 84 \u00b1 7",
+        "assessments": [
+          "Vital signs",
+          "HbA1c",
+          "Lipid panel",
+          "Adherence check"
+        ],
+        "day_start": 77,
+        "day_end": 91
+      },
+      "page": 4
+    },
+    {
+      "code": "V5",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 5 \u2014 Week 24 End of Treatment (Day 168 \u00b1 7): HbA1c; Body weight; Safety labs; Patient survey.",
+      "structured": {
+        "visit_number": 5,
+        "name": "Week 24 End of Treatment",
+        "timing": "Day 168 \u00b1 7",
+        "assessments": [
+          "HbA1c",
+          "Body weight",
+          "Safety labs",
+          "Patient survey"
+        ],
+        "day_start": 161,
+        "day_end": 175
+      },
+      "page": 4
+    },
+    {
+      "code": "V6",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 6 \u2014 Week 28 Safety Follow-up (Day 196 \u00b1 7): Safety labs; Adverse event review; Final visit.",
+      "structured": {
+        "visit_number": 6,
+        "name": "Week 28 Safety Follow-up",
+        "timing": "Day 196 \u00b1 7",
+        "assessments": [
+          "Safety labs",
+          "Adverse event review",
+          "Final visit"
+        ],
+        "day_start": 189,
+        "day_end": 203
+      },
+      "page": 4
+    }
+  ],
+  "base_file": "HT-301_v1.0.pdf",
+  "changes": [
+    {
+      "rule_type": "endpoint",
+      "change_type": "changed",
+      "title": "EP1 primary changed",
+      "old_text": "Change from baseline in HbA1c at Week 24.",
+      "new_text": "Change from baseline in HbA1c at Week 24 compared with placebo.",
+      "old_page": 2,
+      "new_page": 2,
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium"
+    },
+    {
+      "rule_type": "inclusion",
+      "change_type": "changed",
+      "title": "I1 Inclusion criterion changed",
+      "old_text": "Age 18 years or older at the time of informed consent.",
+      "new_text": "Age 21 years or older at the time of informed consent.",
+      "old_page": 3,
+      "new_page": 3,
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "medium"
+    },
+    {
+      "rule_type": "inclusion",
+      "change_type": "changed",
+      "title": "I4 Inclusion criterion changed",
+      "old_text": "Estimated glomerular filtration rate (eGFR) of at least 45 mL/min/1.73 m2.",
+      "new_text": "Estimated glomerular filtration rate (eGFR) of at least 50 mL/min/1.73 m2.",
+      "old_page": 3,
+      "new_page": 3,
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "medium"
+    },
+    {
+      "rule_type": "inclusion",
+      "change_type": "changed",
+      "title": "I8 Inclusion criterion changed",
+      "old_text": "Investigator believes the participant is likely to adhere to the study schedule.",
+      "new_text": "Investigator believes the participant is likely to adhere to the study schedule and visit plan.",
+      "old_page": 3,
+      "new_page": 3,
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium"
+    },
+    {
+      "rule_type": "exclusion",
+      "change_type": "added",
+      "title": "E7 Exclusion criterion added",
+      "old_text": "",
+      "new_text": "Known history of medullary thyroid carcinoma.",
+      "old_page": null,
+      "new_page": 3,
+      "fields_changed": [],
+      "significance": "medium"
+    },
+    {
+      "rule_type": "visit",
+      "change_type": "changed",
+      "title": "V4 Visit changed",
+      "old_text": "Visit 4 \u2014 Week 12 Follow-up (Day 84 \u00b1 5): Vital signs; HbA1c; Lipid panel; Adherence check.",
+      "new_text": "Visit 4 \u2014 Week 12 Follow-up (Day 84 \u00b1 7): Vital signs; HbA1c; Lipid panel; Adherence check.",
+      "old_page": 4,
+      "new_page": 4,
+      "fields_changed": [
+        "timing"
+      ],
+      "significance": "high"
+    },
+    {
+      "rule_type": "safety",
+      "change_type": "added",
+      "title": "S5 Safety rule added",
+      "old_text": "",
+      "new_text": "Report any suspected pancreatitis event to the sponsor within 24 hours.",
+      "old_page": null,
+      "new_page": 5,
+      "fields_changed": [],
+      "significance": "high"
+    },
+    {
+      "rule_type": "data",
+      "change_type": "changed",
+      "title": "D1 Data rule changed",
+      "old_text": "Enter all visit data in the electronic data capture system within 3 business days of the visit.",
+      "new_text": "Enter all visit data in the electronic data capture system within 2 business days of the visit.",
+      "old_page": 6,
+      "new_page": 6,
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium"
+    }
+  ],
+  "change_stats": {
+    "added": 2,
+    "removed": 0,
+    "changed": 6,
+    "total": 8
+  }
+}
