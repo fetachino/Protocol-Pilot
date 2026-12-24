@@ -1,0 +1,346 @@
+# ProtocolPilot agent log
+
+ProtocolPilot uses six agents that work together through structured messages.
+Every message has a sender, a receiver, a kind, a subject, a body, optional
+citations, and a confidence score. The same messages appear in the app on the
+Agents page and on each protocol's Agents tab.
+
+This file is generated from real seeded demo runs in a throwaway database and
+from the real GitHub pull request, review, and issue history. To rebuild it:
+`cd backend` then `python scripts/export_agent_log.py`.
+
+Generated: 2026-12-24 01:01 UTC
+
+> All data here is synthetic. No real patient data is used.
+
+## 1. Message format
+
+| Field | Meaning |
+| --- | --- |
+| `from_agent`, `to_agent` | Who sent the message and who should read it |
+| `kind` | `proposal`, `decision`, `handoff`, `review`, `disagreement`, `fix`, `flag`, or `approval` |
+| `subject`, `body` | Short title and the plain-English message |
+| `structured` | Machine-readable facts such as counts, checks, or decisions |
+| `citations` | Page number, quote, and section for evidence |
+| `confidence` | Score from 0 to 1. Low scores are flagged for a human reviewer |
+
+Need help reading a kind? A **disagreement** means QA found a problem.
+A **fix** means the backend applied a correction. A **flag** means a person
+must review the item before it can be approved.
+
+## 2. The six agents
+
+| Agent | Branch | Mission |
+| --- | --- | --- |
+| Product Manager Agent (`product_manager`) | `agent/product-manager` | Reads Jira-style tickets and writes user stories, acceptance criteria, and priorities. |
+| Architect Agent (`architect`) | `agent/architect` | Designs the API, database, agent workflow, and system diagram. |
+| Backend Developer Agent (`backend_developer`) | `agent/backend` | Builds document ingestion, RAG, extraction, and APIs. |
+| Frontend Developer Agent (`frontend_developer`) | `agent/frontend` | Builds a clean, accessible dashboard. |
+| QA Tester Agent (`qa_tester`) | `agent/qa` | Writes and runs tests, checks extraction accuracy, and blocks bad merges. |
+| Compliance and Audit Agent (`compliance_auditor`) | `agent/compliance` | Checks every answer has a citation, logs decisions, and flags low confidence items for human review. |
+
+## 3. Real pull request and review history
+
+Each agent worked on its own branch. QA reviewed every pull request and CI
+had to pass before merge.
+
+| PR | Agent branch | Title | Opened | Merged | Link |
+| --- | --- | --- | --- | --- | --- |
+| #11 | `agent/product-manager` | docs(pm): add ProtocolPilot PRD and ticket breakdown | 2026-12-23 23:24 UTC | 2026-12-23 23:25 UTC | [PR #11](https://github.com/fetachino/Protocol-Pilot/pull/11) |
+| #12 | `agent/architect` | docs(architect): add architecture and API contract | 2026-12-23 23:28 UTC | 2026-12-23 23:29 UTC | [PR #12](https://github.com/fetachino/Protocol-Pilot/pull/12) |
+| #13 | `agent/backend` | feat(backend): add FastAPI ingestion, RAG, screening, amendments, and six-agent workflow | 2026-12-24 00:02 UTC | 2026-12-24 00:04 UTC | [PR #13](https://github.com/fetachino/Protocol-Pilot/pull/13) |
+| #14 | `agent/frontend` | feat(frontend): add ProtocolPilot dashboard, custom brand, protocol workspace, and field guide | 2026-12-24 00:39 UTC | 2026-12-24 00:42 UTC | [PR #14](https://github.com/fetachino/Protocol-Pilot/pull/14) |
+| #15 | `agent/qa` | test(qa): add evaluation harness, Postgres pgvector CI, browser smoke test, and QA report | 2026-12-24 00:51 UTC | 2026-12-24 00:53 UTC | [PR #15](https://github.com/fetachino/Protocol-Pilot/pull/15) |
+
+### QA review comments
+
+**PR #11 · fetachino · 2026-12-23T23:25:05Z**
+
+QA Tester Agent review: PASS with notes.
+
+- All ten tickets (PROTO-101 to PROTO-110) have a story, priority, and acceptance criteria.
+- P0 stories map to the trusted extraction, screening, change control, and audit slices.
+- Note for later PRs: tests must prove each acceptance criterion, especially the rule that low confidence items never auto-approve.
+- No blocking issues found in this docs-only change.
+
+**PR #12 · fetachino · 2026-12-23T23:28:45Z**
+
+QA Tester Agent review: PASS with one build note.
+
+- The API contract covers every PRD story and names the exact response fields.
+- The citation gate and human review rule are clear.
+- Build note for Backend: the frontend will rely on counts, reviews, amendment stats, and evaluation fields without null surprises. Backend tests must lock these shapes.
+- No blocking issues.
+
+**PR #13 · fetachino · 2026-12-24T00:03:09Z**
+
+## QA review - PASS with one follow-up
+
+I read the diff against docs/API.md and ran the backend suite.
+
+### What I checked
+- Upload rejects empty files, wrong extensions, fake PDFs, broken PDFs, blank pages, and PDFs with no protocol sections. Size limit returns 413.
+- Every extracted rule stores a page and quote, and the citation check runs before compliance approval.
+- Screening returns a check for each eligibility rule. A failed rule wins over an uncertain rule. Rules with no machine check (I8) go to human review.
+- Resolving a screening review updates the screening and writes an audit event. Resolving a rule review clears the flag and re-screens.
+- The agent graph sends 6 messages for a clean protocol and 9 messages (disagreement, fix, re-check, approval, flag) when a low-confidence rule exists. Invalid citations block compliance.
+- A bad amendment leaves the active version unchanged. A good amendment switches the active version and the diff is 8 changes for HT-301.
+- Audit, export, Prometheus metrics, JSON logs, and the worker fallback work.
+
+### Follow-up (not a code blocker)
+- docs/ARCHITECTURE.md shows the Redis worker as the owner of ingestion, but the code runs ingestion inside the upload request and uses Redis as an audit/event queue. Please correct the doc in the compliance/docs branch so the diagram matches the code.
+- The 2 pgvector tests need a real PostgreSQL service, so they are skipped on SQLite. The QA branch adds a Postgres CI job so they run there.
+
+Verdict: safe to merge. The API contract and tests line up.
+
+**PR #14 · fetachino · 2026-12-24T00:40:35Z**
+
+## QA review - one small fix, then merge
+
+I ran the browser smoke flow against the live API and the static build. All main flows work: upload, screening, review resolve, checklist tick, amendment diff, agent transcript, audit export, ask + refusal, agents page, about page, mobile layout, and snapshot fallback.
+
+### Checks
+- Lint, Vitest (17 tests), and static build pass.
+- No horizontal overflow at 390 px on home, workspace, and patients.
+- Every write shows a clear error when the API is offline. Reads fall back to the snapshot with a visible banner.
+- Favicon and logo load with 200.
+- The About page includes the full stack list, tools used, evaluation table, and docs links.
+
+### Fix request before merge
+- In Workspace.tsx the header button label is hard-coded as Screen 12 patients. Use protocol.counts.patients_total so the label stays correct if the synthetic roster changes. Also use it in the patients toolbar copy.
+
+Everything else looks good. I will re-check after the fix commit.
+
+**PR #14 · fetachino · 2026-12-24T00:42:38Z**
+
+## QA re-check - PASS
+
+The header button and patients copy now use the loaded patient count. Lint, Vitest (17 tests), build, and all CI checks pass on commit e98243f. Safe to merge.
+
+**PR #15 · fetachino · 2026-12-24T00:53:30Z**
+
+## QA review - PASS
+
+All six CI jobs passed on commit 3fa9eeb:
+- Repo hygiene
+- Backend tests and coverage (42 passed, 2 skipped on SQLite, 92.4% coverage)
+- Postgres + pgvector tests (full suite on pgvector/pgvector:pg16, no skips)
+- Frontend tests and build (17 passed, 66 static pages)
+- Evaluation accuracy gate (all four accuracy gates pass)
+- Browser smoke test (13 Playwright flows passed against a live API and static frontend)
+
+The evaluation report now shows 59 of 59 combined tests and backend coverage. The About page reads the same fields. Ready to merge.
+
+## 4. Tickets (GitHub Issues used like Jira)
+
+| Issue | Title | Labels | State | Link |
+| --- | --- | --- | --- | --- |
+| #1 | [PROTO-101] Upload protocol PDF and extract cited rules | priority:P0, agent:backend | CLOSED | [#1](https://github.com/fetachino/Protocol-Pilot/issues/1) |
+| #2 | [PROTO-102] Build rule data model and RAG index | priority:P0, agent:architect | CLOSED | [#2](https://github.com/fetachino/Protocol-Pilot/issues/2) |
+| #3 | [PROTO-103] Generate a site checklist from extracted rules | priority:P0, agent:backend | CLOSED | [#3](https://github.com/fetachino/Protocol-Pilot/issues/3) |
+| #4 | [PROTO-104] Screen synthetic patients and flag uncertain cases | priority:P0, agent:compliance | CLOSED | [#4](https://github.com/fetachino/Protocol-Pilot/issues/4) |
+| #5 | [PROTO-105] Upload an amendment and detect changed rules | priority:P0, agent:backend | CLOSED | [#5](https://github.com/fetachino/Protocol-Pilot/issues/5) |
+| #6 | [PROTO-106] Show six agents talking with structured messages | priority:P1, agent:product-manager | CLOSED | [#6](https://github.com/fetachino/Protocol-Pilot/issues/6) |
+| #7 | [PROTO-107] Add audit trail and observability metrics | priority:P0, agent:compliance | CLOSED | [#7](https://github.com/fetachino/Protocol-Pilot/issues/7) |
+| #8 | [PROTO-108] Build a distinct, accessible dashboard and brand | priority:P1, agent:frontend | CLOSED | [#8](https://github.com/fetachino/Protocol-Pilot/issues/8) |
+| #9 | [PROTO-109] Create labeled evaluation data and report accuracy | priority:P0, agent:qa | OPEN | [#9](https://github.com/fetachino/Protocol-Pilot/issues/9) |
+| #10 | [PROTO-110] Deploy publicly and publish the narrated demo | priority:P1, agent:architect | OPEN | [#10](https://github.com/fetachino/Protocol-Pilot/issues/10) |
+
+## 5. Agent messages from the seeded synthetic demo
+
+Each seeded protocol was ingested by the backend. The agent graph ran on the
+active version and stored every message below.
+
+| Run | Protocol | Version | Messages | Kinds | Summary |
+| --- | --- | --- | --- | --- | --- |
+| 1 | HT-301 | 1.0 Original | 9 | approval: 2, decision: 1, disagreement: 1, fix: 1, flag: 1, handoff: 2, proposal: 1 | QA raised a human review gate, Backend applied the fix, and Compliance approved with conditions. |
+| 2 | HT-301 | 2.0 Amendment 1 | 9 | approval: 2, decision: 1, disagreement: 1, fix: 1, flag: 1, handoff: 2, proposal: 1 | QA raised a human review gate, Backend applied the fix, and Compliance approved with conditions. |
+| 3 | HT-402 | 1.0 Original | 6 | approval: 1, decision: 1, handoff: 2, proposal: 1, review: 1 | All six agents approved: every rule has a valid citation and no low confidence items were found. |
+| 4 | HT-402 | 2.0 Amendment 1 | 6 | approval: 1, decision: 1, handoff: 2, proposal: 1, review: 1 | All six agents approved: every rule has a valid citation and no low confidence items were found. |
+| 5 | HT-501 | 1.0 Original | 6 | approval: 1, decision: 1, handoff: 2, proposal: 1, review: 1 | All six agents approved: every rule has a valid citation and no low confidence items were found. |
+| 6 | HT-501 | 2.0 Amendment 1 | 6 | approval: 1, decision: 1, handoff: 2, proposal: 1, review: 1 | All six agents approved: every rule has a valid citation and no low confidence items were found. |
+| 7 | HT-601 | 1.0 Original | 6 | approval: 1, decision: 1, handoff: 2, proposal: 1, review: 1 | All six agents approved: every rule has a valid citation and no low confidence items were found. |
+| 8 | HT-601 | 2.0 Amendment 1 | 6 | approval: 1, decision: 1, handoff: 2, proposal: 1, review: 1 | All six agents approved: every rule has a valid citation and no low confidence items were found. |
+
+Total: **8 runs** and **54 messages**. Kinds: approval: 10, decision: 8, disagreement: 2, fix: 2, flag: 2, handoff: 16, proposal: 8, review: 6.
+
+### Featured run: disagreement, fix, and human review flag
+
+Protocol **HT-301** version **2.0 Amendment 1** · run #2 · 9 messages · QA raised a human review gate, Backend applied the fix, and Compliance approved with conditions.
+
+**#1 · Product Manager Agent → Architect Agent** (`product_manager` → `architect`)  
+Kind: **proposal** (Proposal) · confidence: **0.93** · subject: **Stories ready for HT-301 2.0 Amendment 1**
+
+I read 10 Jira-style tickets (PROTO-101 to PROTO-110) and set 7 as P0 for this huddle. For HT-301 2.0 Amendment 1, the priority is trusted extraction with page citations, a clear site checklist, and a human review gate for anything uncertain.
+
+Structured data: `{"tickets_read": ["PROTO-101", "PROTO-102", "PROTO-103", "PROTO-104", "PROTO-105", "PROTO-106", "PROTO-107", "PROTO-108", "PROTO-109", "PROTO-110"], "p0": ["PROTO-101", "PROTO-102", "PROTO-103", "PROTO-104", "PROTO-105", "PROTO-107", "PROTO-109"], "p1": ["PROTO-106", "PROTO-108", "PROTO-110"], "stories": [{"id": "PROTO-101", "title": "Upload protocol PDF and extract cited rules", "priority": "P0", "owner": "backend_developer"}, {"id": "PROTO-102", "title": "Build rule data model and RAG index", "priority": "P0", "owner": "architect"}, {"id": "PROTO-103", "title": "Generate a site checklist from extracted rules", "priority": "P0", "owner": "backend_developer"}, {"id": "PROTO-104", "title": "…`
+
+**#2 · Architect Agent → Backend Developer Agent** (`architect` → `backend_developer`)  
+Kind: **decision** (Decision) · confidence: **0.94** · subject: **Versioned design is ready**
+
+I mapped the P0 stories to our versioned design. Rules, checklist items, and RAG chunks are stored per protocol version, so every amendment compares cleanly with the last active version. The API returns citations with every rule, screening check, and answer.
+
+Structured data: `{"api": ["POST /api/protocols/upload", "POST /api/protocols/{id}/screen", "POST /api/protocols/{id}/amendments", "POST /api/protocols/{id}/agents/run", "GET /api/protocols/{id}/audit"], "tables": ["protocol_versions", "rules", "chunks", "checklist_items", "screenings", "reviews", "amendments", "changes", "audit_events"], "workflow": "langgraph_six_agent_huddle", "version_scope": "version_id on rules, chunks, checklist, screenings, and amendments"}`
+
+**#3 · Backend Developer Agent → Frontend Developer Agent** (`backend_developer` → `frontend_developer`)  
+Kind: **handoff** (Handoff) · confidence: **0.96** · subject: **Extraction and RAG index are ready**
+
+Extraction for HT-301 2.0 Amendment 1 is ready: 15 eligibility rules, 6 visits, 3 endpoints, 5 safety rules, and 3 data rules. Every rule stores a page and a quote from that page. The RAG index has 20 chunks. The amendment diff found 8 changes: 2 added, 0 removed, 6 changed.
+
+Citations:
+- Page 2 · 2. STUDY OBJECTIVES AND ENDPOINTS: “Change from baseline in HbA1c at Week 24 compared with placebo.”
+- Page 3 · 3. ELIGIBILITY CRITERIA: “Age 21 years or older at the time of informed consent.”
+- Page 3 · 3. ELIGIBILITY CRITERIA: “Known history of type 1 diabetes.”
+- Page 4 · 4. STUDY SCHEDULE AND ASSESSMENTS: “Visit 1 — Screening (Day -14 to -7): Informed consent; Demographics; Vital signs; Safety labs.”
+
+Structured data: `{"counts": {"total": 32, "inclusion": 8, "exclusion": 7, "visits": 6, "endpoints": 3, "safety": 5, "data": 3, "checklist": 15, "chunks": 20}, "total_rules": 32, "chunks": 20, "checklist_tasks": 15, "amendment": true, "change_stats": {"added": 2, "removed": 0, "changed": 6, "total": 8}}`
+
+**#4 · Frontend Developer Agent → QA Tester Agent** (`frontend_developer` → `qa_tester`)  
+Kind: **handoff** (Handoff) · confidence: **0.92** · subject: **Workspace screens are ready for QA**
+
+The workspace can show all 32 rules with citation chips, a checklist of 15 tasks, and a patient review panel. Status always has a text label as well as a color. I am sending this to QA for a citation and safety check.
+
+Structured data: `{"screens": ["Overview", "Rules", "Checklist", "Patients", "Amendments", "Agents", "Audit"], "citation_chips": true, "text_status_labels": true, "keyboard_focus": true, "checklist_tasks": 15}`
+
+**#5 · QA Tester Agent → Backend Developer Agent** (`qa_tester` → `backend_developer`)  
+Kind: **disagreement** (Disagreement) · confidence: **0.9** · subject: **Block auto-approval for I8**
+
+I checked 32 rules for HT-301 2.0 Amendment 1 and found 1 issue(s). Rule(s) I8 need human judgment or score below the confidence threshold. I disagree with auto-approval: every uncertain screening must go to a named human reviewer.
+
+Citations:
+- Page 3 · 3. ELIGIBILITY CRITERIA: “Investigator believes the participant is likely to adhere to the study schedule and visit plan.”
+
+Structured data: `{"issues": [{"type": "low_confidence", "severity": "fix", "code": "I8", "confidence": 0.6, "detail": "Needs human judgment: this criterion is not machine-checkable."}], "merge_gate": "blocked_until_fix", "requested_fix": "route uncertain screenings to human review and block uncited rules", "rules_checked": 32}`
+
+**#6 · Backend Developer Agent → QA Tester Agent** (`backend_developer` → `qa_tester`)  
+Kind: **fix** (Fix) · confidence: **0.95** · subject: **Fix applied: uncertain cases go to human review**
+
+Fix applied. The screening gate now marks any patient with an uncertain rule as needs_review, so I8 can never be auto-approved. 1 low confidence rule(s) remain flagged for a named human reviewer before any patient is marked eligible.
+
+Citations:
+- Page 3 · 3. ELIGIBILITY CRITERIA: “Investigator believes the participant is likely to adhere to the study schedule and visit plan.”
+
+Structured data: `{"fix": "screening_uncertain_gate", "flagged_codes": ["I8"], "invalid_codes": [], "auto_approve": false, "requires_named_reviewer": true}`
+
+**#7 · QA Tester Agent → Compliance and Audit Agent** (`qa_tester` → `compliance_auditor`)  
+Kind: **approval** (Approval) · confidence: **0.93** · subject: **Re-check passed: human review gate is in place**
+
+Re-check complete. The human review gate is in place and tested, and uncited rules would be blocked. I approve the technical result. 1 item(s) still need a human decision before any patient can be eligible.
+
+Citations:
+- Page 3 · 3. ELIGIBILITY CRITERIA: “Investigator believes the participant is likely to adhere to the study schedule and visit plan.”
+
+Structured data: `{"approved": true, "gate_verified": true, "remaining_human_review": ["I8"], "merge_gate": "pass_with_conditions"}`
+
+**#8 · Compliance and Audit Agent → Product Manager Agent** (`compliance_auditor` → `product_manager`)  
+Kind: **approval** (Approval) · confidence: **0.95** · subject: **Approved with conditions: human review required**
+
+I checked citations and decisions for HT-301 2.0 Amendment 1. All 32 rules have a valid page citation, so coverage is 100%. 1 low confidence item(s) (I8) need a named human reviewer before any patient can be marked eligible. I logged this decision in the audit trail.
+
+Citations:
+- Page 3 · 3. ELIGIBILITY CRITERIA: “Investigator believes the participant is likely to adhere to the study schedule and visit plan.”
+
+Structured data: `{"decision": "approved_with_conditions", "citation_coverage": 1.0, "low_confidence_codes": ["I8"], "conditions": ["A named reviewer must accept or reject every flagged item."], "logged": true}`
+
+**#9 · Compliance and Audit Agent → all** (`compliance_auditor` → `all`)  
+Kind: **flag** (Flag for human review) · confidence: **0.95** · subject: **Human review queue: 1 rule(s) flagged**
+
+Open human review items: I8. These rules cannot auto-approve a patient. A reviewer must accept or reject each flagged item and add a note, and the decision will be logged.
+
+Citations:
+- Page 3 · 3. ELIGIBILITY CRITERIA: “Investigator believes the participant is likely to adhere to the study schedule and visit plan.”
+
+Structured data: `{"flagged_codes": ["I8"], "open_review_count": 1, "requires_human": true}`
+
+### Clean run: all six agents agree
+
+Protocol **HT-402** version **2.0 Amendment 1** · run #4 · 6 messages
+
+| # | From | To | Kind | Subject | Confidence |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Product Manager Agent | Architect Agent | proposal | Stories ready for HT-402 2.0 Amendment 1 | 0.93 |
+| 2 | Architect Agent | Backend Developer Agent | decision | Versioned design is ready | 0.94 |
+| 3 | Backend Developer Agent | Frontend Developer Agent | handoff | Extraction and RAG index are ready | 0.96 |
+| 4 | Frontend Developer Agent | QA Tester Agent | handoff | Workspace screens are ready for QA | 0.92 |
+| 5 | QA Tester Agent | Compliance and Audit Agent | review | QA pass: citations are complete | 0.92 |
+| 6 | Compliance and Audit Agent | Product Manager Agent | approval | Approved: every rule has a valid citation | 0.96 |
+
+Message bodies from the clean run:
+
+- **#1 Stories ready for HT-402 2.0 Amendment 1** — I read 10 Jira-style tickets (PROTO-101 to PROTO-110) and set 7 as P0 for this huddle. For HT-402 2.0 Amendment 1, the priority is trusted extraction with page citations, a clear site checklist, and a human review gate for anything uncertain.
+- **#2 Versioned design is ready** — I mapped the P0 stories to our versioned design. Rules, checklist items, and RAG chunks are stored per protocol version, so every amendment compares cleanly with the last active version. The API returns citations with every rule, screening check, and answer.
+- **#3 Extraction and RAG index are ready** — Extraction for HT-402 2.0 Amendment 1 is ready: 11 eligibility rules, 6 visits, 4 endpoints, 4 safety rules, and 3 data rules. Every rule stores a page and a quote from that page. The RAG index has 19 chunks. The amendment diff found 7 changes: 2 added, 0 removed, 5 changed.
+- **#4 Workspace screens are ready for QA** — The workspace can show all 28 rules with citation chips, a checklist of 14 tasks, and a patient review panel. Status always has a text label as well as a color. I am sending this to QA for a citation and safety check.
+- **#5 QA pass: citations are complete** — I checked 28 rules for HT-402 2.0 Amendment 1. Every rule has a page and a quote on that page. No low confidence rules were found. I approve the technical result and send it to compliance.
+- **#6 Approved: every rule has a valid citation** — I checked citations and decisions for HT-402 2.0 Amendment 1. All 28 rules have a valid page citation, so coverage is 100%. No low confidence rules were found. Every rule check still shows its citation to the reviewer. I logged this decision in the audit trail.
+
+## 6. Compliance block example
+
+The compliance agent blocks a version when a rule citation is missing or
+does not match the page. This example feeds the real agent graph a broken
+citation and shows what it returns.
+
+- Decisions returned: **blocked**
+- Messages: **8**
+
+- **Architect Agent → Backend Developer Agent** (`decision`): Versioned design is ready — I mapped the P0 stories to our versioned design. Rules, checklist items, and RAG chunks are stored per protocol version, so every amendment compares cleanly with the last active version. The API returns citations with every rule, screening check, and answer.
+- **QA Tester Agent → Backend Developer Agent** (`disagreement`): Block merge: 1 rule(s) lack a valid citation — I checked 28 rules for HT-402 2.0 Amendment 1 and 1 rule(s) have a missing or invalid page citation: I1. I disagree with release until every rule cites its page.
+- **QA Tester Agent → Compliance and Audit Agent** (`approval`): Re-check passed: human review gate is in place — Re-check complete. The human review gate is in place and tested, and uncited rules would be blocked. I approve the technical result. 0 item(s) still need a human decision before any patient can be eligible.
+- **Compliance and Audit Agent → Product Manager Agent** (`flag`): Blocked: citations are missing — I cannot approve HT-402 2.0 Amendment 1. 1 rule(s) have a missing or invalid citation: I1. Citation coverage is 96%. I logged this decision in the audit trail.
+
+## 7. Citation and audit checks
+
+Every rule was checked against the actual PDF page text.
+
+| Protocol | Version | Rules | Valid citations | Invalid citations | Citation coverage | Checked messages | Valid message citations |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| HT-301 | 2.0 Amendment 1 | 32 | 32 | 0 | 100.0% | 6 | 6 |
+| HT-402 | 2.0 Amendment 1 | 28 | 28 | 0 | 100.0% | 3 | 3 |
+| HT-501 | 2.0 Amendment 1 | 28 | 28 | 0 | 100.0% | 3 | 3 |
+| HT-601 | 2.0 Amendment 1 | 28 | 28 | 0 | 100.0% | 3 | 3 |
+
+Rule citations: **116 of 116 valid** (100.0%). Agent messages with citations: **15 of 15 valid**.
+
+### Human review queue
+
+Low confidence rules and uncertain screening results stop for a named person.
+The system never auto-approves them.
+
+| Review | Kind | Protocol | Version | Title | Confidence | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | rule | HT-301 | 1.0 Original | I8 needs human review | 0.6 | open (old version, kept for history) |
+| 2 | rule | HT-301 | 2.0 Amendment 1 | I8 needs human review | 0.6 | open (active) |
+| 3 | screening | HT-301 | 2.0 Amendment 1 | SYN-001 needs human review | 0.6 | open (active) |
+
+The workspace only shows open reviews for the active version, so the old
+version review stays in history but does not block the current amendment.
+
+### Example human decision (run in the throwaway database)
+
+A named reviewer resolved one screening review using the real review service.
+These audit rows were written by that action:
+
+| Audit row | Actor | Action | Summary | Confidence |
+| --- | --- | --- | --- | --- |
+| 84 | Dr. Maya Chen | review_resolved | Dr. Maya Chen accepted the screening review for SYN-001. | 1.0 |
+
+### Audit trail totals after seeding
+
+| Action | Rows |
+| --- | --- |
+| `agent_message` | 24 |
+| `agent_run_completed` | 8 |
+| `checklist_generated` | 8 |
+| `compliance_decision` | 8 |
+| `extraction_completed` | 8 |
+| `rag_indexed` | 8 |
+| `amendment_diffed` | 4 |
+| `amendment_uploaded` | 4 |
+| `protocol_uploaded` | 4 |
+| `screening_run` | 4 |
+| `review_flagged` | 3 |
+| `review_resolved` | 1 |
+
+Every upload, screening, review decision, checklist change, amendment,
+agent message, and answer writes an audit row with a timestamp and actor.
+The app also exports the full audit trail as JSON.

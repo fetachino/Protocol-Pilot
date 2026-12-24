@@ -32,11 +32,10 @@ flowchart LR
     RAG --> DB
     RULES --> DB
     AUDIT --> DB
-    API --> Q[(Redis queue)]
-    Q --> WORKER[Worker process]
-    WORKER --> ING
-    API --> REDIS[(Redis cache and rate data)]
-    API --> LOGS[CloudWatch or stdout JSON logs]
+    API --> Q[(Redis event queue)]
+    Q --> WORKER[Event log worker]
+    WORKER --> LOGS[CloudWatch or stdout JSON logs]
+    API --> LOGS
     API --> PROM[Prometheus /metrics]
     DB -. optional export .-> UC[Databricks Unity Catalog]
 ```
@@ -71,7 +70,7 @@ flowchart LR
 | Relational data | SQLite file in `backend/storage` | PostgreSQL 16 |
 | Vector embeddings | JSON array in SQLite | pgvector `vector(384)` column |
 | Uploaded PDFs | `backend/storage/uploads` | AWS S3 bucket |
-| Queue | In-process worker thread | Redis list with background worker |
+| Queue | Inline in the API process | Redis list of audit and request events consumed by the event worker (`python -m app.worker`). Uploads always run inside the API request and return errors directly to the user. |
 | Logs and metrics | stdout JSON and Prometheus text | CloudWatch Logs and Metrics |
 
 The SQLAlchemy models use PostgreSQL when `DATABASE_URL` starts with
@@ -287,7 +286,7 @@ ProtocolPilot uses this stack, which matches the target role profile:
 | Data and delivery | **PostgreSQL**, Docker, Kubernetes, GitHub Actions CI/CD | pgvector database, Dockerfiles and Compose, Kubernetes manifests, and CI plus Pages deploy workflows. |
 | LLM APIs | OpenAI, Azure OpenAI, Anthropic, Bedrock | One provider adapter with offline default and optional keys from env vars. |
 
-Additional tools: Redis for the queue, pypdf for PDF text, reportlab for the
+Additional tools: Redis for the event queue, pypdf for PDF text, reportlab for the
 synthetic PDFs, pytest and pytest-cov for tests, Playwright with Chrome for
 browser checks and demo recording, edge-tts for narration, and ffmpeg for video.
 
@@ -304,14 +303,14 @@ browser checks and demo recording, edge-tts for narration, and ffmpeg for video.
 
 - **Render**: `render.yaml` blueprint defines the API web service, a static
   frontend, PostgreSQL with pgvector, and Redis.
-- **AWS**: S3 for PDFs behind an IAM role, ECS Fargate for the API and worker,
-  RDS PostgreSQL with pgvector, ElastiCache Redis, CloudWatch logs and alarms,
-  and Lambda for queued ingestion jobs. The reference manifest lives in
-  `infra/aws/`.
-- **Kubernetes**: manifests in `infra/k8s/` run the API, worker, and frontend
-  with readiness and liveness probes.
+- **AWS**: S3 for PDFs behind an IAM role, ECS Fargate for the API and the
+  event log worker, RDS PostgreSQL with pgvector, ElastiCache Redis, CloudWatch
+  logs and alarms, and Lambda for queued event log handling. The reference
+  manifest lives in `infra/aws/`.
+- **Kubernetes**: manifests in `infra/k8s/` run the API, event log worker, and
+  frontend with readiness and liveness probes.
 - **Local**: Docker Compose starts PostgreSQL with pgvector, Redis, the API,
-  the worker, and the frontend.
+  the event log worker, and the frontend.
 
 ## 8. Security and trust
 
@@ -331,7 +330,7 @@ browser checks and demo recording, edge-tts for narration, and ffmpeg for video.
 | Failure | Behavior |
 | --- | --- |
 | No DATABASE_URL | Use SQLite under `backend/storage` |
-| No REDIS_URL | Run jobs in a short-lived worker thread |
+| No REDIS_URL | Audit events are logged inline in the API process. Uploads always run inline in the API request. |
 | No LLM key | Use the offline deterministic extractor and template messages |
 | PDF has no text layer | Return 422 with a clear message about scanned PDFs |
 | Backend offline in UI | Show banner and last snapshot; disable writes |
@@ -345,7 +344,7 @@ browser checks and demo recording, edge-tts for narration, and ffmpeg for video.
 | ADR-001 | Deterministic extraction first, LLM optional | Works offline, is fast, and gives repeatable tests |
 | ADR-002 | Store rules per version | Needed for clean amendment diffs |
 | ADR-003 | pgvector in Postgres, Python cosine on SQLite | Production vector search with easy local tests |
-| ADR-004 | Queue with Redis when present, thread fallback otherwise | Simple demo setup without losing the queue design |
+| ADR-004 | Run uploads inline in the API and use a Redis list for audit events with a worker logger | Upload errors reach the user right away, and the event queue still shows how a worker fits in production |
 | ADR-005 | Static export frontend on GitHub Pages | Free public link with no server to keep awake |
 | ADR-006 | Every protocol fact must carry a citation | Auditability and compliance |
 | ADR-007 | Uncertain screening goes to a named human reviewer | Safety over automation |
