@@ -1,0 +1,608 @@
+{
+  "protocol_number": "HT-601",
+  "title": "A Phase 3 Study of Bronchiva in Adults With Moderate to Severe COPD",
+  "short_title": "Bronchiva COPD Study",
+  "sponsor": "Cedarline Respiratory (synthetic)",
+  "phase": "Phase 3",
+  "indication": "Chronic obstructive pulmonary disease",
+  "synopsis": "A randomized, double-blind study of Bronchiva in adults with moderate to severe chronic obstructive pulmonary disease over 52 weeks.",
+  "version_label": "2.0 Amendment 1",
+  "date": "20 December 2026",
+  "pdf": "HT-601_v2.0_amendment.pdf",
+  "page_count": 7,
+  "rules": [
+    {
+      "code": "EP1",
+      "type": "endpoint",
+      "subtype": "primary",
+      "text": "Annual rate of moderate or severe COPD exacerbations through Week 52 compared with placebo.",
+      "structured": {
+        "category": "primary"
+      },
+      "page": 2
+    },
+    {
+      "code": "EP2",
+      "type": "endpoint",
+      "subtype": "secondary",
+      "text": "Change from baseline in pre-bronchodilator forced expiratory volume in 1 second at Week 26.",
+      "structured": {
+        "category": "secondary"
+      },
+      "page": 2
+    },
+    {
+      "code": "EP3",
+      "type": "endpoint",
+      "subtype": "secondary",
+      "text": "Change from baseline in St. George's Respiratory Questionnaire total score at Week 52.",
+      "structured": {
+        "category": "secondary"
+      },
+      "page": 2
+    },
+    {
+      "code": "I1",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Age 45 years or older at the time of informed consent.",
+      "structured": {
+        "field": "age",
+        "op": ">=",
+        "value": 45,
+        "unit": "years"
+      },
+      "page": 3
+    },
+    {
+      "code": "I2",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Documented diagnosis of chronic obstructive pulmonary disease.",
+      "structured": {
+        "field": "diagnosis",
+        "op": "==",
+        "value": "chronic obstructive pulmonary disease"
+      },
+      "page": 3
+    },
+    {
+      "code": "I3",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Post-bronchodilator FEV1 percent predicted between 35% and 70% at screening.",
+      "structured": {
+        "field": "fev1_percent",
+        "op": "between",
+        "value": [
+          35,
+          70
+        ],
+        "unit": "%"
+      },
+      "page": 3
+    },
+    {
+      "code": "I4",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Smoking history of at least 10 pack-years.",
+      "structured": {
+        "field": "pack_years",
+        "op": ">=",
+        "value": 10,
+        "unit": "pack-years"
+      },
+      "page": 3
+    },
+    {
+      "code": "I5",
+      "type": "inclusion",
+      "subtype": null,
+      "text": "Willing and able to provide written informed consent.",
+      "structured": {
+        "field": "consent_capable",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E1",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Pregnancy, breastfeeding, or planned pregnancy during the study period.",
+      "structured": {
+        "field": "pregnant",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E2",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Long-term oxygen therapy for more than 15 hours per day.",
+      "structured": {
+        "field": "oxygen_use",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E3",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "History of asthma.",
+      "structured": {
+        "field": "asthma_history",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E4",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "COPD exacerbation within the past 4 weeks.",
+      "structured": {
+        "field": "recent_copd_exacerbation",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E5",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Known allergy to the study drug or its excipients.",
+      "structured": {
+        "field": "study_drug_allergy",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "E6",
+      "type": "exclusion",
+      "subtype": null,
+      "text": "Known alpha-1 antitrypsin deficiency.",
+      "structured": {
+        "field": "alpha1_deficiency",
+        "op": "==",
+        "value": true
+      },
+      "page": 3
+    },
+    {
+      "code": "V1",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 1 \u2014 Screening (Day -21 to -7): Informed consent; Demographics; Spirometry; Safety labs.",
+      "structured": {
+        "visit_number": 1,
+        "name": "Screening",
+        "timing": "Day -21 to -7",
+        "assessments": [
+          "Informed consent",
+          "Demographics",
+          "Spirometry",
+          "Safety labs"
+        ],
+        "day_start": -21,
+        "day_end": -7
+      },
+      "page": 4
+    },
+    {
+      "code": "V2",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 2 \u2014 Randomization and First Dose (Day 1): Eligibility review; Randomization; First dose; Vital signs.",
+      "structured": {
+        "visit_number": 2,
+        "name": "Randomization and First Dose",
+        "timing": "Day 1",
+        "assessments": [
+          "Eligibility review",
+          "Randomization",
+          "First dose",
+          "Vital signs"
+        ],
+        "day_start": 1,
+        "day_end": 1
+      },
+      "page": 4
+    },
+    {
+      "code": "V3",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 3 \u2014 Week 4 Follow-up (Day 28 \u00b1 3): Vital signs; Adverse event review; Adherence check.",
+      "structured": {
+        "visit_number": 3,
+        "name": "Week 4 Follow-up",
+        "timing": "Day 28 \u00b1 3",
+        "assessments": [
+          "Vital signs",
+          "Adverse event review",
+          "Adherence check"
+        ],
+        "day_start": 25,
+        "day_end": 31
+      },
+      "page": 4
+    },
+    {
+      "code": "V4",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 4 \u2014 Week 13 Follow-up (Day 91 \u00b1 7): Spirometry; Vital signs; Adverse event review.",
+      "structured": {
+        "visit_number": 4,
+        "name": "Week 13 Follow-up",
+        "timing": "Day 91 \u00b1 7",
+        "assessments": [
+          "Spirometry",
+          "Vital signs",
+          "Adverse event review"
+        ],
+        "day_start": 84,
+        "day_end": 98
+      },
+      "page": 4
+    },
+    {
+      "code": "V5",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 5 \u2014 Week 26 Follow-up (Day 182 \u00b1 7): Spirometry; Respiratory questionnaire; Safety labs.",
+      "structured": {
+        "visit_number": 5,
+        "name": "Week 26 Follow-up",
+        "timing": "Day 182 \u00b1 7",
+        "assessments": [
+          "Spirometry",
+          "Respiratory questionnaire",
+          "Safety labs"
+        ],
+        "day_start": 175,
+        "day_end": 189
+      },
+      "page": 4
+    },
+    {
+      "code": "V6",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 6 \u2014 Week 52 End of Treatment (Day 364 \u00b1 7): Spirometry; Safety labs; Adverse event review; Final visit.",
+      "structured": {
+        "visit_number": 6,
+        "name": "Week 52 End of Treatment",
+        "timing": "Day 364 \u00b1 7",
+        "assessments": [
+          "Spirometry",
+          "Safety labs",
+          "Adverse event review",
+          "Final visit"
+        ],
+        "day_start": 357,
+        "day_end": 371
+      },
+      "page": 4
+    },
+    {
+      "code": "S1",
+      "type": "safety",
+      "subtype": null,
+      "text": "Report any serious adverse event to the sponsor within 24 hours of awareness.",
+      "structured": {
+        "rule_number": 1
+      },
+      "page": 5
+    },
+    {
+      "code": "S2",
+      "type": "safety",
+      "subtype": null,
+      "text": "Hold study drug if a COPD exacerbation requires hospitalization or an emergency room visit.",
+      "structured": {
+        "rule_number": 2
+      },
+      "page": 5
+    },
+    {
+      "code": "S3",
+      "type": "safety",
+      "subtype": null,
+      "text": "Discontinue study drug if there is a confirmed increase in resting heart rate above 120 beats per minute.",
+      "structured": {
+        "rule_number": 3
+      },
+      "page": 5
+    },
+    {
+      "code": "S4",
+      "type": "safety",
+      "subtype": null,
+      "text": "Assess inhaler technique at every scheduled visit.",
+      "structured": {
+        "rule_number": 4
+      },
+      "page": 5
+    },
+    {
+      "code": "S5",
+      "type": "safety",
+      "subtype": null,
+      "text": "Report any suspected pneumonia event to the sponsor within 24 hours.",
+      "structured": {
+        "rule_number": 5
+      },
+      "page": 5
+    },
+    {
+      "code": "D1",
+      "type": "data",
+      "subtype": null,
+      "text": "Enter all visit data in the electronic data capture system within 2 business days of the visit.",
+      "structured": {
+        "rule_number": 1
+      },
+      "page": 6
+    },
+    {
+      "code": "D2",
+      "type": "data",
+      "subtype": null,
+      "text": "Resolve any missing spirometry value query within 5 business days.",
+      "structured": {
+        "rule_number": 2
+      },
+      "page": 6
+    },
+    {
+      "code": "D3",
+      "type": "data",
+      "subtype": null,
+      "text": "Store source documents in the trial master file for at least 15 years.",
+      "structured": {
+        "rule_number": 3
+      },
+      "page": 6
+    }
+  ],
+  "visits": [
+    {
+      "code": "V1",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 1 \u2014 Screening (Day -21 to -7): Informed consent; Demographics; Spirometry; Safety labs.",
+      "structured": {
+        "visit_number": 1,
+        "name": "Screening",
+        "timing": "Day -21 to -7",
+        "assessments": [
+          "Informed consent",
+          "Demographics",
+          "Spirometry",
+          "Safety labs"
+        ],
+        "day_start": -21,
+        "day_end": -7
+      },
+      "page": 4
+    },
+    {
+      "code": "V2",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 2 \u2014 Randomization and First Dose (Day 1): Eligibility review; Randomization; First dose; Vital signs.",
+      "structured": {
+        "visit_number": 2,
+        "name": "Randomization and First Dose",
+        "timing": "Day 1",
+        "assessments": [
+          "Eligibility review",
+          "Randomization",
+          "First dose",
+          "Vital signs"
+        ],
+        "day_start": 1,
+        "day_end": 1
+      },
+      "page": 4
+    },
+    {
+      "code": "V3",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 3 \u2014 Week 4 Follow-up (Day 28 \u00b1 3): Vital signs; Adverse event review; Adherence check.",
+      "structured": {
+        "visit_number": 3,
+        "name": "Week 4 Follow-up",
+        "timing": "Day 28 \u00b1 3",
+        "assessments": [
+          "Vital signs",
+          "Adverse event review",
+          "Adherence check"
+        ],
+        "day_start": 25,
+        "day_end": 31
+      },
+      "page": 4
+    },
+    {
+      "code": "V4",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 4 \u2014 Week 13 Follow-up (Day 91 \u00b1 7): Spirometry; Vital signs; Adverse event review.",
+      "structured": {
+        "visit_number": 4,
+        "name": "Week 13 Follow-up",
+        "timing": "Day 91 \u00b1 7",
+        "assessments": [
+          "Spirometry",
+          "Vital signs",
+          "Adverse event review"
+        ],
+        "day_start": 84,
+        "day_end": 98
+      },
+      "page": 4
+    },
+    {
+      "code": "V5",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 5 \u2014 Week 26 Follow-up (Day 182 \u00b1 7): Spirometry; Respiratory questionnaire; Safety labs.",
+      "structured": {
+        "visit_number": 5,
+        "name": "Week 26 Follow-up",
+        "timing": "Day 182 \u00b1 7",
+        "assessments": [
+          "Spirometry",
+          "Respiratory questionnaire",
+          "Safety labs"
+        ],
+        "day_start": 175,
+        "day_end": 189
+      },
+      "page": 4
+    },
+    {
+      "code": "V6",
+      "type": "visit",
+      "subtype": null,
+      "text": "Visit 6 \u2014 Week 52 End of Treatment (Day 364 \u00b1 7): Spirometry; Safety labs; Adverse event review; Final visit.",
+      "structured": {
+        "visit_number": 6,
+        "name": "Week 52 End of Treatment",
+        "timing": "Day 364 \u00b1 7",
+        "assessments": [
+          "Spirometry",
+          "Safety labs",
+          "Adverse event review",
+          "Final visit"
+        ],
+        "day_start": 357,
+        "day_end": 371
+      },
+      "page": 4
+    }
+  ],
+  "base_file": "HT-601_v1.0.pdf",
+  "changes": [
+    {
+      "rule_type": "endpoint",
+      "change_type": "changed",
+      "title": "EP1 primary changed",
+      "old_text": "Annual rate of moderate or severe COPD exacerbations through Week 52.",
+      "new_text": "Annual rate of moderate or severe COPD exacerbations through Week 52 compared with placebo.",
+      "old_page": 2,
+      "new_page": 2,
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium"
+    },
+    {
+      "rule_type": "inclusion",
+      "change_type": "changed",
+      "title": "I1 Inclusion criterion changed",
+      "old_text": "Age 40 years or older at the time of informed consent.",
+      "new_text": "Age 45 years or older at the time of informed consent.",
+      "old_page": 3,
+      "new_page": 3,
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "medium"
+    },
+    {
+      "rule_type": "inclusion",
+      "change_type": "changed",
+      "title": "I3 Inclusion criterion changed",
+      "old_text": "Post-bronchodilator FEV1 percent predicted between 30% and 70% at screening.",
+      "new_text": "Post-bronchodilator FEV1 percent predicted between 35% and 70% at screening.",
+      "old_page": 3,
+      "new_page": 3,
+      "fields_changed": [
+        "value"
+      ],
+      "significance": "medium"
+    },
+    {
+      "rule_type": "exclusion",
+      "change_type": "added",
+      "title": "E6 Exclusion criterion added",
+      "old_text": "",
+      "new_text": "Known alpha-1 antitrypsin deficiency.",
+      "old_page": null,
+      "new_page": 3,
+      "fields_changed": [],
+      "significance": "medium"
+    },
+    {
+      "rule_type": "visit",
+      "change_type": "changed",
+      "title": "V4 Visit changed",
+      "old_text": "Visit 4 \u2014 Week 13 Follow-up (Day 91 \u00b1 5): Spirometry; Vital signs; Adverse event review.",
+      "new_text": "Visit 4 \u2014 Week 13 Follow-up (Day 91 \u00b1 7): Spirometry; Vital signs; Adverse event review.",
+      "old_page": 4,
+      "new_page": 4,
+      "fields_changed": [
+        "timing"
+      ],
+      "significance": "high"
+    },
+    {
+      "rule_type": "safety",
+      "change_type": "changed",
+      "title": "S2 Safety rule changed",
+      "old_text": "Hold study drug if a COPD exacerbation requires hospitalization.",
+      "new_text": "Hold study drug if a COPD exacerbation requires hospitalization or an emergency room visit.",
+      "old_page": 5,
+      "new_page": 5,
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "high"
+    },
+    {
+      "rule_type": "safety",
+      "change_type": "added",
+      "title": "S5 Safety rule added",
+      "old_text": "",
+      "new_text": "Report any suspected pneumonia event to the sponsor within 24 hours.",
+      "old_page": null,
+      "new_page": 5,
+      "fields_changed": [],
+      "significance": "high"
+    },
+    {
+      "rule_type": "data",
+      "change_type": "changed",
+      "title": "D1 Data rule changed",
+      "old_text": "Enter all visit data in the electronic data capture system within 3 business days of the visit.",
+      "new_text": "Enter all visit data in the electronic data capture system within 2 business days of the visit.",
+      "old_page": 6,
+      "new_page": 6,
+      "fields_changed": [
+        "wording"
+      ],
+      "significance": "medium"
+    }
+  ],
+  "change_stats": {
+    "added": 2,
+    "removed": 0,
+    "changed": 6,
+    "total": 8
+  }
+}

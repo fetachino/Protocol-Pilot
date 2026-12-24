@@ -1,0 +1,38 @@
+[
+  {
+    "protocol_number": "HT-301",
+    "title": "A Phase 2b Study of GLX-301 in Adults With Type 2 Diabetes",
+    "short_title": "GLX-301 Type 2 Diabetes Study",
+    "indication": "Type 2 diabetes",
+    "base_file": "HT-301_v1.0.pdf",
+    "amendment_file": "HT-301_v2.0_amendment.pdf",
+    "change_count": 8
+  },
+  {
+    "protocol_number": "HT-402",
+    "title": "A Phase 3 Study of Cardiavex in Adults With Heart Failure and Reduced Ejection Fraction",
+    "short_title": "Cardiavex Heart Failure Study",
+    "indication": "Heart failure with reduced ejection fraction",
+    "base_file": "HT-402_v1.0.pdf",
+    "amendment_file": "HT-402_v2.0_amendment.pdf",
+    "change_count": 7
+  },
+  {
+    "protocol_number": "HT-501",
+    "title": "A Phase 1/2 Study of OncoRise in Adults With Advanced Solid Tumors",
+    "short_title": "OncoRise Solid Tumor Study",
+    "indication": "Advanced solid tumors",
+    "base_file": "HT-501_v1.0.pdf",
+    "amendment_file": "HT-501_v2.0_amendment.pdf",
+    "change_count": 7
+  },
+  {
+    "protocol_number": "HT-601",
+    "title": "A Phase 3 Study of Bronchiva in Adults With Moderate to Severe COPD",
+    "short_title": "Bronchiva COPD Study",
+    "indication": "Chronic obstructive pulmonary disease",
+    "base_file": "HT-601_v1.0.pdf",
+    "amendment_file": "HT-601_v2.0_amendment.pdf",
+    "change_count": 8
+  }
+]

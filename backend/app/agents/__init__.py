@@ -1,0 +1,1 @@
+"""Six-agent collaboration package."""
