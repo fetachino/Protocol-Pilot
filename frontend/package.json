@@ -1,0 +1,35 @@
+{
+  "name": "protocolpilot-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProtocolPilot dashboard - clinical trial protocol operations on synthetic data.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/flatten-prefetch.mjs",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "jsdom": "^27.2.0",
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2"
+  }
+}
