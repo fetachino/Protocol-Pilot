@@ -9,7 +9,7 @@ This file is generated from real seeded demo runs in a throwaway database and
 from the real GitHub pull request, review, and issue history. To rebuild it:
 `cd backend` then `python scripts/export_agent_log.py`.
 
-Generated: 2026-12-24 01:01 UTC
+Generated: 2026-12-24 02:17 UTC
 
 > All data here is synthetic. No real patient data is used.
 
@@ -51,6 +51,9 @@ had to pass before merge.
 | #13 | `agent/backend` | feat(backend): add FastAPI ingestion, RAG, screening, amendments, and six-agent workflow | 2026-12-24 00:02 UTC | 2026-12-24 00:04 UTC | [PR #13](https://github.com/fetachino/Protocol-Pilot/pull/13) |
 | #14 | `agent/frontend` | feat(frontend): add ProtocolPilot dashboard, custom brand, protocol workspace, and field guide | 2026-12-24 00:39 UTC | 2026-12-24 00:42 UTC | [PR #14](https://github.com/fetachino/Protocol-Pilot/pull/14) |
 | #15 | `agent/qa` | test(qa): add evaluation harness, Postgres pgvector CI, browser smoke test, and QA report | 2026-12-24 00:51 UTC | 2026-12-24 00:53 UTC | [PR #15](https://github.com/fetachino/Protocol-Pilot/pull/15) |
+| #16 | `agent/compliance` | docs(compliance): generate agent log, fix architecture queue wording, and add audit notes | 2026-12-24 01:01 UTC | 2026-12-24 01:05 UTC | [PR #16](https://github.com/fetachino/Protocol-Pilot/pull/16) |
+| #17 | `agent/infra` | chore(infra): add Docker, Kubernetes, AWS, Databricks, Render setups and architecture diagram | 2026-12-24 01:14 UTC | 2026-12-24 01:23 UTC | [PR #17](https://github.com/fetachino/Protocol-Pilot/pull/17) |
+| #18 | `agent/architect` | docs(demo): add narrated walkthrough video, scripts, and refreshed evaluation | 2026-12-24 02:04 UTC | 2026-12-24 02:07 UTC | [PR #18](https://github.com/fetachino/Protocol-Pilot/pull/18) |
 
 ### QA review comments
 
@@ -130,6 +133,66 @@ All six CI jobs passed on commit 3fa9eeb:
 - Browser smoke test (13 Playwright flows passed against a live API and static frontend)
 
 The evaluation report now shows 59 of 59 combined tests and backend coverage. The About page reads the same fields. Ready to merge.
+
+**PR #16 · fetachino · 2026-12-24T01:03:31Z**
+
+## QA review - one doc fix, then merge
+
+### What I checked
+- I read the architecture diagram and wording against backend/app/routes and backend/app/queue.py. Uploads run inline in the API request, and Redis carries audit and request events to the event worker. The QA follow-up from PR #13 is now correct.
+- I re-ran backend/scripts/export_agent_log.py. It writes the file from real seeded runs in a throwaway database and real GitHub PR, review, and issue history. Citation checks pass: 116 of 116 active rules and 15 of 15 message citation sets are valid.
+- No env files or secrets were added. Repo hygiene passes.
+- Backend tests, Postgres pgvector tests, frontend build, and evaluation gate all pass.
+
+### Fix request before merge
+- docs/COMPLIANCE.md says the low confidence threshold default is 0.8. backend/app/config.py uses 0.75. Please correct the doc to 0.75 so the audit note matches the code.
+
+Everything else looks good. I will re-check after the fix.
+
+**PR #16 · fetachino · 2026-12-24T01:05:48Z**
+
+## QA re-check - PASS
+
+docs/COMPLIANCE.md now matches backend/app/config.py at 0.75. All six CI jobs pass on commit 93082f9. Safe to merge.
+
+**PR #17 · fetachino · 2026-12-24T01:17:55Z**
+
+## QA review - one small Render spec fix, then merge
+
+### What I checked
+- Backend tests: 46 passed, 2 skipped on SQLite. New tests cover the CSV analytics exporter, infra JSON files, and the Lambda handler.
+- I exported CSV files locally. The manifest and all six CSV files are written, and every exported rule keeps its citation quote.
+- I parsed docker-compose.yml, render.yaml, and infra/k8s/protocolpilot.yaml with a YAML parser. All eight Kubernetes documents load.
+- AWS JSON files parse, and the S3 bucket policy now matches the AES256 upload header the storage adapter sends.
+- The architecture SVG renders cleanly at 1280 px and uses the same colors and type feel as the app.
+- All six CI jobs pass, including Postgres pgvector and the browser smoke test.
+
+### Fix request before merge
+- In render.yaml, Render now calls the Key Value service type `keyvalue` and lists `redis` as a deprecated alias. Change the Redis service to `type: keyvalue` and update the fromService reference to match.
+
+Also a note for the final docs branch: docs/QA_REPORT.md still says 42 backend tests and 59 combined. Refresh those numbers after this merge (should be 46 backend and 63 combined).
+
+**PR #17 · fetachino · 2026-12-24T01:22:57Z**
+
+## QA re-check - PASS
+
+render.yaml now uses type: keyvalue for Redis and the fromService references match. All six CI jobs pass on commit a1ed006. Safe to merge.
+
+**PR #18 · fetachino · 2026-12-24T02:07:42Z**
+
+## QA review - PASS
+
+I reviewed the demo assets, scripts, and refreshed evaluation numbers.
+
+### What I checked
+- **Evaluation refresh:** `docs/EVALUATION.md`, `docs/eval_results.json`, and `backend/data/eval/latest.json` match the new run: 63 of 63 tests passed (46 backend + 17 frontend), coverage 92.5%, all accuracy gates 100%, median latency 143.1 ms, cost $0.0000.
+- **Frontend snapshot:** regenerated with the new test counts and still loads four protocols.
+- **Demo scripts:** `demo/record_demo.py` adds a visible warm clay cursor and ring pulse on every click, waits for each pulse to show, and records real clicks on the live GitHub Pages site. No secrets or env files. Comments and text use simple English.
+- **Narration:** `demo/narrate.py` uses the upbeat `en-US-EmmaNeural` voice at +10% rate and +3Hz pitch. The script is simple English and matches the eight scenes.
+- **Video:** `frontend/public/demo/protocolpilot-demo.mp4` is 93.3 seconds (under 2 minutes), 1440x900 H.264 with AAC stereo audio, 7.72 MB. I checked frames from all eight scenes and saw the cursor and click ring on clicks. Audio is present and normalized.
+- **Repo hygiene:** no `.env` or `.env.example` files, no keys, only synthetic data. All CI checks pass on PR #18.
+
+Safe to merge.
 
 ## 4. Tickets (GitHub Issues used like Jira)
 
