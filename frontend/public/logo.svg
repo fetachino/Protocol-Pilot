@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>ProtocolPilot</title>
+  <rect width="64" height="64" rx="16" fill="#132019"/>
+  <circle cx="32" cy="33" r="21" fill="none" stroke="#C8E06A" stroke-width="1.8" stroke-dasharray="2.5 5.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M12 32 L51 14 L38 51 L29 35 Z" fill="#F4EEE1"/>
+  <path d="M29 35 L51 14 L27 29 Z" fill="#C65A3A"/>
+  <path d="M29 35 L38 51 L34 37.5 Z" fill="#E2A53C" opacity="0.9"/>
+  <circle cx="51" cy="14" r="3.4" fill="#E2A53C"/>
+  <path d="M10 49 L20 49" stroke="#C8E06A" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M14 55 L18 55" stroke="#C8E06A" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
