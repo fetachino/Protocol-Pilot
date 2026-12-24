@@ -9,7 +9,7 @@ This file is generated from real seeded demo runs in a throwaway database and
 from the real GitHub pull request, review, and issue history. To rebuild it:
 `cd backend` then `python scripts/export_agent_log.py`.
 
-Generated: 2026-12-24 02:17 UTC
+Generated: 2026-12-24 18:51 UTC
 
 > All data here is synthetic. No real patient data is used.
 
@@ -54,6 +54,9 @@ had to pass before merge.
 | #16 | `agent/compliance` | docs(compliance): generate agent log, fix architecture queue wording, and add audit notes | 2026-12-24 01:01 UTC | 2026-12-24 01:05 UTC | [PR #16](https://github.com/fetachino/Protocol-Pilot/pull/16) |
 | #17 | `agent/infra` | chore(infra): add Docker, Kubernetes, AWS, Databricks, Render setups and architecture diagram | 2026-12-24 01:14 UTC | 2026-12-24 01:23 UTC | [PR #17](https://github.com/fetachino/Protocol-Pilot/pull/17) |
 | #18 | `agent/architect` | docs(demo): add narrated walkthrough video, scripts, and refreshed evaluation | 2026-12-24 02:04 UTC | 2026-12-24 02:07 UTC | [PR #18](https://github.com/fetachino/Protocol-Pilot/pull/18) |
+| #19 | `agent/architect` | docs: add full README, live screenshots, and refreshed agent log | 2026-12-24 02:21 UTC | 2026-12-24 02:24 UTC | [PR #19](https://github.com/fetachino/Protocol-Pilot/pull/19) |
+| #20 | `agent/architect` | docs: trim README to product documentation | 2026-12-24 02:59 UTC | 2026-12-24 03:08 UTC | [PR #20](https://github.com/fetachino/Protocol-Pilot/pull/20) |
+| #21 | `agent/backend` | feat: OCR, demo roles, MCP server, Render blueprint, and README updates | 2026-12-24 18:39 UTC | 2026-12-24 18:44 UTC | [PR #21](https://github.com/fetachino/Protocol-Pilot/pull/21) |
 
 ### QA review comments
 
@@ -194,6 +197,52 @@ I reviewed the demo assets, scripts, and refreshed evaluation numbers.
 
 Safe to merge.
 
+**PR #19 · fetachino · 2026-12-24T02:24:05Z**
+
+## QA review - PASS
+
+I reviewed the README, screenshots, and regenerated agent log.
+
+### What I checked
+- **README links:** live app, video file, API health, API docs, and all relative repo links resolve. The README video link returns the 1440 x 900 MP4 (93.3 seconds) and the video plays on the Field guide page.
+- **README coverage:** top links include live app and narrated video, plus screenshots, architecture diagram, local run steps, exact stack, tools used, agent roles, GitHub process, evaluation results, configuration names only, deployment notes, limitations, and docs map. Text uses simple English.
+- **Screenshots:** 9 screenshots come from the live GitHub Pages site with the live API connected. No real data.
+- **Agent log:** regenerated with PRs #16, #17, and #18 and their QA comments. Citation checks stay 116 of 116 active rules and 15 of 15 message citation sets.
+- **Repo hygiene and tests:** no `.env` or `.env.example` files, no secrets. All six CI checks pass on PR #19, including Postgres pgvector, evaluation gate, and browser smoke test.
+- **Live checks:** home shows 4 protocols and LIVE API CONNECTED, video readyState 4 with zero console errors.
+
+Safe to merge.
+
+**PR #20 · fetachino · 2026-12-24T03:08:17Z**
+
+## QA review - PASS
+
+I reviewed the README changes.
+
+### What I checked
+- **Scope:** README now documents the product only. Removed the Brand and design section, demo production details, and first-person wording. Kept live links, features, screenshots, architecture, agent roles, repository workflow, stack, evaluation, local setup, configuration, deployment, limitations, and docs.
+- **Tech stack badges:** The stack is shown as shield badge rows like the reference image. All 45 badge URLs return 200. Covers Python and SQL, Java/Scala/R plus skills, FastAPI, React, TypeScript, Next.js, LangGraph, LangChain, pgvector, AWS services, Databricks and Unity Catalog, PostgreSQL, Docker, Kubernetes, GitHub Actions, GitHub Pages, LLM APIs, and tools used.
+- **Links:** All relative README links resolve.
+- **Checks:** All six CI checks pass on PR #20. No code, env files, or secrets changed.
+
+Safe to merge.
+
+**PR #21 · fetachino · 2026-12-24T18:44:05Z**
+
+## QA review - approved
+
+### What I checked
+- All six CI jobs pass on the latest commit: Repo hygiene, Backend tests and coverage, Postgres + pgvector tests, Frontend tests and build, Evaluation accuracy gate, and Browser smoke test.
+- Backend suite: 61 passed, 2 skipped on SQLite; 94.3% coverage. Vitest: 17 passed. Static build: 66 pages.
+- Browser smoke: all 13 steps passed locally with 0 page errors and 0 console errors, including the Coordinator to Reviewer role switch and the offline snapshot fallback.
+- MCP demo runs end to end over stdio: server lists 5 tools, returns protocols, cited rules, a cited answer, and the evaluation summary.
+- Render blueprint now uses only free-compatible services (API, PostgreSQL 16, Key Value); PostgreSQL URLs normalize to psycopg 3; Docker CMD honors `PORT`.
+- README has the problem and solution sections and the metrics near the top: 100.0% eligibility/citations/visits/amendment F1, 78/78 tests, 120.4 ms median latency, $0.0000 per document.
+- Brand check confirms the current files use ProtocolPilot only.
+- No env files or secrets are committed.
+
+Safe to merge.
+
 ## 4. Tickets (GitHub Issues used like Jira)
 
 | Issue | Title | Labels | State | Link |
@@ -206,8 +255,8 @@ Safe to merge.
 | #6 | [PROTO-106] Show six agents talking with structured messages | priority:P1, agent:product-manager | CLOSED | [#6](https://github.com/fetachino/Protocol-Pilot/issues/6) |
 | #7 | [PROTO-107] Add audit trail and observability metrics | priority:P0, agent:compliance | CLOSED | [#7](https://github.com/fetachino/Protocol-Pilot/issues/7) |
 | #8 | [PROTO-108] Build a distinct, accessible dashboard and brand | priority:P1, agent:frontend | CLOSED | [#8](https://github.com/fetachino/Protocol-Pilot/issues/8) |
-| #9 | [PROTO-109] Create labeled evaluation data and report accuracy | priority:P0, agent:qa | OPEN | [#9](https://github.com/fetachino/Protocol-Pilot/issues/9) |
-| #10 | [PROTO-110] Deploy publicly and publish the narrated demo | priority:P1, agent:architect | OPEN | [#10](https://github.com/fetachino/Protocol-Pilot/issues/10) |
+| #9 | [PROTO-109] Create labeled evaluation data and report accuracy | priority:P0, agent:qa | CLOSED | [#9](https://github.com/fetachino/Protocol-Pilot/issues/9) |
+| #10 | [PROTO-110] Deploy publicly and publish the narrated demo | priority:P1, agent:architect | CLOSED | [#10](https://github.com/fetachino/Protocol-Pilot/issues/10) |
 
 ## 5. Agent messages from the seeded synthetic demo
 

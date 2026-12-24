@@ -59,8 +59,8 @@ one place:
 | **Live app** (GitHub Pages) | https://fetachino.github.io/Protocol-Pilot/ |
 | **Demo video** (MP4, 93 seconds) | https://fetachino.github.io/Protocol-Pilot/demo/protocolpilot-demo.mp4 |
 | Demo video in the repo | [`frontend/public/demo/protocolpilot-demo.mp4`](frontend/public/demo/protocolpilot-demo.mp4) |
-| **Public backend API** (temporary tunnel) | https://strong-birthday-hire-mae.trycloudflare.com/health |
-| API interactive docs | https://strong-birthday-hire-mae.trycloudflare.com/docs |
+| **Public backend API** (temporary tunnel) | https://gazette-relax-lonely-vancouver.trycloudflare.com/health |
+| API interactive docs | https://gazette-relax-lonely-vancouver.trycloudflare.com/docs |
 | Example protocol workspace | https://fetachino.github.io/Protocol-Pilot/protocols/1/ |
 | Field guide (about, metrics, stack) | https://fetachino.github.io/Protocol-Pilot/about/ |
 | **GitHub repo** | https://github.com/fetachino/Protocol-Pilot |
@@ -483,7 +483,7 @@ reproduce the evaluation with no keys and $0.00 cost.
   `.github/workflows/pages.yml`. The build uses the repository variable
   `NEXT_PUBLIC_API_BASE` for the backend URL.
 - **Backend:** FastAPI behind a temporary Cloudflare quick tunnel at
-  `https://strong-birthday-hire-mae.trycloudflare.com`.
+  `https://gazette-relax-lonely-vancouver.trycloudflare.com`.
 
 The quick tunnel is not a permanent host and can expire. The Pages site stays
 online and shows a read-only snapshot banner for reads; writes are disabled
