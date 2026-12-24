@@ -189,28 +189,55 @@ Repository workflow:
 
 ---
 
-## Tech stack and tools used
+## Skills and technology stack
 
-### Core stack ("About" in the app)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=plastic&logo=python&logoColor=white&labelColor=2d333b)
+![SQL](https://img.shields.io/badge/SQL-PostgreSQL%2016-4169E1?style=plastic&logo=postgresql&logoColor=white&labelColor=2d333b)
+![Java](https://img.shields.io/badge/Java-plus%20skill-007396?style=plastic&logo=openjdk&logoColor=white&labelColor=2d333b)
+![Scala](https://img.shields.io/badge/Scala-plus%20skill-DC322F?style=plastic&logo=scala&logoColor=white&labelColor=2d333b)
+![R](https://img.shields.io/badge/R-plus%20skill-276DC3?style=plastic&logo=r&logoColor=white&labelColor=2d333b)  
+![FastAPI](https://img.shields.io/badge/FastAPI-backend%20APIs-009688?style=plastic&logo=fastapi&logoColor=white&labelColor=2d333b)
+![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063?style=plastic&logo=pydantic&logoColor=white&labelColor=2d333b)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=plastic&logo=postgresql&logoColor=white&labelColor=2d333b)
+![Redis](https://img.shields.io/badge/Redis-event%20queue-DC382D?style=plastic&logo=redis&logoColor=white&labelColor=2d333b)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2-D71F00?style=plastic&logo=sqlalchemy&logoColor=white&labelColor=2d333b)  
+![React](https://img.shields.io/badge/React-19-61DAFB?style=plastic&logo=react&logoColor=white&labelColor=2d333b)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=plastic&logo=typescript&logoColor=white&labelColor=2d333b)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=plastic&logo=nextdotjs&logoColor=white&labelColor=2d333b)
+![LangGraph](https://img.shields.io/badge/LangGraph-6--agent%20graph-1C3C3C?style=plastic&logo=langgraph&logoColor=white&labelColor=2d333b)
+![LangChain](https://img.shields.io/badge/LangChain-RAG-1C3C3C?style=plastic&logo=langchain&logoColor=white&labelColor=2d333b)
+![pgvector](https://img.shields.io/badge/pgvector-vector%20search-4B8BBE?style=plastic&labelColor=2d333b)  
+![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=plastic&logo=docker&logoColor=white&labelColor=2d333b)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-manifests-326CE5?style=plastic&logo=kubernetes&logoColor=white&labelColor=2d333b)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?style=plastic&logo=githubactions&logoColor=white&labelColor=2d333b)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-hosting-222222?style=plastic&logo=githubpages&logoColor=white&labelColor=2d333b)  
+![AWS](https://img.shields.io/badge/AWS-cloud-FF9900?style=plastic&logo=amazonwebservices&logoColor=white&labelColor=2d333b)
+![S3](https://img.shields.io/badge/S3-storage-569A31?style=plastic&logo=amazons3&logoColor=white&labelColor=2d333b)
+![Lambda](https://img.shields.io/badge/Lambda-event%20worker-FF9900?style=plastic&logo=awslambda&logoColor=white&labelColor=2d333b)
+![ECS](https://img.shields.io/badge/ECS-Fargate-FF9900?style=plastic&logo=amazonecs&logoColor=white&labelColor=2d333b)
+![IAM](https://img.shields.io/badge/IAM-least%20privilege-DD344C?style=plastic&labelColor=2d333b)
+![CloudWatch](https://img.shields.io/badge/CloudWatch-logs%20%2B%20alarms-FF4F8B?style=plastic&logo=amazoncloudwatch&logoColor=white&labelColor=2d333b)  
+![Databricks](https://img.shields.io/badge/Databricks-data%20platform-FF3621?style=plastic&logo=databricks&logoColor=white&labelColor=2d333b)
+![Unity Catalog](https://img.shields.io/badge/Unity%20Catalog-governed%20tables-FF3621?style=plastic&labelColor=2d333b)
+![OpenAI](https://img.shields.io/badge/OpenAI-LLM%20API-412991?style=plastic&logo=openai&logoColor=white&labelColor=2d333b)
+![Azure OpenAI](https://img.shields.io/badge/Azure%20OpenAI-LLM%20API-0078D4?style=plastic&logo=microsoftazure&logoColor=white&labelColor=2d333b)
+![Anthropic](https://img.shields.io/badge/Anthropic-LLM%20API-D4A27F?style=plastic&logo=anthropic&logoColor=white&labelColor=2d333b)
+![Amazon Bedrock](https://img.shields.io/badge/Amazon%20Bedrock-LLM%20API-FF9900?style=plastic&logo=amazonbedrock&logoColor=white&labelColor=2d333b)  
+![GitHub Issues](https://img.shields.io/badge/GitHub%20Issues-Jira--style%20tickets-181717?style=plastic&logo=github&logoColor=white&labelColor=2d333b)
+![GitHub CLI](https://img.shields.io/badge/GitHub%20CLI-repo%20workflow-181717?style=plastic&logo=github&logoColor=white&labelColor=2d333b)
+![pytest](https://img.shields.io/badge/pytest-tests-0A9EDC?style=plastic&logo=pytest&logoColor=white&labelColor=2d333b)
+![pytest-cov](https://img.shields.io/badge/pytest--cov-coverage-0A9EDC?style=plastic&logo=pytest&logoColor=white&labelColor=2d333b)
+![Vitest](https://img.shields.io/badge/Vitest-tests-6E9F18?style=plastic&logo=vitest&logoColor=white&labelColor=2d333b)
+![Testing Library](https://img.shields.io/badge/Testing%20Library-components-E33332?style=plastic&logo=testinglibrary&logoColor=white&labelColor=2d333b)
+![ESLint](https://img.shields.io/badge/ESLint-lint-4B32C3?style=plastic&logo=eslint&logoColor=white&labelColor=2d333b)  
+![Playwright](https://img.shields.io/badge/Playwright-browser%20smoke-2EAD33?style=plastic&logo=playwright&logoColor=white&labelColor=2d333b)
+![Prometheus](https://img.shields.io/badge/Prometheus-metrics-E6522C?style=plastic&logo=prometheus&logoColor=white&labelColor=2d333b)
+![pypdf](https://img.shields.io/badge/pypdf-PDF%20text-3776AB?style=plastic&labelColor=2d333b)
+![ReportLab](https://img.shields.io/badge/ReportLab-synthetic%20PDFs-3776AB?style=plastic&labelColor=2d333b)
+![boto3](https://img.shields.io/badge/boto3-AWS%20SDK-FF9900?style=plastic&logo=amazonwebservices&logoColor=white&labelColor=2d333b)
+![Render](https://img.shields.io/badge/Render-blueprint-46E3B7?style=plastic&logo=render&logoColor=white&labelColor=2d333b)
 
-| Area | Stack used here |
-| --- | --- |
-| **Languages** | **Python** is the main language, plus **SQL**. **Java, Scala, and R** are plus skills; the core here uses Python and SQL. |
-| **Frontend** | **React and TypeScript** with Next.js App Router and TypeScript strict mode. |
-| **Backend** | **FastAPI** with Pydantic v2 schemas, automatic OpenAPI docs, request IDs, and clear error codes. |
-| **Agents and RAG** | **LangGraph and LangChain**: LangGraph runs the six-agent StateGraph; LangChain text splitters chunk protocol pages; pgvector stores embeddings for vector search. |
-| **Cloud** | **AWS** cloud, S3, Lambda, ECS, IAM, CloudWatch: S3 storage adapter, Lambda event logger, ECS Fargate task definition, least-privilege IAM policy, and CloudWatch log and alarm setup in `infra/aws/`. |
-| **Data platform** | **Databricks and Unity Catalog**: CSV analytics export plus a PySpark loader for governed Delta tables in `infra/databricks/`. |
-| **Data and delivery** | **PostgreSQL** 16 with pgvector, **Docker** and Docker Compose, **Kubernetes** manifests, and **GitHub Actions** CI/CD with GitHub Pages hosting. |
-| **LLM APIs** | **OpenAI, Azure OpenAI, Anthropic, and Bedrock** adapters live behind one client with token counting and cost tracking. The default demo uses the offline engine and needs no key. |
-
-### Tools used
-
-GitHub Issues, GitHub Pull Requests, GitHub Actions, GitHub Pages, GitHub CLI,
-Render blueprint, Docker, Docker Compose, Kubernetes manifests, pytest,
-pytest-cov, Vitest, Testing Library, ESLint, TypeScript, Next.js, Playwright,
-Chrome, Prometheus client, ReportLab, pypdf, SQLAlchemy, LangGraph, LangChain,
-pgvector, Redis, boto3, and Unity Catalog.
+The default demo runs the offline engine and needs no LLM key. LLM provider packages are optional and live in `backend/requirements-llm.txt`.
 
 ---
 
