@@ -1,0 +1,80 @@
+# Render Blueprint for ProtocolPilot.
+# It runs the FastAPI API, the event worker, Redis, PostgreSQL with pgvector,
+# and a static frontend. Set NEXT_PUBLIC_API_BASE in the Render dashboard to
+# the public API URL after the first deploy (or paste it during setup).
+# Secrets are created by Render, not stored in this file.
+services:
+  - type: web
+    name: protocolpilot-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AUTO_SEED
+        value: "true"
+      - key: LLM_PROVIDER
+        value: offline
+      - key: STORAGE_DIR
+        value: /app/storage
+      - key: EVAL_REPORT_PATH
+        value: /app/data/eval/latest.json
+      - key: CORS_ORIGINS
+        value: https://fetachino.github.io
+      - key: DATABASE_URL
+        fromDatabase:
+          name: protocolpilot-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: protocolpilot-redis
+          property: connectionString
+
+  - type: worker
+    name: protocolpilot-worker
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: python -m app.worker
+    plan: free
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LLM_PROVIDER
+        value: offline
+      - key: STORAGE_DIR
+        value: /app/storage
+      - key: EVAL_REPORT_PATH
+        value: /app/data/eval/latest.json
+      - key: DATABASE_URL
+        fromDatabase:
+          name: protocolpilot-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: protocolpilot-redis
+          property: connectionString
+
+  - type: redis
+    name: protocolpilot-redis
+    plan: free
+    ipAllowList: []
+
+  - type: web
+    name: protocolpilot-web
+    runtime: static
+    buildCommand: cd frontend && npm ci --no-audit --no-fund && npm run build
+    staticPublishPath: ./frontend/out
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE
+        sync: false
+
+databases:
+  - name: protocolpilot-db
+    plan: free
+    postgresMajorVersion: "16"

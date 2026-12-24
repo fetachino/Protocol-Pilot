@@ -1,0 +1,247 @@
+# Reference Kubernetes manifests for ProtocolPilot.
+# Before applying, create the namespace secret (never commit real secrets):
+#   kubectl create namespace protocolpilot
+#   kubectl -n protocolpilot create secret generic protocolpilot-secrets \
+#     --from-literal=database_url=postgresql+psycopg://USER:PASSWORD@postgres:5432/protocolpilot \
+#     --from-literal=redis_url=redis://redis:6379/0
+# Replace the example images with your own registry images.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: protocolpilot
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: protocolpilot-config
+  namespace: protocolpilot
+data:
+  APP_ENV: production
+  STORAGE_DIR: /data/storage
+  EVAL_REPORT_PATH: /app/data/eval/latest.json
+  CORS_ORIGINS: https://fetachino.github.io
+  AUTO_SEED: "true"
+  LLM_PROVIDER: offline
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: protocolpilot-api
+  namespace: protocolpilot
+  labels:
+    app: protocolpilot-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: protocolpilot-api
+  template:
+    metadata:
+      labels:
+        app: protocolpilot-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/fetachino/protocolpilot-api:latest
+          ports:
+            - containerPort: 8000
+              name: http
+          envFrom:
+            - configMapRef:
+                name: protocolpilot-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: protocolpilot-secrets
+                  key: database_url
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: protocolpilot-secrets
+                  key: redis_url
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: storage
+              mountPath: /data/storage
+      volumes:
+        - name: storage
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: protocolpilot-api
+  namespace: protocolpilot
+spec:
+  selector:
+    app: protocolpilot-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: protocolpilot-worker
+  namespace: protocolpilot
+  labels:
+    app: protocolpilot-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: protocolpilot-worker
+  template:
+    metadata:
+      labels:
+        app: protocolpilot-worker
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/fetachino/protocolpilot-api:latest
+          command: ["python", "-m", "app.worker"]
+          envFrom:
+            - configMapRef:
+                name: protocolpilot-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: protocolpilot-secrets
+                  key: database_url
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: protocolpilot-secrets
+                  key: redis_url
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          volumeMounts:
+            - name: storage
+              mountPath: /data/storage
+      volumes:
+        - name: storage
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: protocolpilot-web
+  namespace: protocolpilot
+  labels:
+    app: protocolpilot-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: protocolpilot-web
+  template:
+    metadata:
+      labels:
+        app: protocolpilot-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/fetachino/protocolpilot-web:latest
+          ports:
+            - containerPort: 80
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: protocolpilot-web
+  namespace: protocolpilot
+spec:
+  selector:
+    app: protocolpilot-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: protocolpilot
+  namespace: protocolpilot
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "25m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: protocolpilot.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: protocolpilot-api
+                port:
+                  number: 8000
+          - path: /health
+            pathType: Exact
+            backend:
+              service:
+                name: protocolpilot-api
+                port:
+                  number: 8000
+          - path: /metrics
+            pathType: Exact
+            backend:
+              service:
+                name: protocolpilot-api
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: protocolpilot-web
+                port:
+                  number: 80
