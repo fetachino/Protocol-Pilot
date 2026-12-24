@@ -134,6 +134,35 @@ def test_extract_protocol_reads_amendment_changes():
     assert by_code["S5"].type == "safety"
 
 
+def test_extractor_handles_other_heading_and_marker_styles():
+    pages = [
+        "Protocol Number: HT-999\nTitle: Alternate layout protocol\nVersion: 1.0 Original\n",
+        "Section 2: Study Objectives and Endpoints\n"
+        "Primary endpoint — Change in weight at Week 12.\n"
+        "Secondary objective: Proportion with response.\n",
+        "Section 3: Eligibility Criteria\n"
+        "Inclusion criterion 1: Age 21 years or older.\n"
+        "Exclusion criterion 1: History of pancreatitis within the past 12 months.\n",
+        "4. SCHEDULE OF ASSESSMENTS\n"
+        "Visit 1 - Screening (Day -14 to -7): Vital signs;\n"
+        "HbA1c.\n",
+        "5. SAFETY AND DATA RULES\n"
+        "Safety Rule #1 - Report serious events.\n"
+        "Data Rule 1 — Store records for 15 years.\n",
+    ]
+    result = extract_protocol(pages)
+    by_code = {rule.code: rule for rule in result.rules}
+    assert by_code["EP1"].text == "Change in weight at Week 12."
+    assert by_code["EP2"].subtype == "secondary"
+    assert by_code["I1"].structured["field"] == "age"
+    assert by_code["E1"].structured["field"] == "pancreatitis_history"
+    assert by_code["V1"].structured["assessments"] == ["Vital signs", "HbA1c"]
+    assert by_code["S1"].text == "Report serious events."
+    assert by_code["D1"].text == "Store records for 15 years."
+    for rule in result.rules:
+        assert citation_is_valid({"page": rule.page, "quote": rule.quote}, pages)
+
+
 def test_extractor_ignores_pages_without_headings():
     result = extract_protocol(["Some random text without protocol sections."])
     assert result.rules == []
