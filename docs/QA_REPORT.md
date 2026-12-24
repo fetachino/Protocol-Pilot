@@ -8,12 +8,12 @@ All data is synthetic. Every number below comes from a real local run or a CI ru
 | Check | Where it runs | Result |
 | --- | --- | --- |
 | Repo hygiene (no env files, no secrets) | CI job `Repo hygiene` | Pass |
-| Backend tests with coverage | CI job `Backend tests and coverage` | 42 passed, 2 skipped on SQLite, 92.4% coverage |
+| Backend tests with coverage | CI job `Backend tests and coverage` | 46 passed, 2 skipped on SQLite, 92.5% coverage |
 | PostgreSQL + pgvector tests | CI job `Postgres + pgvector tests` | Runs the full suite on `pgvector/pgvector:pg16` with no skips |
 | Frontend lint, unit tests, build | CI job `Frontend tests and build` | ESLint clean, 17 tests passed, 66 static pages built |
 | Evaluation accuracy gate | CI job `Evaluation accuracy gate` | Fails below 95% for eligibility, citations, visits, or amendment F1 |
 | Browser smoke test | CI job `Browser smoke test` | Runs the Playwright flow against a live API and static frontend |
-| Combined test pass rate | `backend/scripts/run_eval.py` | 59 of 59 executed tests passed (42 backend + 17 frontend) |
+| Combined test pass rate | `backend/scripts/run_eval.py` | 63 of 63 executed tests passed (46 backend + 17 frontend) |
 
 The two skipped backend tests are PostgreSQL-only checks. They are skipped on
 SQLite by design and run in the Postgres CI job.
@@ -50,10 +50,15 @@ Screenshots from the run are saved in `demo/raw/screens/` (not tracked).
 | Vitest config used `__dirname` in an ESM file and printed a warning | Local test run | Use `fileURLToPath(import.meta.url)` | QA branch |
 | Worker log used reserved field name `message` | Backend tests | Log field renamed to `detail` | PR #13 follow-up |
 | Citation text compare failed on a trailing period | Backend tests | `normalize_for_match` strips trailing spaces and periods | PR #13 follow-up |
+| `docs/ARCHITECTURE.md` said the queue ran uploads | QA review of PR #16 | Docs now say uploads run inline and Redis is the event queue | PR #16 |
+| `render.yaml` used the deprecated `redis` type | QA review of PR #17 | Service type changed to `keyvalue` | `a1ed006` on PR #17 |
+| `docs/COMPLIANCE.md` listed the confidence threshold as 0.8 | QA review of PR #16 | Threshold corrected to 0.75 to match the code | `93082f9` on PR #16 |
 
-QA also left one docs follow-up for the compliance branch: `docs/ARCHITECTURE.md`
-should say that uploads run inline in the API and that Redis is the event queue,
-so the wording matches the code.
+QA also reviewed PR #17 for the analytics export, Docker Compose file, Kubernetes
+manifests, AWS reference files, Databricks export, and Render blueprint. QA asked
+for a fix to `render.yaml` and noted that the test counts in this report were
+stale. Both were fixed before merge, and the numbers above come from the latest
+full run of `backend/scripts/run_eval.py` (46 backend tests and 17 frontend tests).
 
 ## 4. Known limits
 
