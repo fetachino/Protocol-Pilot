@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 884" width="1240" height="884" role="img" aria-labelledby="title desc">
+  <title id="title">ProtocolPilot system map</title>
+  <desc id="desc">A flow from the browser through the Next.js frontend and FastAPI backend to the LangGraph six-agent huddle, core services, data stores, and deployment targets.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#132019" opacity="0.07" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#132019" />
+    </marker>
+    <marker id="arrow-clay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#C65A3A" />
+    </marker>
+    <style>
+      .brand { font: 700 33px Georgia, 'Times New Roman', serif; fill: #132019; letter-spacing: -0.5px; }
+      .brand-accent { font-style: italic; fill: #C65A3A; }
+      .eyebrow { font: 600 11px 'Segoe UI', Arial, sans-serif; fill: #2E5B45; letter-spacing: 1.8px; }
+      .sub { font: 400 14px 'Segoe UI', Arial, sans-serif; fill: #435248; }
+      .zone { font: 600 10.5px 'Segoe UI', Arial, sans-serif; fill: #6b756d; letter-spacing: 1.6px; }
+      .kicker { font: 600 10px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.4px; }
+      .card-title { font: 600 19px Georgia, 'Times New Roman', serif; fill: #132019; }
+      .card-title-light { font: 600 19px Georgia, 'Times New Roman', serif; fill: #FBF7EE; }
+      .line { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #3b4a40; }
+      .line-light { font: 400 12.5px 'Segoe UI', Arial, sans-serif; fill: #d7e0d8; }
+      .link-label { font: 600 9.5px 'Segoe UI', Arial, sans-serif; fill: #6b756d; letter-spacing: 0.8px; }
+      .dot-label { font: 500 11.5px 'Segoe UI', Arial, sans-serif; fill: #435248; }
+      .rail { stroke: #132019; stroke-width: 1.4; fill: none; opacity: 0.55; }
+      .tiny { font: 500 10px 'Segoe UI', Arial, sans-serif; fill: #FBF7EE; }
+    </style>
+  </defs>
+
+  <rect width="1240" height="884" fill="#F4EEE1" />
+  <rect width="1240" height="884" fill="url(#dots)" />
+
+  <!-- Header -->
+  <text x="56" y="60" class="brand">Protocol<tspan class="brand-accent">Pilot</tspan></text>
+  <text x="56" y="88" class="sub">System map: from a synthetic protocol PDF to cited rules, screening, and a full audit trail.</text>
+  <text x="1184" y="52" text-anchor="end" class="eyebrow">MULTI-AGENT PROTOCOL OPERATIONS</text>
+  <g>
+    <circle cx="948" cy="80" r="4" fill="#2E7F78" />
+    <text x="960" y="84" class="dot-label">6 agents</text>
+    <circle cx="1032" cy="80" r="4" fill="#C65A3A" />
+    <text x="1044" y="84" class="dot-label">Cited by page</text>
+    <circle cx="1140" cy="80" r="4" fill="#2E5B45" />
+    <text x="1152" y="84" class="dot-label">Synthetic data</text>
+  </g>
+  <line x1="56" y1="108" x2="1184" y2="108" stroke="#132019" stroke-width="1.5" opacity="0.65" />
+
+  <!-- Zone: main flow -->
+  <text x="56" y="132" class="zone">REQUEST PATH</text>
+
+  <!-- Browser card -->
+  <rect x="56" y="146" width="160" height="122" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <rect x="56" y="146" width="8" height="122" rx="4" fill="#E2A53C" />
+  <text x="80" y="172" class="kicker" fill="#8a621c">CLIENT</text>
+  <text x="80" y="198" class="card-title">Browser</text>
+  <text x="80" y="222" class="line">Upload a PDF</text>
+  <text x="80" y="240" class="line">Review tabs</text>
+  <text x="80" y="258" class="line">Ask + audit export</text>
+
+  <!-- Frontend card -->
+  <rect x="262" y="146" width="190" height="122" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <rect x="262" y="146" width="8" height="122" rx="4" fill="#C8E06A" />
+  <text x="286" y="172" class="kicker" fill="#4f6317">FRONTEND</text>
+  <text x="286" y="198" class="card-title">Next.js + React</text>
+  <text x="286" y="222" class="line">TypeScript, custom look</text>
+  <text x="286" y="240" class="line">Workspace, agents, guide</text>
+  <text x="286" y="258" class="line">Read-only snapshot fallback</text>
+
+  <!-- FastAPI card (dark) -->
+  <rect x="498" y="146" width="178" height="122" rx="12" fill="#132019" />
+  <rect x="498" y="146" width="8" height="122" rx="4" fill="#2E7F78" />
+  <text x="522" y="172" class="kicker" fill="#8fd0c7">BACKEND</text>
+  <text x="522" y="198" class="card-title-light">FastAPI</text>
+  <text x="522" y="222" class="line-light">REST + uploads</text>
+  <text x="522" y="240" class="line-light">JSON logs per request</text>
+  <text x="522" y="258" class="line-light">Prometheus /metrics</text>
+
+  <!-- LangGraph card -->
+  <rect x="722" y="146" width="232" height="122" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <rect x="722" y="146" width="8" height="122" rx="4" fill="#2E5B45" />
+  <text x="746" y="172" class="kicker" fill="#2E5B45">AGENTS</text>
+  <text x="746" y="198" class="card-title">LangGraph huddle</text>
+  <text x="746" y="220" class="line">6 structured roles, 1 shared state</text>
+  <text x="746" y="238" class="line">Proposals, fixes, flags, approvals</text>
+  <g>
+    <circle cx="756" cy="254" r="9" fill="#C8E06A" />
+    <text x="756" y="257" text-anchor="middle" class="kicker" fill="#132019">PM</text>
+    <circle cx="780" cy="254" r="9" fill="#2E7F78" />
+    <text x="780" y="257" text-anchor="middle" class="kicker" fill="#FBF7EE">AR</text>
+    <circle cx="804" cy="254" r="9" fill="#C65A3A" />
+    <text x="804" y="257" text-anchor="middle" class="kicker" fill="#FBF7EE">BE</text>
+    <circle cx="828" cy="254" r="9" fill="#E2A53C" />
+    <text x="828" y="257" text-anchor="middle" class="kicker" fill="#132019">FE</text>
+    <circle cx="852" cy="254" r="9" fill="#132019" />
+    <text x="852" y="257" text-anchor="middle" class="kicker" fill="#FBF7EE">QA</text>
+    <circle cx="876" cy="254" r="9" fill="#2E5B45" />
+    <text x="876" y="257" text-anchor="middle" class="kicker" fill="#FBF7EE">CA</text>
+  </g>
+
+  <!-- LLM adapters card -->
+  <rect x="1000" y="146" width="184" height="122" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" stroke-dasharray="5 4" />
+  <rect x="1000" y="146" width="8" height="122" rx="4" fill="#2E7F78" />
+  <text x="1024" y="172" class="kicker" fill="#22615b">MODEL LAYER</text>
+  <text x="1024" y="198" class="card-title">LLM adapters</text>
+  <text x="1024" y="222" class="line">Offline by default</text>
+  <text x="1024" y="240" class="line">OpenAI, Azure OpenAI</text>
+  <text x="1024" y="258" class="line">Anthropic, Bedrock</text>
+
+  <!-- Horizontal arrows -->
+  <line x1="216" y1="207" x2="256" y2="207" stroke="#132019" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="236" y="199" text-anchor="middle" class="link-label">HTTPS</text>
+  <line x1="452" y1="207" x2="492" y2="207" stroke="#132019" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="472" y="199" text-anchor="middle" class="link-label">JSON</text>
+  <line x1="676" y1="207" x2="716" y2="207" stroke="#132019" stroke-width="1.6" marker-end="url(#arrow)" />
+  <text x="696" y="199" text-anchor="middle" class="link-label">GRAPH</text>
+  <line x1="954" y1="207" x2="994" y2="207" stroke="#132019" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrow)" />
+  <text x="974" y="199" text-anchor="middle" class="link-label">OPT.</text>
+
+  <!-- Zone: core services -->
+  <text x="56" y="302" class="zone">CORE SERVICES (INSIDE THE API REQUEST)</text>
+  <path class="rail" d="M 587 268 L 587 286 L 1040 286" />
+  <path class="rail" d="M 181 286 L 181 322" marker-end="url(#arrow)" />
+  <path class="rail" d="M 461 286 L 461 322" marker-end="url(#arrow)" />
+  <path class="rail" d="M 741 286 L 741 322" marker-end="url(#arrow)" />
+  <path class="rail" d="M 1040 286 L 1040 322" marker-end="url(#arrow)" />
+
+  <!-- Service 1 -->
+  <rect x="56" y="324" width="250" height="132" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="76" y="350" class="kicker" fill="#C65A3A">INGEST</text>
+  <text x="76" y="376" class="card-title">PDF ingestion</text>
+  <text x="76" y="400" class="line">pypdf text kept by page</text>
+  <text x="76" y="418" class="line">Rules, visits, endpoints, safety</text>
+  <text x="76" y="436" class="line">Structured checks + confidence</text>
+  <text x="296" y="350" text-anchor="end" class="kicker" fill="#8a8f88">01</text>
+
+  <!-- Service 2 -->
+  <rect x="336" y="324" width="250" height="132" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="356" y="350" class="kicker" fill="#2E7F78">RAG</text>
+  <text x="356" y="376" class="card-title">Retrieval + Ask</text>
+  <text x="356" y="400" class="line">LangChain page chunks</text>
+  <text x="356" y="418" class="line">384-dim embeddings + pgvector</text>
+  <text x="356" y="436" class="line">Cited answer or honest refusal</text>
+  <text x="576" y="350" text-anchor="end" class="kicker" fill="#8a8f88">02</text>
+
+  <!-- Service 3 -->
+  <rect x="616" y="324" width="250" height="132" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="636" y="350" class="kicker" fill="#8a621c">RULES</text>
+  <text x="636" y="376" class="card-title">Screening + amendments</text>
+  <text x="636" y="400" class="line">12 synthetic patients checked</text>
+  <text x="636" y="418" class="line">Uncertain items stop for a person</text>
+  <text x="636" y="436" class="line">Version diff on amendment upload</text>
+  <text x="856" y="350" text-anchor="end" class="kicker" fill="#8a8f88">03</text>
+
+  <!-- Service 4 -->
+  <rect x="896" y="324" width="288" height="132" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="916" y="350" class="kicker" fill="#2E5B45">TRUST</text>
+  <text x="916" y="376" class="card-title">Audit, compliance, metrics</text>
+  <text x="916" y="400" class="line">Every action writes an audit row</text>
+  <text x="916" y="418" class="line">No citation means no approval</text>
+  <text x="916" y="436" class="line">Latency, token cost, coverage</text>
+  <text x="1164" y="350" text-anchor="end" class="kicker" fill="#8a8f88">04</text>
+
+  <!-- Connector rail from services to data stores -->
+  <path class="rail" d="M 181 456 L 181 476 L 1040 476 L 1040 456" />
+  <path class="rail" d="M 163 476 L 163 518" marker-end="url(#arrow)" />
+  <path class="rail" d="M 399 476 L 399 518" marker-end="url(#arrow)" />
+  <path class="rail" d="M 635 476 L 635 518" marker-end="url(#arrow)" />
+  <path class="rail" d="M 864 476 L 864 518" marker-end="url(#arrow)" />
+  <path class="rail" d="M 1085 476 L 1085 518" marker-end="url(#arrow)" />
+
+  <!-- Zone: data -->
+  <text x="56" y="508" class="zone">DATA, EVENTS, AND OBSERVABILITY</text>
+
+  <!-- Store 1: Postgres -->
+  <rect x="56" y="520" width="214" height="152" rx="12" fill="#132019" />
+  <rect x="56" y="520" width="214" height="6" rx="3" fill="#2E7F78" />
+  <text x="76" y="552" class="kicker" fill="#8fd0c7">PRIMARY DB</text>
+  <text x="76" y="578" class="card-title-light">PostgreSQL 16</text>
+  <text x="76" y="602" class="line-light">pgvector vector(384)</text>
+  <text x="76" y="622" class="line-light">Rules, reviews, audit</text>
+  <text x="76" y="642" class="line-light">SQLite for fast local tests</text>
+  <text x="76" y="660" class="tiny" opacity="0.65">SQLAlchemy 2 models</text>
+
+  <!-- Store 2: Redis -->
+  <rect x="292" y="520" width="214" height="152" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="312" y="552" class="kicker" fill="#C65A3A">EVENT QUEUE</text>
+  <text x="312" y="578" class="card-title">Redis + worker</text>
+  <text x="312" y="602" class="line">Audit and request events</text>
+  <text x="312" y="622" class="line">python -m app.worker</text>
+  <text x="312" y="642" class="line">Logs each event as JSON</text>
+  <text x="312" y="660" class="line" opacity="0.65">Inline fallback without Redis</text>
+
+  <!-- Store 3: PDF storage -->
+  <rect x="528" y="520" width="214" height="152" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="548" y="552" class="kicker" fill="#8a621c">FILES</text>
+  <text x="548" y="578" class="card-title">PDF storage</text>
+  <text x="548" y="602" class="line">Local disk by default</text>
+  <text x="548" y="622" class="line">AWS S3 adapter, AES256</text>
+  <text x="548" y="642" class="line">Random stored file names</text>
+  <text x="548" y="660" class="line" opacity="0.65">Type and size checked first</text>
+
+  <!-- Store 4: Observability -->
+  <rect x="764" y="520" width="200" height="152" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="784" y="552" class="kicker" fill="#2E7F78">OBSERVABILITY</text>
+  <text x="784" y="578" class="card-title">Logs + metrics</text>
+  <text x="784" y="602" class="line">JSON logs with ids</text>
+  <text x="784" y="622" class="line">Prometheus /metrics</text>
+  <text x="784" y="642" class="line">CloudWatch alarms</text>
+  <text x="784" y="660" class="line" opacity="0.65">Latency, tokens, cost</text>
+
+  <!-- Store 5: Databricks -->
+  <rect x="986" y="520" width="198" height="152" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text x="1006" y="552" class="kicker" fill="#2E5B45">DATA PLATFORM</text>
+  <text x="1006" y="578" class="card-title">Databricks</text>
+  <text x="1006" y="602" class="line">CSV analytics export</text>
+  <text x="1006" y="622" class="line">Unity Catalog</text>
+  <text x="1006" y="642" class="line">Delta tables</text>
+  <text x="1006" y="660" class="line" opacity="0.65">Synthetic data only</text>
+
+  <!-- Zone: ship -->
+  <text x="56" y="714" class="zone">BUILD, SHIP, DEPLOY</text>
+
+  <rect x="56" y="730" width="214" height="110" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="76" y="758" class="kicker" fill="#8a621c">CI / CD</text>
+  <text x="76" y="784" class="card-title">GitHub Actions</text>
+  <text x="76" y="806" class="line">pytest, Vitest, lint, build</text>
+  <text x="76" y="824" class="line">Accuracy gate + browser E2E</text>
+
+  <rect x="292" y="730" width="214" height="110" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="312" y="758" class="kicker" fill="#4f6317">PUBLIC FRONTEND</text>
+  <text x="312" y="784" class="card-title">GitHub Pages</text>
+  <text x="312" y="806" class="line">Next.js static export</text>
+  <text x="312" y="824" class="line">Snapshot fallback if API sleeps</text>
+
+  <rect x="528" y="730" width="250" height="110" rx="12" fill="#FBF7EE" stroke="#132019" stroke-width="1.5" />
+  <text x="548" y="758" class="kicker" fill="#C65A3A">BACKEND HOSTING</text>
+  <text x="548" y="784" class="card-title">Docker + Kubernetes</text>
+  <text x="548" y="806" class="line">Local Compose, Render, AWS ECS</text>
+  <text x="548" y="824" class="line">K8s manifests with ingress</text>
+
+  <rect x="800" y="730" width="384" height="110" rx="12" fill="#2E5B45" />
+  <text x="824" y="758" class="kicker" fill="#C8E06A">TRUST BOUNDARY</text>
+  <text x="824" y="784" class="card-title-light">Synthetic data only. No env files.</text>
+  <text x="824" y="806" class="line-light">Every rule, answer, and decision is cited or logged.</text>
+  <text x="824" y="824" class="line-light">A named human decides every low confidence item.</text>
+
+  <text x="56" y="864" class="sub" opacity="0.75">All numbers and rules come from synthetic demo PDFs. See docs/ARCHITECTURE.md for the full written design and failure modes.</text>
+</svg>

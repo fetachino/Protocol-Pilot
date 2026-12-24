@@ -1,0 +1,87 @@
+# Local full stack: PostgreSQL with pgvector, Redis, the API, the event worker,
+# and the static frontend served by nginx. All data is synthetic.
+# Copy nothing: every value below is a local demo default and can be changed
+# with shell env vars when you run `docker compose up`.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: protocolpilot
+      POSTGRES_PASSWORD: protocolpilot
+      POSTGRES_DB: protocolpilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U protocolpilot -d protocolpilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      APP_ENV: docker
+      DATABASE_URL: postgresql+psycopg://protocolpilot:protocolpilot@postgres:5432/protocolpilot
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_DIR: /app/storage
+      EVAL_REPORT_PATH: /app/data/eval/latest.json
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      AUTO_SEED: "true"
+      LLM_PROVIDER: offline
+    ports:
+      - "8000:8000"
+    volumes:
+      - api_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment:
+      APP_ENV: docker
+      DATABASE_URL: postgresql+psycopg://protocolpilot:protocolpilot@postgres:5432/protocolpilot
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_DIR: /app/storage
+      EVAL_REPORT_PATH: /app/data/eval/latest.json
+      LLM_PROVIDER: offline
+    # The image healthcheck calls the API port, which the worker does not serve.
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE: http://localhost:8000
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  api_storage:

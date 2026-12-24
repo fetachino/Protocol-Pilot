@@ -17,6 +17,8 @@
 
 ## 2. System context
 
+A rendered version of this map lives in `docs/architecture.svg`.
+
 ```mermaid
 flowchart LR
     U[User browser] --> FE[Next.js + React + TypeScript]
