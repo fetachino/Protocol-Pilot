@@ -309,7 +309,11 @@ export interface EvaluationReport {
     skipped?: number;
     total?: number;
     pass_rate?: number;
-    coverage_percent?: number;
+    coverage?: number | null;
+    coverage_percent?: number | null;
+    coverage_scope?: string;
+    backend?: { passed?: number; total?: number; skipped?: number; pass_rate?: number };
+    frontend?: { passed?: number; total?: number; skipped?: number; pass_rate?: number; suites?: number };
   };
   per_document?: Array<Record<string, unknown>>;
   amendments_detail?: Array<Record<string, unknown>>;
