@@ -1,0 +1,105 @@
+{
+  "family": "protocolpilot",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/protocolpilot-execution-role",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/protocolpilot-task-role",
+  "volumes": [
+    {
+      "name": "protocolpilot-storage"
+    }
+  ],
+  "containerDefinitions": [
+    {
+      "name": "api",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/protocolpilot-api:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        { "name": "APP_ENV", "value": "production" },
+        { "name": "STORAGE_DIR", "value": "/data/storage" },
+        { "name": "EVAL_REPORT_PATH", "value": "/app/data/eval/latest.json" },
+        { "name": "CORS_ORIGINS", "value": "https://fetachino.github.io" },
+        { "name": "AUTO_SEED", "value": "true" },
+        { "name": "LLM_PROVIDER", "value": "offline" },
+        { "name": "AWS_REGION", "value": "<REGION>" },
+        { "name": "AWS_S3_BUCKET", "value": "protocolpilot-protocols-<ACCOUNT_ID>" }
+      ],
+      "secrets": [
+        {
+          "name": "DATABASE_URL",
+          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/protocolpilot/database_url"
+        },
+        {
+          "name": "REDIS_URL",
+          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/protocolpilot/redis_url"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/protocolpilot-api",
+          "awslogs-region": "<REGION>",
+          "awslogs-stream-prefix": "api"
+        }
+      },
+      "healthCheck": {
+        "command": ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)\""],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 20
+      },
+      "mountPoints": [
+        {
+          "sourceVolume": "protocolpilot-storage",
+          "containerPath": "/data/storage"
+        }
+      ]
+    },
+    {
+      "name": "worker",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/protocolpilot-api:latest",
+      "essential": true,
+      "command": ["python", "-m", "app.worker"],
+      "environment": [
+        { "name": "APP_ENV", "value": "production" },
+        { "name": "STORAGE_DIR", "value": "/data/storage" },
+        { "name": "EVAL_REPORT_PATH", "value": "/app/data/eval/latest.json" },
+        { "name": "LLM_PROVIDER", "value": "offline" },
+        { "name": "AWS_REGION", "value": "<REGION>" }
+      ],
+      "secrets": [
+        {
+          "name": "DATABASE_URL",
+          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/protocolpilot/database_url"
+        },
+        {
+          "name": "REDIS_URL",
+          "valueFrom": "arn:aws:ssm:<REGION>:<ACCOUNT_ID>:parameter/protocolpilot/redis_url"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/protocolpilot-worker",
+          "awslogs-region": "<REGION>",
+          "awslogs-stream-prefix": "worker"
+        }
+      },
+      "mountPoints": [
+        {
+          "sourceVolume": "protocolpilot-storage",
+          "containerPath": "/data/storage"
+        }
+      ]
+    }
+  ]
+}

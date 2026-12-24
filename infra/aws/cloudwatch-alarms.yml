@@ -1,0 +1,73 @@
+# CloudWatch log groups and example alarms for the AWS reference stack.
+# Replace <REGION>, <ACCOUNT_ID>, and the load balancer name before deploying.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: ProtocolPilot CloudWatch logs and alarms for the synthetic demo
+
+Resources:
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /ecs/protocolpilot-api
+      RetentionInDays: 14
+
+  WorkerLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /ecs/protocolpilot-worker
+      RetentionInDays: 14
+
+  WorkerErrorMetric:
+    Type: AWS::Logs::MetricFilter
+    Properties:
+      LogGroupName: /ecs/protocolpilot-worker
+      FilterPattern: '"worker_failed"'
+      MetricTransformations:
+        - MetricName: ProtocolPilotWorkerErrors
+          MetricNamespace: ProtocolPilot
+          MetricValue: "1"
+          DefaultValue: 0
+
+  ApiErrorMetric:
+    Type: AWS::Logs::MetricFilter
+    Properties:
+      LogGroupName: /ecs/protocolpilot-api
+      FilterPattern: '"http_request" "level": "ERROR"'
+      MetricTransformations:
+        - MetricName: ProtocolPilotApiErrors
+          MetricNamespace: ProtocolPilot
+          MetricValue: "1"
+          DefaultValue: 0
+
+  ApiErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: ProtocolPilotApiErrors
+      AlarmDescription: More than 5 API errors in 5 minutes
+      Namespace: ProtocolPilot
+      MetricName: ProtocolPilotApiErrors
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+
+  WorkerErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: ProtocolPilotWorkerErrors
+      AlarmDescription: The event worker logged an error
+      Namespace: ProtocolPilot
+      MetricName: ProtocolPilotWorkerErrors
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+Outputs:
+  ApiLogGroupName:
+    Value: !Ref ApiLogGroup
+  WorkerLogGroupName:
+    Value: !Ref WorkerLogGroup
