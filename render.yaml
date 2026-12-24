@@ -30,7 +30,7 @@ services:
           property: connectionString
       - key: REDIS_URL
         fromService:
-          type: redis
+          type: keyvalue
           name: protocolpilot-redis
           property: connectionString
 
@@ -56,11 +56,11 @@ services:
           property: connectionString
       - key: REDIS_URL
         fromService:
-          type: redis
+          type: keyvalue
           name: protocolpilot-redis
           property: connectionString
 
-  - type: redis
+  - type: keyvalue
     name: protocolpilot-redis
     plan: free
     ipAllowList: []
