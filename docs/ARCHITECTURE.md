@@ -51,6 +51,8 @@ flowchart LR
 - One dashboard page, one protocol workspace with tabs, one agents page, and
   one about page.
 - The UI calls the FastAPI backend with `NEXT_PUBLIC_API_BASE`.
+- A demo session card starts a Coordinator session and lets the user switch to
+  the Reviewer role. The bearer token is stored in browser storage.
 - If the public demo API is asleep, the UI shows a clear offline banner and
   keeps the last snapshot visible. It never pretends to be live.
 
@@ -59,8 +61,11 @@ flowchart LR
 - FastAPI app with routers for protocols, patients and screening, reviews,
   amendments, agents, audit, metrics, and evaluation.
 - Pydantic schemas define every request and response.
-- A request ID middleware adds a request ID, measures latency, and writes one
-  structured JSON log line per request.
+- A request ID middleware adds a request ID, measures latency, writes one
+  structured JSON log line per request, and enforces a per-client sliding
+  window rate limit (`RATE_LIMIT_PER_MINUTE`).
+- Demo auth signs short-lived tokens with a per-process key and checks roles on
+  write routes. Read routes stay public.
 - CORS allows the deployed frontend and local dev origins.
 - Uploads are limited by size, must start with the PDF magic bytes, and are
   stored under random names so a user cannot pick a file path.
@@ -83,14 +88,22 @@ the same cosine math and re-rank run in Python so tests stay fast.
 
 ### 3.4 Document ingestion and extraction
 
-1. Read the PDF with pypdf and keep text for each page.
-2. Clean each page into lines and find numbered uppercase section headings.
+1. Read the PDF with pypdf and keep text for each page. If a page has no text
+   layer, render it with pypdfium2 and read it with Tesseract OCR. The version
+   metadata and extraction audit row keep `ocr_pages`.
+2. Clean each page into lines and find numbered or unnumbered section headings.
+   Known section titles work with `1. TITLE`, `Section 1: Title`,
+   `1. Title`, and plain title-case forms.
 3. Extract rules by section:
-   - Endpoints: `Primary endpoint:` and `Secondary endpoint:` markers.
-   - Eligibility: `I1.` to `In` inclusion and `E1.` to `En` exclusion items.
-   - Visits: `Visit N — Name (Day window): assessments` lines.
-   - Safety: `Safety rule N:` lines.
-   - Data rules: `Data rule N:` lines.
+   - Endpoints: `Primary endpoint:` or `Primary objective:` markers with
+     colon or dash separators.
+   - Eligibility: `I1.` / `I1:` / `I1-` items or `Inclusion criterion 1:`
+     and `Exclusion criterion 1:` items.
+   - Visits: `Visit N - Name (Day window): assessments` lines, including
+     wrapped assessment lines.
+   - Safety: `Safety rule N:` or `Safety Rule #N -` lines.
+   - Data rules: `Data rule N:` or `Data Rule #N -` lines. A combined safety
+     and data section extracts both types.
 4. Join wrapped lines until the next item or section heading.
 5. Parse common structured checks for eligibility, such as age, HbA1c, eGFR,
    BMI, diagnosis, and yes/no history fields.
@@ -100,9 +113,9 @@ the same cosine math and re-rank run in Python so tests stay fast.
 8. Chunk each page with LangChain `RecursiveCharacterTextSplitter`, embed the
    chunks, and store them in the vector table.
 
-Extraction is deterministic by default. If an LLM provider is configured, the
-same interface can ask the provider to refine free-text rules, but a rule
-without a valid page citation is rejected by the compliance gate.
+Extraction is deterministic by default. LLM provider adapters are included and
+tested with mocked clients, but the offline demo makes no provider calls. Any
+future LLM output must still pass the citation gate before use.
 
 ### 3.5 RAG answers
 
@@ -316,12 +329,15 @@ browser checks and demo recording, edge-tts for narration, and ffmpeg for video.
 
 ## 8. Security and trust
 
-- No auth in the public demo. A real deployment must add SSO, role-based
-  access, and per-site data limits.
+- Demo auth uses two synthetic accounts, signed bearer tokens, and role checks
+  on write routes. A real deployment must add SSO, MFA, and per-site data
+  limits.
+- Rate limits apply per client IP in each API process. Multi-replica hosting
+  needs a shared limiter (for example Redis).
 - No real patient data. The UI and PDFs carry a synthetic data banner.
 - Uploads are checked for type, size, and PDF header. File names are random.
 - API errors do not leak stack traces. Logs keep request IDs.
-- CORS is limited to configured origins in production.
+- CORS is limited to the configured frontend origins.
 - Secrets are read from runtime env vars. No `.env` file is committed. The CI
   hygiene job blocks env files and secret-like strings.
 - Compliance gates: no rule without a citation, no auto-approval for low
@@ -334,7 +350,7 @@ browser checks and demo recording, edge-tts for narration, and ffmpeg for video.
 | No DATABASE_URL | Use SQLite under `backend/storage` |
 | No REDIS_URL | Audit events are logged inline in the API process. Uploads always run inline in the API request. |
 | No LLM key | Use the offline deterministic extractor and template messages |
-| PDF has no text layer | Return 422 with a clear message about scanned PDFs |
+| PDF has no text layer | Run Tesseract OCR on textless pages. If OCR is missing or still returns no text, return 422 with a clear message |
 | Backend offline in UI | Show banner and last snapshot; disable writes |
 | Public tunnel restarts | Update `NEXT_PUBLIC_API_BASE` and rebuild frontend |
 | LLM call fails | Log the error, keep the deterministic result, mark provider unused |

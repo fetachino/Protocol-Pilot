@@ -5,12 +5,21 @@
 - API prefix: `/api`
 - Content type: JSON unless noted. Uploads use `multipart/form-data`.
 - Interactive docs: `/docs` (Swagger UI) and `/redoc` when the backend runs.
-- Demo auth: none. A real deployment must add SSO and roles.
+- Demo auth: two synthetic roles with signed bearer tokens. A production
+  deployment should replace this with SSO.
 
 ## 1. Common rules
 
-- Errors return `{"detail": "clear message"}` with status 400, 404, 413, 422,
-  or 500.
+- Errors return `{"detail": "clear message"}` with status 400, 401, 403, 404,
+  413, 422, 429, or 500.
+- Write routes need an `Authorization: Bearer <token>` header from
+  `POST /api/auth/login`. Read routes stay public.
+- Roles: `coordinator` can upload, amend, screen, edit the checklist, and run
+  the agent huddle; `reviewer` can resolve human review items. Other signed-in
+  roles can ask cited questions.
+- API responses include `X-Request-ID`, `X-Response-Time-Ms`,
+  `X-RateLimit-Limit`, and `X-RateLimit-Remaining`. A rate-limited request gets
+  `429` with `Retry-After`.
 - File uploads accept PDF only, up to 20 MB. The file must start with `%PDF`.
 - Timestamps are UTC ISO 8601 strings.
 - All protocol facts include a citation: `{ "page": 3, "quote": "..." }`.
@@ -93,9 +102,28 @@ Returns service status and active modes.
   "database": "sqlite",
   "queue": "inline",
   "llm_provider": "offline",
-  "vector_store": "sqlite-cosine"
+  "vector_store": "sqlite-cosine",
+  "auth": "demo roles + signed token",
+  "ocr": "tesseract"
 }
 ```
+
+### Demo sessions
+
+`GET /api/auth/users` returns the two seeded synthetic accounts.
+
+`POST /api/auth/login`
+
+```json
+{ "user_key": "coordinator" }
+```
+
+Returns `200` with `{ "token": "...", "user": { "key": "coordinator", "name": "Alex Rivera", "role": "coordinator", "title": "Study Coordinator" } }`.
+Use `"reviewer"` for the Principal Reviewer. Unknown accounts return `401`.
+
+`GET /api/auth/me` with a bearer token returns `{ "user": {...} }`.
+Missing, expired, or invalid tokens return `401`. A signed-in user without the
+needed role gets `403` with a plain message.
 
 ### `GET /api/dashboard`
 
@@ -152,7 +180,9 @@ and stores stage metrics.
 
 Errors:
 
+- `401` missing or invalid demo session token, or `403` wrong role
 - `400` file is empty or not a PDF
+- `422` PDF has no readable text layer even after OCR (for example, a blank or damaged scan)
 - `413` file is larger than 20 MB
 - `422` PDF has no readable text layer
 
@@ -372,7 +402,9 @@ Request:
 { "decision": "accept", "reviewer": "Dr. Maya Chen", "note": "Investigator confirmed adherence is likely." }
 ```
 
-`decision` is `accept` or `reject`.
+`decision` is `accept` or `reject`. This route needs a `reviewer` session
+token. The stored reviewer name comes from the session user, so the audit row
+shows the signed-in reviewer.
 
 - For a `screening` review, `accept` marks the screening `eligible` and
   `reject` marks it `ineligible`.
@@ -589,6 +621,7 @@ Returns `{ "status": "ok", "protocols": 4 }`. Demo only. Not for real data.
 | Screen | Main calls |
 | --- | --- |
 | Dashboard `/` | `GET /api/dashboard`, `POST /api/protocols/upload`, `POST /api/demo/reset` |
+| Session card (all pages) | `GET /api/auth/users`, `POST /api/auth/login`, `GET /api/auth/me` |
 | Protocol workspace `/protocols/{id}` | `GET /api/protocols/{id}`, `POST /api/protocols/{id}/ask`, `POST /api/protocols/{id}/screen`, `POST /api/reviews/{id}/resolve`, `PATCH /api/checklist/{id}`, `POST /api/protocols/{id}/amendments`, `POST /api/protocols/{id}/agents/run` |
 | Agents `/agents` | `GET /api/agents`, `GET /api/protocols/{id}/agents` |
 | About `/about` | static page, `GET /health` for live mode badge |

@@ -46,7 +46,8 @@ a human reviewer and must never be auto-approved.
 
 - This is not a medical device and does not make clinical decisions.
 - This does not replace a qualified clinician, monitor, or IRB review.
-- This does not read scanned PDFs with OCR in the first release.
+- This does not validate OCR accuracy for clinical documents. Scanned pages use
+  Tesseract, record which pages were read by OCR, and still need human review.
 - This does not store real patient data or connect to hospital systems.
 - This does not sign legal contracts or submit documents to regulators.
 
@@ -244,9 +245,12 @@ Acceptance criteria:
 
 ## 12. Open questions
 
-- Should a later release add OCR for scanned PDFs? Current answer: not in v1.
-- Should reviewers need login in production? Current answer: demo uses a typed
-  reviewer name; a real deployment needs SSO and role-based access.
+- Should scanned PDFs use OCR? Current answer: yes, Tesseract runs on pages
+  without a text layer and OCR pages are recorded for review. Clinical-grade
+  OCR validation is still out of scope.
+- Should reviewers need login in production? Current answer: the demo uses two
+  synthetic roles with signed tokens and role checks. A real deployment needs
+  SSO, MFA, and shared rate limits.
 - Should the system call a paid LLM by default? Current answer: no. Offline
   extraction is the default, and provider adapters are opt-in through env vars.
 

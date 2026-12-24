@@ -12,6 +12,46 @@ disagreement, a fix, and a compliance flag.
 > **All data is synthetic.** No real patient data, no PHI, and no clinical use.
 > This is a demo and evaluation project, not a medical device.
 
+## At a glance
+
+| Metric | Result |
+| --- | --- |
+| Eligibility extraction accuracy | **100.0%** (F1 100.0%, 92 true positives) |
+| Citation accuracy | **100.0%** (224 of 224 rules) |
+| Visit schedule accuracy | **100.0%** (48 of 48 visits) |
+| Amendment change detection F1 | **100.0%** (exact set match 100.0%) |
+| Tests | **78 of 78 passed** (61 backend + 17 frontend; 94.3% backend coverage) |
+| Median document latency | **120.4 ms** per document |
+| Cost per document | **$0.0000** (offline mode, 0 tokens) |
+
+## Problem
+
+Clinical trial protocols are long PDF documents. Site teams read them by hand to
+build eligibility checklists, visit schedules, site tasks, and data rules. This
+manual work is slow, easy to misread, and hard to audit. When an amendment
+arrives, teams compare old and new versions by hand, which causes errors and
+delays. Reviewers also need to see where each rule came from and which
+uncertain items need a human decision.
+
+## What ProtocolPilot solves
+
+ProtocolPilot turns a synthetic protocol PDF into cited, reviewable site work in
+one place:
+
+- **Reads the protocol for the team.** It extracts eligibility rules, visit
+  schedules, endpoints, safety rules, and data rules, and keeps the page citation
+  for every rule.
+- **Turns rules into site work.** It builds a role-based site checklist from the
+  extracted rules, with priority, timing, source page, and quote.
+- **Screens synthetic patients and stops at uncertainty.** Clear rules pass or
+  fail automatically. Uncertain rules or borderline checks go to a human review
+  queue instead of being guessed.
+- **Finds amendment changes.** It compares a new protocol version with the active
+  one and lists added, removed, and changed rules with old and new text.
+- **Keeps the work auditable.** Every upload, decision, checklist update, review,
+  answer, and amendment is logged, and evaluation metrics show accuracy, latency,
+  test coverage, and cost.
+
 ## Live links
 
 | What | Link |
@@ -35,9 +75,9 @@ included `render.yaml` blueprint.
 
 ## What it does
 
-1. **Upload a synthetic protocol PDF.** The pipeline reads every page, extracts
-   rules with page numbers and short quotes, chunks pages for RAG, and runs the
-   six-agent huddle.
+1. **Upload a synthetic protocol PDF.** The pipeline reads every page, falls back
+   to Tesseract OCR for image-only pages, extracts rules with page numbers and
+   short quotes, chunks pages for RAG, and runs the six-agent huddle.
 2. **Read the cited rules.** Eligibility, visits, endpoints, safety, and data
    rules each carry a page citation. Low-confidence rules are marked.
 3. **Work the site checklist.** Rules become tasks with an owner role, timing,
@@ -57,6 +97,15 @@ included `render.yaml` blueprint.
    decision, checklist update, review, answer, and amendment is logged. The
    audit trail exports as JSON. Logs, latency, token cost, accuracy, and test
    coverage are visible in the app and in `/metrics`.
+9. **Use role-based demo sessions.** The live app starts a synthetic Study
+   Coordinator session. Switch to the Principal Reviewer to resolve clinical
+   reviews. Writes require a signed token with the right role, and the API
+   applies rate limits and a tighter CORS origin list.
+10. **Connect through the MCP tool server.** `backend/app/mcp_server.py` uses the
+    official MCP Python SDK to expose read-only protocol tools over stdio:
+    list protocols, read cited rules, ask protocol questions, read the site
+    checklist, and read the evaluation summary. Run `python demo/mcp_demo.py`
+    for an end-to-end MCP demo. Details are in [docs/MCP.md](docs/MCP.md).
 
 ---
 
@@ -99,10 +148,14 @@ Screenshots from the live app.
    GitHub Pages. It talks to the FastAPI backend over HTTPS JSON and file upload.
 2. **FastAPI:** One upload endpoint reads the PDF, extracts cited rules, builds
    the checklist, indexes page chunks, and starts the agent huddle. Uploads run
-   inline in the API request so errors reach the user right away.
-3. **Extraction and RAG:** pypdf reads page text. Rules are parsed by section
-   with page number, quote, and confidence. LangChain splitter chunks pages and
-   embeddings go to PostgreSQL with pgvector (SQLite cosine locally).
+   inline in the API request so errors reach the user right away. Demo session
+   tokens and role checks protect write routes; a sliding-window limiter caps
+   requests per client IP.
+3. **Extraction and RAG:** pypdf reads page text. Image-only pages fall back to
+   Tesseract OCR. Rules are parsed by section with page number, quote, and
+   confidence, and the extractor accepts several heading and marker styles.
+   LangChain splitter chunks pages and embeddings go to PostgreSQL with pgvector
+   (SQLite cosine locally).
 4. **Agent huddle:** A LangGraph StateGraph runs the six agents. Each node adds
    structured messages. QA can disagree and ask for a fix; the backend applies
    the fix and QA re-checks; compliance approves with conditions or blocks.
@@ -206,6 +259,7 @@ Repository workflow:
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=plastic&logo=nextdotjs&logoColor=white&labelColor=2d333b)
 ![LangGraph](https://img.shields.io/badge/LangGraph-6--agent%20graph-1C3C3C?style=plastic&logo=langgraph&logoColor=white&labelColor=2d333b)
 ![LangChain](https://img.shields.io/badge/LangChain-RAG-1C3C3C?style=plastic&logo=langchain&logoColor=white&labelColor=2d333b)
+![MCP](https://img.shields.io/badge/MCP-tool%20server-6B4EFF?style=plastic&labelColor=2d333b)
 ![pgvector](https://img.shields.io/badge/pgvector-vector%20search-4B8BBE?style=plastic&labelColor=2d333b)  
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=plastic&logo=docker&logoColor=white&labelColor=2d333b)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-manifests-326CE5?style=plastic&logo=kubernetes&logoColor=white&labelColor=2d333b)
@@ -258,13 +312,13 @@ structured checks, visits, and amendment changes.
 | Visit schedule accuracy | **100.0%** (all 48 visits match) | 90% or higher | Pass |
 | Amendment change detection F1 | **100.0%** (exact set match 100.0%, 30 true positives) | 90% or higher | Pass |
 | Amendment changes found | HT-301: 8, HT-402: 7, HT-501: 7, HT-601: 8 | Labeled counts | Pass |
-| Test pass rate | **100.0%** (63 of 63 executed tests) | 100% | Pass |
-| Test coverage (backend) | **92.5%** | 80% or higher | Pass |
-| Median document latency | **143.1 ms** per document | Under 3000 ms | Pass |
-| P95 document latency | **243.7 ms** | Tracked | Info |
+| Test pass rate | **100.0%** (78 of 78 executed tests) | 100% | Pass |
+| Test coverage (backend) | **94.3%** | 80% or higher | Pass |
+| Median document latency | **120.4 ms** per document | Under 3000 ms | Pass |
+| P95 document latency | **190.5 ms** | Tracked | Info |
 | Cost per document | **$0.0000** (0 tokens, offline mode) | $0.00 offline | Info |
 
-**Tests:** 63 of 63 executed tests passed: 46 backend tests (2 PostgreSQL-only
+**Tests:** 78 of 78 executed tests passed: 61 backend tests (2 PostgreSQL-only
 tests are skipped on SQLite and run in the Postgres CI job) and 17 frontend
 Vitest tests. Coverage is measured on the backend Python app by pytest-cov.
 
@@ -378,7 +432,8 @@ the frontend. It is a reference local stack; Docker must be running.
 ### 4. Browser smoke test (optional)
 
 The browser smoke test expects the API on port 8000 and the static frontend on
-port 3000:
+port 3000. It signs in through the demo session card, switches to the reviewer
+role for the review step, and checks the offline snapshot fallback:
 
 ```powershell
 python demo/ui_smoke.py
@@ -397,10 +452,13 @@ real values in the repo. There are no `.env` files in this project.
 | `REDIS_URL` | Backend | Redis URL for the audit and request event queue. If unset, events are logged inline. | unset |
 | `STORAGE_DIR` | Backend | Folder for uploaded PDFs when S3 is not set. | `./storage` |
 | `EVAL_REPORT_PATH` | Backend | Path to the evaluation JSON shown by the API. | `docs/eval_results.json` |
-| `CORS_ORIGINS` | Backend | Comma-separated allowed frontend origins. | `*` in dev |
+| `CORS_ORIGINS` | Backend | Comma-separated allowed frontend origins. | `http://localhost:3000,http://127.0.0.1:3000,https://fetachino.github.io` |
+| `RATE_LIMIT_PER_MINUTE` | Backend | Maximum API requests per client IP in one minute. | `240` |
+| `AUTH_TOKEN_HOURS` | Backend | Lifetime of a signed demo session token in hours. | `12` |
 | `AUTO_SEED` | Backend | Seed the four synthetic demo protocols at startup. | `true` |
 | `LOW_CONFIDENCE_THRESHOLD` | Backend | Confidence below this value needs human review. | `0.75` |
 | `UPLOAD_MAX_MB` | Backend | Maximum PDF upload size in MB. | `20` |
+| `TESSERACT_CMD` | Backend | Path to the Tesseract OCR program when it is not on `PATH`. | auto-detected |
 | `AWS_S3_BUCKET` | Backend | Enables the S3 storage adapter when set. | unset |
 | `AWS_REGION` | Backend | AWS region for S3 and Bedrock. | `us-east-1` |
 | `LLM_PROVIDER` | Backend | `offline` (default), `openai`, `azure_openai`, `anthropic`, or `bedrock`. | `offline` |
@@ -434,15 +492,14 @@ until the API is reachable again.
 ### Make the backend permanent
 
 The repo includes a Render Blueprint at `render.yaml` with the FastAPI API,
-event worker, Redis (`keyvalue`), PostgreSQL 16, and static frontend. To use it:
+PostgreSQL 16 (with pgvector), and Render Key Value (Redis-compatible). The
+frontend stays on GitHub Pages. To use it:
 
 1. Create a new Render Blueprint from this repo on Render.
-2. After the API gets its public URL, set `NEXT_PUBLIC_API_BASE` to that URL for
-   the static site (and update `CORS_ORIGINS` to `https://fetachino.github.io`).
-3. Update the GitHub repository variable
-   `gh variable set NEXT_PUBLIC_API_BASE --body "https://your-api.example.com"`
-   and rerun the Pages workflow
-   `gh workflow run pages.yml --ref main`.
+2. After the API gets its public URL, set the GitHub repository variable
+   `gh variable set NEXT_PUBLIC_API_BASE --body "https://your-api.example.com"`.
+3. Rerun the Pages workflow `gh workflow run pages.yml --ref main`.
+4. Keep `CORS_ORIGINS` set to `https://fetachino.github.io` on the API service.
 
 ### Other deployment references
 
@@ -466,27 +523,34 @@ These cloud and cluster files are deployment references and contain no secrets.
 - **Small labeled benchmark.** 8 synthetic PDFs and 12 synthetic patients. The
   100% scores show the pipeline works as designed on clean synthetic layouts;
   real protocols will be much harder and will need broader validation.
-- **Offline extractor matches the bundled layout.** Clear headings and
-  consistent wording are required. Free-text judgment rules are marked low
-  confidence and sent to human review. Real sponsor PDFs need layout tuning and
-  LLM extraction checks.
-- **No OCR.** Scanned image-only PDFs are rejected with a clear 422 error.
-- **No login in the public demo.** A real deployment needs SSO, role-based
-  access, rate limits, and tighter CORS.
-- **Live backend is temporary.** The public API runs through a quick tunnel, not
-  a permanent cloud service. The frontend falls back to a read-only snapshot if
-  the API is unreachable and never pretends a write succeeded. Use `render.yaml`
-  or your own host for a durable API.
+- **Deterministic offline extractor.** The default engine uses clear section
+  headings and patterns for common rule wording. It handles several numbered and
+  unnumbered heading styles, marker variants, and OCR pages, but unusual sponsor
+  layouts still need layout tuning and LLM extraction checks. Free-text judgment
+  rules are marked low confidence and sent to human review.
+- **Demo login, not production identity.** The demo has two synthetic accounts
+  (Study Coordinator and Principal Reviewer) with signed tokens, role checks, and
+  per-IP rate limits. There is no SSO, MFA, or user database. Rate limits live in
+  memory per API process, so multiple replicas need shared limits. A production
+  deployment should add an identity provider and shared rate limiting.
+- **Live backend is temporary.** The public API runs through a cloudflared quick
+  tunnel, not a permanent cloud service. The frontend falls back to a read-only
+  snapshot if the API is unreachable and never pretends a write succeeded. Use
+  `render.yaml` or your own host for a durable API.
 - **LLM providers are wired but off by default.** The default demo uses the
   deterministic offline extractor and template messages, so tokens are 0 and cost
-  is $0.00. Provider cost and latency will differ when keys are enabled.
-- **Uploads run inline; Redis is an event queue.** The event worker logs audit
-  and request events. It is not a full background ingestion queue.
-- **Reference infrastructure.** Docker Compose, Kubernetes, AWS, Databricks, and
-  the Render blueprint are included as working reference assets, but they were
-  not deployed to paid cloud accounts in this demo. The public site uses GitHub
-  Pages plus the temporary tunnel.
-- **Browser support:** tested in Chrome.
+  is $0.00. All four provider adapters are covered by mocked tests. Real provider
+  calls need your own API keys, and their cost and latency will differ.
+- **Uploads run inside the request.** PDF extraction and screening happen in the
+  API request, with a 20 MB limit. The Redis worker handles event logs, not a
+  bulk background ingestion queue.
+- **Reference infrastructure.** Docker Compose validates with
+  `docker compose config`; Kubernetes, AWS, Databricks, and Render files are
+  included as working reference assets. They were not deployed to paid cloud
+  accounts in this demo, so the public site uses GitHub Pages plus the temporary
+  tunnel.
+- **Browser support:** automated smoke tests run in Chrome (Chromium); Safari and
+  Firefox were not tested in CI.
 
 ---
 
@@ -501,6 +565,7 @@ These cloud and cluster files are deployment references and contain no secrets.
 | [docs/EVALUATION.md](docs/EVALUATION.md) | Accuracy, citations, visits, amendments, tests, coverage, latency, cost |
 | [docs/COMPLIANCE.md](docs/COMPLIANCE.md) | Citation gate, human review, audit events, control checklist |
 | [docs/QA_REPORT.md](docs/QA_REPORT.md) | Test suites, smoke steps, findings, fixes, known limits |
+| [docs/MCP.md](docs/MCP.md) | MCP tool server, tools, client config, demo command |
 | [docs/architecture.svg](docs/architecture.svg) | Rendered architecture diagram |
 | [infra/README.md](infra/README.md) | Docker, Kubernetes, AWS, Databricks, and Render notes |
 | [LICENSE](LICENSE) | MIT license |
