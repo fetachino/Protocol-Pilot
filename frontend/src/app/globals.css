@@ -359,6 +359,38 @@ blockquote {
   letter-spacing: 0.08em;
 }
 
+.session-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 10px 11px;
+  border: 1px solid rgba(244, 238, 225, 0.16);
+  border-radius: 8px;
+  background: rgba(244, 238, 225, 0.04);
+}
+
+.session-card .side-label {
+  margin: 0;
+}
+
+.session-select {
+  width: 100%;
+  padding: 6px 8px;
+  color: var(--paper);
+  background: #132019;
+  border: 1px solid rgba(244, 238, 225, 0.25);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+}
+
+.session-note {
+  color: rgba(244, 238, 225, 0.58);
+  font-size: 0.64rem;
+  line-height: 1.4;
+}
+
 .sidebar-bottom {
   display: flex;
   flex-direction: column;

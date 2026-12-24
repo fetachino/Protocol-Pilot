@@ -201,6 +201,7 @@ def main() -> int:
         page.goto(base, wait_until="networkidle")
         expect(page.locator(".protocol-card")).to_have_count(4)
         expect(page.locator(".api-pill")).to_contain_text("Live API connected")
+        expect(page.locator("#demo-user-select")).to_have_value("coordinator")
         home_ready = time.monotonic()
         lead_in = home_ready - created
         page.wait_for_timeout(120 if dry else 450)

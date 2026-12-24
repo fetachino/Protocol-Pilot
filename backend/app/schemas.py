@@ -7,6 +7,10 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
+class LoginRequest(BaseModel):
+    user_key: str = Field(min_length=2, max_length=60)
+
+
 class AskRequest(BaseModel):
     question: str = Field(min_length=2, max_length=500)
     top_k: int = Field(default=4, ge=1, le=8)

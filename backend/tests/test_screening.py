@@ -76,7 +76,7 @@ def test_evaluate_patient_eligible_ineligible_review_and_missing():
     assert failed["status"] == "ineligible"
 
 
-def test_screen_patients_flags_review_and_resolves(client, upload_base):
+def test_screen_patients_flags_review_and_resolves(client, upload_base, reviewer_headers):
     protocol = upload_base("HT-301_v1.0.pdf")
     pid = protocol["id"]
     before = client.get(f"/api/protocols/{pid}/reviews?status=open").json()["reviews"]
@@ -108,6 +108,7 @@ def test_screen_patients_flags_review_and_resolves(client, upload_base):
     resolved = client.post(
         f"/api/reviews/{review['id']}/resolve",
         json={"decision": "accept", "reviewer": "Dr. Maya Chen", "note": "Investigator confirmed adherence is likely."},
+        headers=reviewer_headers,
     )
     assert resolved.status_code == 200
     assert resolved.json()["status"] == "resolved"
@@ -123,9 +124,14 @@ def test_screen_patients_flags_review_and_resolves(client, upload_base):
     again = client.post(
         f"/api/reviews/{review['id']}/resolve",
         json={"decision": "accept", "reviewer": "Dr. Maya Chen", "note": ""},
+        headers=reviewer_headers,
     )
     assert again.status_code == 400
-    assert client.post("/api/reviews/999999/resolve", json={"decision": "accept", "reviewer": "Dr. Maya Chen"}).status_code == 404
+    assert client.post(
+        "/api/reviews/999999/resolve",
+        json={"decision": "accept", "reviewer": "Dr. Maya Chen"},
+        headers=reviewer_headers,
+    ).status_code == 404
 
     # Re-screening recreates the open screening review; reject it this time.
     re_screened = client.post(f"/api/protocols/{pid}/screen", json={"actor": "QA Test"})
@@ -134,6 +140,7 @@ def test_screen_patients_flags_review_and_resolves(client, upload_base):
     rejected = client.post(
         f"/api/reviews/{screen_review['id']}/resolve",
         json={"decision": "reject", "reviewer": "Dr. Maya Chen", "note": "Adherence cannot be confirmed."},
+        headers=reviewer_headers,
     )
     assert rejected.status_code == 200
     rows = client.get(f"/api/protocols/{pid}/patients").json()["patients"]
@@ -146,6 +153,7 @@ def test_screen_patients_flags_review_and_resolves(client, upload_base):
     rule_done = client.post(
         f"/api/reviews/{rule_review['id']}/resolve",
         json={"decision": "accept", "reviewer": "Dr. Maya Chen", "note": "The rule wording is correct."},
+        headers=reviewer_headers,
     )
     assert rule_done.status_code == 200
     detail = client.get(f"/api/protocols/{pid}").json()
@@ -163,13 +171,14 @@ def test_screen_patients_flags_review_and_resolves(client, upload_base):
     assert any(event["action"] == "screening_run" for event in audit)
 
 
-def test_reject_rule_review_keeps_rule_flagged(client, upload_base):
+def test_reject_rule_review_keeps_rule_flagged(client, upload_base, reviewer_headers):
     protocol = upload_base("HT-301_v1.0.pdf")
     pid = protocol["id"]
     rule_review = client.get(f"/api/protocols/{pid}/reviews?status=open").json()["reviews"][0]
     response = client.post(
         f"/api/reviews/{rule_review['id']}/resolve",
         json={"decision": "reject", "reviewer": "Dr. Maya Chen", "note": "Needs a clearer machine check."},
+        headers=reviewer_headers,
     )
     assert response.status_code == 200
     assert response.json()["decision"] == "reject"

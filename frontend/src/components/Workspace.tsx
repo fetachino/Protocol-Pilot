@@ -136,7 +136,7 @@ export default function Workspace({ protocolId }: { protocolId: number }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
 
-  const [reviewerName, setReviewerName] = useState("Dr. Maya Chen");
+  const reviewerName = "Dr. Maya Chen";
   const [reviewNotes, setReviewNotes] = useState<Record<number, string>>({});
 
   const [amendmentFile, setAmendmentFile] = useState<File | null>(null);
@@ -587,7 +587,6 @@ export default function Workspace({ protocolId }: { protocolId: number }) {
             protocol={protocol}
             busy={busy}
             reviewerName={reviewerName}
-            setReviewerName={setReviewerName}
             notes={reviewNotes}
             setNote={(reviewId, value) => setReviewNotes((current) => ({ ...current, [reviewId]: value }))}
             onResolve={(review, decision) => void handleResolve(review, decision)}
@@ -1213,7 +1212,6 @@ function ReviewsTab({
   protocol,
   busy,
   reviewerName,
-  setReviewerName,
   notes,
   setNote,
   onResolve,
@@ -1222,7 +1220,6 @@ function ReviewsTab({
   protocol: ProtocolDetail;
   busy: string | null;
   reviewerName: string;
-  setReviewerName: (value: string) => void;
   notes: Record<number, string>;
   setNote: (reviewId: number, value: string) => void;
   onResolve: (review: ReviewItem, decision: "accept" | "reject") => void;
@@ -1259,15 +1256,9 @@ function ReviewsTab({
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 210 }}>
           <label className="field-label" htmlFor="reviewer-name">
-            Reviewer name
+            Reviewer from demo session
           </label>
-          <input
-            id="reviewer-name"
-            className="text-input"
-            value={reviewerName}
-            onChange={(event) => setReviewerName(event.target.value)}
-            placeholder="Type a reviewer name"
-          />
+          <input id="reviewer-name" className="text-input" value={reviewerName} readOnly />
         </div>
       </div>
 

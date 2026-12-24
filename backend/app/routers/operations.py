@@ -7,6 +7,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from sqlalchemy.orm import Session
 
+from ..auth import require_role
 from ..config import get_settings
 from ..db import get_db
 from ..models import (
@@ -86,7 +87,12 @@ def get_checklist(protocol_id: int, db: Session = Depends(get_db)) -> dict:
 
 
 @router.patch("/checklist/{item_id}")
-def update_checklist_item(item_id: int, body: ChecklistUpdateRequest, db: Session = Depends(get_db)) -> dict:
+def update_checklist_item(
+    item_id: int,
+    body: ChecklistUpdateRequest,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("coordinator")),
+) -> dict:
     item = db.get(ChecklistItem, item_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Checklist item not found.")
@@ -98,12 +104,12 @@ def update_checklist_item(item_id: int, body: ChecklistUpdateRequest, db: Sessio
         db,
         protocol_id=item.protocol_id,
         version_id=item.version_id,
-        actor=body.actor,
+        actor=user["name"],
         action="checklist_updated",
         entity_type="checklist_item",
         entity_id=item.id,
-        summary=f"{body.actor} marked '{item.title}' as {body.status}.",
-        details={"from": previous, "to": body.status, "source_code": item.source_code},
+        summary=f"{user['name']} marked '{item.title}' as {body.status}.",
+        details={"from": previous, "to": body.status, "source_code": item.source_code, "actor_role": user["role"]},
         citations=[{"page": item.page, "quote": item.quote}],
         confidence=1.0,
     )
@@ -124,10 +130,15 @@ def get_patients(protocol_id: int, db: Session = Depends(get_db)) -> dict:
 
 
 @router.post("/protocols/{protocol_id}/screen")
-def run_screening(protocol_id: int, body: ScreenRequest, db: Session = Depends(get_db)) -> dict:
+def run_screening(
+    protocol_id: int,
+    body: ScreenRequest,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("coordinator")),
+) -> dict:
     protocol = _get_protocol(db, protocol_id)
     version = _active_version_or_400(db, protocol)
-    result = screen_all(db, protocol, version, patient_ids=body.patient_ids, actor=body.actor)
+    result = screen_all(db, protocol, version, patient_ids=body.patient_ids, actor=user["name"])
     if body.patient_ids is not None and not result["results"]:
         db.rollback()
         raise HTTPException(status_code=404, detail="No synthetic patients match the given patient_ids.")
@@ -164,13 +175,18 @@ def get_reviews(
 
 
 @router.post("/reviews/{review_id}/resolve")
-def resolve_review_item(review_id: int, body: ResolveReviewRequest, db: Session = Depends(get_db)) -> dict:
+def resolve_review_item(
+    review_id: int,
+    body: ResolveReviewRequest,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("reviewer")),
+) -> dict:
     review = db.get(ReviewItem, review_id)
     if review is None:
         raise HTTPException(status_code=404, detail="Review item not found.")
     if review.status != "open":
         raise HTTPException(status_code=400, detail="This review item is already resolved.")
-    resolve_review(db, review, body.decision, body.reviewer, body.note)
+    resolve_review(db, review, body.decision, user["name"], body.note)
     db.commit()
     db.refresh(review)
     return serialize_review(review)
@@ -185,6 +201,7 @@ async def upload_amendment(
     protocol_id: int,
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
+    _user: dict = Depends(require_role("coordinator")),
 ) -> dict:
     settings = get_settings()
     limit = settings.upload_max_mb * 1024 * 1024

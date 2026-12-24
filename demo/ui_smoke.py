@@ -57,6 +57,8 @@ def main() -> int:
         page.goto(f"{BASE}/", wait_until="networkidle")
         expect(page.locator(".api-pill")).to_contain_text("Live API connected")
         expect(page.locator(".protocol-card")).to_have_count(4)
+        expect(page.locator("#demo-user-select")).to_have_value("coordinator")
+        expect(page.locator(".session-note")).to_contain_text("upload, screen")
         expect(page.get_by_role("heading", name=re.compile("Protocols read"))).to_be_visible()
         favicon = page.locator('link[rel="icon"]').first.get_attribute("href") or ""
         assert "favicon.svg" in favicon, f"favicon link missing: {favicon}"
@@ -93,7 +95,9 @@ def main() -> int:
         shot(page, "03-patients-screened", full=False)
         steps.append("screened 12 patients, SYN-001 flagged for human review")
 
-        # 4. Resolve the screening review
+        # 4. Resolve the screening review as the demo reviewer
+        page.locator("#demo-user-select").select_option("reviewer")
+        expect(page.locator(".session-note")).to_contain_text("resolve clinical reviews")
         page.locator("#tab-reviews").click()
         expect(page.locator(".review-card")).to_have_count(2)
         screening_card = page.locator(".review-card", has_text="SYN-001 needs human review")
@@ -104,7 +108,9 @@ def main() -> int:
         shot(page, "04-reviews", full=False)
         steps.append("resolved SYN-001 screening review with a named reviewer")
 
-        # 5. Tick a checklist item
+        # 5. Switch back to the coordinator and tick a checklist item
+        page.locator("#demo-user-select").select_option("coordinator")
+        expect(page.locator(".session-note")).to_contain_text("upload, screen")
         page.locator("#tab-checklist").click()
         first_check = page.locator(".check-item").first
         first_check.locator(".check-toggle").click()
@@ -196,7 +202,7 @@ def main() -> int:
         ):
             assert phrase in about_text, f"about page missing phrase: {phrase}"
         expect(page.locator(".eval-table")).to_be_visible()
-        expect(page.locator(".doc-link")).to_have_count(6)
+        expect(page.locator(".doc-link")).to_have_count(7)
         for link in page.locator(".doc-link").all():
             href = link.get_attribute("href") or ""
             assert href.startswith("https://github.com/fetachino/Protocol-Pilot/"), href

@@ -11,8 +11,10 @@ import type {
   Amendment,
   AskResponse,
   AuditEvent,
+  AuthSession,
   ChecklistItem,
   DashboardData,
+  DemoUser,
   EvaluationReport,
   HealthPayload,
   MetricsPayload,
@@ -23,9 +25,29 @@ import type {
 } from "./types";
 
 const DEFAULT_API_BASE = "http://localhost:8000";
+const TOKEN_KEY = "pp-demo-session";
 
 export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE || DEFAULT_API_BASE).replace(/\/+$/, "");
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+
+export function getStoredToken(): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredToken(token: string | null): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (token) window.localStorage.setItem(TOKEN_KEY, token);
+    else window.localStorage.removeItem(TOKEN_KEY);
+  } catch {
+    // Storage can be blocked in strict browsers. The demo still works with a session token in memory.
+  }
+}
 
 export type ApiSource = "live" | "snapshot";
 
@@ -97,6 +119,8 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), options.timeoutMs ?? 15000);
   const headers: Record<string, string> = { Accept: "application/json" };
+  const token = getStoredToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
   let body: BodyInit | undefined;
 
   if (options.formData) {
@@ -191,6 +215,30 @@ function snapshotReviews(id: number, status: string): ReviewItem[] | undefined {
   if (!all) return undefined;
   if (status === "all") return all;
   return all.filter((review) => review.status === status);
+}
+
+// ---------------------------------------------------------------- session
+
+export async function getDemoUsers(): Promise<{ demo_accounts: DemoUser[]; note: string }> {
+  return request<{ demo_accounts: DemoUser[]; note: string }>("/api/auth/users");
+}
+
+export async function loginDemoUser(userKey: string): Promise<AuthSession> {
+  const session = await request<AuthSession>("/api/auth/login", {
+    method: "POST",
+    body: { user_key: userKey },
+  });
+  setStoredToken(session.token);
+  setApiSource("live");
+  return session;
+}
+
+export async function getCurrentUser(): Promise<{ user: DemoUser }> {
+  return request<{ user: DemoUser }>("/api/auth/me");
+}
+
+export function signOutDemoUser(): void {
+  setStoredToken(null);
 }
 
 // ---------------------------------------------------------------- reads

@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from sqlalchemy.orm import Session
 
+from ..auth import require_role, require_user
 from ..config import get_settings
 from ..db import get_db
 from ..models import Protocol, Rule
@@ -37,7 +38,11 @@ def list_protocols(db: Session = Depends(get_db)) -> dict:
 
 
 @router.post("/protocols/upload", status_code=201)
-async def upload_protocol(file: UploadFile = File(...), db: Session = Depends(get_db)) -> dict:
+async def upload_protocol(
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    _user: dict = Depends(require_role("coordinator")),
+) -> dict:
     settings = get_settings()
     limit = settings.upload_max_mb * 1024 * 1024
     data = await file.read(limit + 1)
@@ -72,7 +77,12 @@ def get_rules(protocol_id: int, type: str | None = Query(default=None), db: Sess
 
 
 @router.post("/protocols/{protocol_id}/ask")
-def ask_protocol(protocol_id: int, body: AskRequest, db: Session = Depends(get_db)) -> dict:
+def ask_protocol(
+    protocol_id: int,
+    body: AskRequest,
+    db: Session = Depends(get_db),
+    _user: dict = Depends(require_user),
+) -> dict:
     protocol = _get_protocol(db, protocol_id)
     version = get_active_version(db, protocol)
     if version is None:
