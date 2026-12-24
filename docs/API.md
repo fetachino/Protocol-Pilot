@@ -552,6 +552,26 @@ Returns app metrics and evaluation summary:
 Returns the latest evaluation report JSON, or `{ "available": false }` if no
 report has been generated.
 
+The `tests` block holds the combined test result. `passed`, `total`,
+`pass_rate`, and `skipped` cover both suites. `coverage` is the backend Python
+coverage from pytest-cov. `backend` and `frontend` hold each suite's own
+counts. `test_pass_rate` in `/api/metrics` uses the same combined pass rate.
+
+```json
+"tests": {
+  "passed": 59,
+  "failed": 0,
+  "skipped": 2,
+  "total": 59,
+  "pass_rate": 1.0,
+  "coverage": 0.9244,
+  "coverage_scope": "Backend Python app, measured by pytest-cov.",
+  "backend": { "passed": 42, "failed": 0, "skipped": 2, "total": 42, "pass_rate": 1.0, "coverage": 0.9244 },
+  "frontend": { "passed": 17, "failed": 0, "skipped": 0, "total": 17, "pass_rate": 1.0, "suites": 4 },
+  "note": "Combined backend pytest and frontend Vitest suites."
+}
+```
+
 ### `GET /metrics`
 
 Returns Prometheus text format with counters and histograms:
