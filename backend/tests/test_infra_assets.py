@@ -44,6 +44,33 @@ def test_lambda_event_worker_logs_events(caplog):
     assert "unparsed_event" in messages
 
 
+def test_yaml_manifests_parse():
+    import yaml
+
+    compose = yaml.safe_load((REPO_DIR / "docker-compose.yml").read_text(encoding="utf-8"))
+    assert {"api", "worker", "postgres", "redis", "frontend"} <= set(compose["services"])
+
+    render = yaml.safe_load((REPO_DIR / "render.yaml").read_text(encoding="utf-8"))
+    names = {service["name"] for service in render["services"]}
+    assert {"protocolpilot-api", "protocolpilot-redis"} <= names
+    assert render["databases"][0]["name"] == "protocolpilot-db"
+
+    docs = list(yaml.safe_load_all((REPO_DIR / "infra" / "k8s" / "protocolpilot.yaml").read_text(encoding="utf-8")))
+    kinds = {doc["kind"] for doc in docs if doc}
+    assert {"Namespace", "ConfigMap", "Deployment", "Service", "Ingress"} <= kinds
+    alarms_text = (REPO_DIR / "infra" / "aws" / "cloudwatch-alarms.yml").read_text(encoding="utf-8")
+    assert "AWS::CloudWatch::Alarm" in alarms_text and "!Ref" in alarms_text
+
+
+def test_postgres_url_uses_psycopg_driver():
+    from app.db import normalize_database_url
+
+    assert normalize_database_url("postgresql://u:p@host/db?sslmode=require") == "postgresql+psycopg://u:p@host/db?sslmode=require"
+    assert normalize_database_url("postgres://u:p@host/db") == "postgresql+psycopg://u:p@host/db"
+    assert normalize_database_url("postgresql+psycopg://u:p@host/db") == "postgresql+psycopg://u:p@host/db"
+    assert normalize_database_url("sqlite:///./storage/demo.db") == "sqlite:///./storage/demo.db"
+
+
 def test_infra_files_exist():
     expected = [
         REPO_DIR / "docker-compose.yml",

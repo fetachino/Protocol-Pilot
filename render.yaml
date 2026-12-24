@@ -1,7 +1,6 @@
-# Render Blueprint for ProtocolPilot.
-# It runs the FastAPI API, the event worker, Redis, PostgreSQL with pgvector,
-# and a static frontend. Set NEXT_PUBLIC_API_BASE in the Render dashboard to
-# the public API URL after the first deploy (or paste it during setup).
+# ProtocolPilot Render Blueprint for the permanent FastAPI backend.
+# It creates the API, PostgreSQL 16 with pgvector, and a Render Key Value
+# (Redis-compatible) instance. The frontend stays on GitHub Pages.
 # Secrets are created by Render, not stored in this file.
 services:
   - type: web
@@ -34,45 +33,10 @@ services:
           name: protocolpilot-redis
           property: connectionString
 
-  - type: worker
-    name: protocolpilot-worker
-    runtime: docker
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
-    dockerCommand: python -m app.worker
-    plan: free
-    envVars:
-      - key: APP_ENV
-        value: production
-      - key: LLM_PROVIDER
-        value: offline
-      - key: STORAGE_DIR
-        value: /app/storage
-      - key: EVAL_REPORT_PATH
-        value: /app/data/eval/latest.json
-      - key: DATABASE_URL
-        fromDatabase:
-          name: protocolpilot-db
-          property: connectionString
-      - key: REDIS_URL
-        fromService:
-          type: keyvalue
-          name: protocolpilot-redis
-          property: connectionString
-
   - type: keyvalue
     name: protocolpilot-redis
     plan: free
     ipAllowList: []
-
-  - type: web
-    name: protocolpilot-web
-    runtime: static
-    buildCommand: cd frontend && npm ci --no-audit --no-fund && npm run build
-    staticPublishPath: ./frontend/out
-    envVars:
-      - key: NEXT_PUBLIC_API_BASE
-        sync: false
 
 databases:
   - name: protocolpilot-db
