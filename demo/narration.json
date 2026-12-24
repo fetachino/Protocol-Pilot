@@ -1,0 +1,39 @@
+{
+  "voice": "en-US-EmmaNeural",
+  "rate": "+10%",
+  "pitch": "+3Hz",
+  "segments": [
+    {
+      "key": "problem",
+      "text": "Clinical trial protocols are long, dense PDFs. Teams read them by hand to build eligibility rules, visit schedules, and site tasks. And when an amendment arrives, one missed change can slow everything down."
+    },
+    {
+      "key": "upload",
+      "text": "Meet ProtocolPilot, on the live app. I will upload a synthetic protocol PDF. I click the upload box, choose the file, and press upload and extract. It reads every page, extracts rules, visits, and safety checks, and gives every rule a page citation."
+    },
+    {
+      "key": "agents",
+      "text": "Here is the agent tab. Six agents talk through structured messages. QA disagrees about an uncertain rule, backend applies a fix, and compliance flags it for a human review. Every step is visible."
+    },
+    {
+      "key": "checklist",
+      "text": "The site checklist turns rules into tasks with a citation, an owner, and timing. I will tick one off, and the change is saved to the audit trail."
+    },
+    {
+      "key": "patients",
+      "text": "Next, I will screen the twelve synthetic patients. Clear rules pass or fail automatically. Uncertain items stop for a person, like SYN-001 here. Every check keeps its citation."
+    },
+    {
+      "key": "amendment",
+      "text": "Now an amendment. I upload the revised PDF, and ProtocolPilot compares it with the active version. Here are eight changes side by side, with old text, new text, and citations."
+    },
+    {
+      "key": "audit",
+      "text": "The audit trail records uploads, extraction, agent decisions, checklist updates, reviews, and amendments. I can export the whole trail as JSON."
+    },
+    {
+      "key": "metrics",
+      "text": "On the field guide, the labeled synthetic evaluation shows eligibility, citation, visit, and amendment accuracy, plus test pass rate, latency, and cost. ProtocolPilot: protocols read, risks flagged, sites ready."
+    }
+  ]
+}
