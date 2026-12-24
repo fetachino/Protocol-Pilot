@@ -17,7 +17,7 @@ disagreement, a fix, and a compliance flag.
 | What | Link |
 | --- | --- |
 | **Live app** (GitHub Pages) | https://fetachino.github.io/Protocol-Pilot/ |
-| **Narrated demo video** (93 seconds, MP4 with sound) | https://fetachino.github.io/Protocol-Pilot/demo/protocolpilot-demo.mp4 |
+| **Demo video** (MP4, 93 seconds) | https://fetachino.github.io/Protocol-Pilot/demo/protocolpilot-demo.mp4 |
 | Demo video in the repo | [`frontend/public/demo/protocolpilot-demo.mp4`](frontend/public/demo/protocolpilot-demo.mp4) |
 | **Public backend API** (temporary tunnel) | https://strong-birthday-hire-mae.trycloudflare.com/health |
 | API interactive docs | https://strong-birthday-hire-mae.trycloudflare.com/docs |
@@ -25,11 +25,11 @@ disagreement, a fix, and a compliance flag.
 | Field guide (about, metrics, stack) | https://fetachino.github.io/Protocol-Pilot/about/ |
 | **GitHub repo** | https://github.com/fetachino/Protocol-Pilot |
 
-The frontend is hosted on GitHub Pages and stays up. The public backend runs on
-a temporary Cloudflare quick tunnel from the demo machine, so it may expire.
-When the backend is unreachable, the UI shows a clear read-only snapshot banner
-and never pretends a write was saved. See [Deployment](#deployment) for how to
-point the site at a permanent API with the included `render.yaml` blueprint.
+The frontend is hosted on GitHub Pages. The public backend runs on a temporary
+Cloudflare quick tunnel, so it may expire. When the backend is unreachable, the
+UI shows a read-only snapshot banner and never pretends a write was saved. See
+[Deployment](#deployment) for how to point the site at a permanent API with the
+included `render.yaml` blueprint.
 
 ---
 
@@ -51,8 +51,8 @@ point the site at a permanent API with the included `render.yaml` blueprint.
 6. **Upload an amendment.** ProtocolPilot compares the new PDF with the active
    version and lists added, removed, and changed rules with old text, new text,
    changed fields, and citations.
-7. **Ask cited questions.** Answers come with page citations, or an honest "no
-   clear answer found" reply. Uncited protocol claims are never returned.
+7. **Ask cited questions.** Answers come with page citations, or a "no clear
+   answer found" reply. Uncited protocol claims are never returned.
 8. **Inspect the audit trail and metrics.** Every upload, extraction, agent
    decision, checklist update, review, answer, and amendment is logged. The
    audit trail exports as JSON. Logs, latency, token cost, accuracy, and test
@@ -64,24 +64,18 @@ point the site at a permanent API with the included `render.yaml` blueprint.
 
 [![ProtocolPilot demo video preview](demo/screenshots/09-demo-video.png)](https://fetachino.github.io/Protocol-Pilot/demo/protocolpilot-demo.mp4)
 
-**[Watch or download the narrated demo video (MP4, 93 seconds)](https://fetachino.github.io/Protocol-Pilot/demo/protocolpilot-demo.mp4)**
+**[Watch the demo video (MP4, 93 seconds)](https://fetachino.github.io/Protocol-Pilot/demo/protocolpilot-demo.mp4)**
 
-- Recorded on the live GitHub Pages app with the live backend.
-- Upbeat, clear voice (`en-US-EmmaNeural`) with simple English narration.
-- A warm clay ring pulses around the cursor on every click.
-- Covers problem, upload, agents working, checklist, patient screening,
-  amendment change, audit trail, and evaluation metrics.
-- Under two minutes: 93.3 seconds, 1440 x 900 H.264 with AAC stereo sound.
-- The script is reproducible with `demo/narrate.py`, `demo/record_demo.py`, and
-  `demo/compose_demo.py`. Narration text lives in `demo/narration.json`.
-
-The video also plays on the app's [Field guide page](https://fetachino.github.io/Protocol-Pilot/about/#demo).
+The video walks through the main flow on the live app: the problem, protocol
+upload, agent huddle, site checklist, patient screening, amendment changes,
+audit trail, and evaluation metrics. It also plays on the
+[Field guide page](https://fetachino.github.io/Protocol-Pilot/about/#demo).
 
 ---
 
 ## Screenshots
 
-All screenshots come from the live GitHub Pages app with the live API connected.
+Screenshots from the live app.
 
 | Dashboard | Protocol workspace |
 | --- | --- |
@@ -99,7 +93,7 @@ All screenshots come from the live GitHub Pages app with the live API connected.
 
 ![ProtocolPilot architecture diagram](docs/architecture.svg)
 
-**Flow in simple words:**
+**Request flow:**
 
 1. **Browser:** Next.js static export with React and TypeScript, hosted on
    GitHub Pages. It talks to the FastAPI backend over HTTPS JSON and file upload.
@@ -150,8 +144,8 @@ citations, and confidence. Kinds include `proposal`, `decision`, `handoff`,
   approvals, and a human review flag.
 - A rule with an invalid citation makes compliance block the run.
 
-See the real messages, disagreements, fixes, and review flags in the app's
-**Agents** tab and in [docs/AGENT_LOG.md](docs/AGENT_LOG.md).
+See messages, disagreements, fixes, and review flags in the app's **Agents**
+tab and in [docs/AGENT_LOG.md](docs/AGENT_LOG.md).
 
 ---
 
@@ -162,18 +156,18 @@ See the real messages, disagreements, fixes, and review flags in the app's
 | **Product Manager Agent** | `agent/product-manager` | Reads Jira-style GitHub Issues and writes the PRD, user stories, acceptance criteria, and priorities. |
 | **Architect Agent** | `agent/architect` | Designs the API, database, agent workflow, system diagram, deployment shape, and README. |
 | **Backend Developer Agent** | `agent/backend` | Builds PDF ingestion, RAG, extraction, screening, amendment diff, APIs, and agent graph. |
-| **Frontend Developer Agent** | `agent/frontend` | Builds the custom brand, dashboard, protocol workspace, review flow, and field guide. |
+| **Frontend Developer Agent** | `agent/frontend` | Builds the dashboard, protocol workspace, review flow, and field guide. |
 | **QA Tester Agent** | `agent/qa` | Writes and runs tests, builds the labeled evaluation, checks accuracy, and blocks bad merges. |
 | **Compliance and Audit Agent** | `agent/compliance` | Checks every rule and answer has a citation, logs decisions, and flags low-confidence items for human review. |
 
-The agent team talks with structured messages. Their complete conversation and
-the real GitHub review trail are in [docs/AGENT_LOG.md](docs/AGENT_LOG.md).
+The agent team talks with structured messages. Complete messages and review
+history are in [docs/AGENT_LOG.md](docs/AGENT_LOG.md).
 
 ---
 
 ## GitHub process
 
-The repo shows the build process step by step:
+Repository workflow:
 
 - **GitHub Issues as Jira tickets:** Issues #1 to #10 with IDs PROTO-101 to
   PROTO-110. See the [ticket board](docs/PRD.md#7-ticket-board) and
@@ -201,8 +195,8 @@ The repo shows the build process step by step:
 
 | Area | Stack used here |
 | --- | --- |
-| **Languages** | **Python** is the main language, plus **SQL**. **Java, Scala, and R** are listed as plus skills on the role; this build keeps the core in Python and SQL. |
-| **Frontend** | **React and TypeScript** with Next.js App Router, strict TypeScript, and a hand-written CSS design system. |
+| **Languages** | **Python** is the main language, plus **SQL**. **Java, Scala, and R** are plus skills; the core here uses Python and SQL. |
+| **Frontend** | **React and TypeScript** with Next.js App Router and TypeScript strict mode. |
 | **Backend** | **FastAPI** with Pydantic v2 schemas, automatic OpenAPI docs, request IDs, and clear error codes. |
 | **Agents and RAG** | **LangGraph and LangChain**: LangGraph runs the six-agent StateGraph; LangChain text splitters chunk protocol pages; pgvector stores embeddings for vector search. |
 | **Cloud** | **AWS** cloud, S3, Lambda, ECS, IAM, CloudWatch: S3 storage adapter, Lambda event logger, ECS Fargate task definition, least-privilege IAM policy, and CloudWatch log and alarm setup in `infra/aws/`. |
@@ -215,27 +209,15 @@ The repo shows the build process step by step:
 GitHub Issues, GitHub Pull Requests, GitHub Actions, GitHub Pages, GitHub CLI,
 Render blueprint, Docker, Docker Compose, Kubernetes manifests, pytest,
 pytest-cov, Vitest, Testing Library, ESLint, TypeScript, Next.js, Playwright,
-Chrome, edge-tts, FFmpeg, Prometheus client, ReportLab, pypdf, SQLAlchemy,
-LangGraph, LangChain, pgvector, Redis, boto3, and Unity Catalog.
-
-For the demo video and tunnel, we also used `edge-tts` for the voice, `ffmpeg`
-for video assembly, and `cloudflared` for the temporary public backend URL.
-
-### Brand and design
-
-The UI does not use a stock dashboard template. It uses warm paper (`#F4EEE1`),
-deep forest ink (`#132019`), moss, clay, amber, signal lime, and teal, with
-editorial **Fraunces** headlines, **Bricolage Grotesque** body text, and
-**IBM Plex Mono** labels. The logo and favicon are a folded paper plane in a
-dashed flight orbit.
+Chrome, Prometheus client, ReportLab, pypdf, SQLAlchemy, LangGraph, LangChain,
+pgvector, Redis, boto3, and Unity Catalog.
 
 ---
 
 ## Evaluation results
 
-All numbers below come from a real run of
-`backend/scripts/run_eval.py` on the bundled labeled synthetic dataset.
-Full report: [docs/EVALUATION.md](docs/EVALUATION.md) and raw JSON:
+Results from `backend/scripts/run_eval.py` on the bundled labeled synthetic
+dataset. Full report: [docs/EVALUATION.md](docs/EVALUATION.md) and raw JSON:
 [docs/eval_results.json](docs/eval_results.json).
 
 **Dataset:** 8 synthetic PDFs (4 base protocols and 4 amendments, 7 pages each),
@@ -366,22 +348,13 @@ docker compose up --build
 The compose file starts PostgreSQL, Redis, the API, the event log worker, and
 the frontend. It is a reference local stack; Docker must be running.
 
-### 4. Browser smoke test and demo video (optional)
+### 4. Browser smoke test (optional)
 
 The browser smoke test expects the API on port 8000 and the static frontend on
 port 3000:
 
 ```powershell
 python demo/ui_smoke.py
-```
-
-To rebuild the narrated demo video you need Playwright, Chrome, `edge-tts`, and
-`ffmpeg`:
-
-```powershell
-python demo/narrate.py
-python demo/record_demo.py --base https://fetachino.github.io/Protocol-Pilot/ --api https://your-api.example.com
-python demo/compose_demo.py
 ```
 
 ---
@@ -424,16 +397,12 @@ reproduce the evaluation with no keys and $0.00 cost.
 - **Frontend:** built and deployed to GitHub Pages by
   `.github/workflows/pages.yml`. The build uses the repository variable
   `NEXT_PUBLIC_API_BASE` for the backend URL.
-- **Backend:** FastAPI running in the demo environment behind a temporary
-  Cloudflare quick tunnel at
+- **Backend:** FastAPI behind a temporary Cloudflare quick tunnel at
   `https://strong-birthday-hire-mae.trycloudflare.com`.
-- **Video:** served from GitHub Pages at
-  https://fetachino.github.io/Protocol-Pilot/demo/protocolpilot-demo.mp4 and
-  embedded on the Field guide page.
 
-The quick tunnel is not a permanent host. It can expire when the demo machine
-stops. The Pages site stays online and shows a clear snapshot fallback banner
-for reads; writes are disabled until the API is reachable again.
+The quick tunnel is not a permanent host and can expire. The Pages site stays
+online and shows a read-only snapshot banner for reads; writes are disabled
+until the API is reachable again.
 
 ### Make the backend permanent
 
@@ -459,9 +428,7 @@ event worker, Redis (`keyvalue`), PostgreSQL 16, and static frontend. To use it:
 - `infra/databricks/`: CSV analytics export and Unity Catalog PySpark loader.
 - `infra/README.md` explains how these pieces fit together.
 
-These cloud and cluster files are deployment references. They contain no secrets
-and were not run against paid cloud accounts for this demo. The live frontend
-and backend links above were tested from outside the app.
+These cloud and cluster files are deployment references and contain no secrets.
 
 ---
 
@@ -492,8 +459,7 @@ and backend links above were tested from outside the app.
   the Render blueprint are included as working reference assets, but they were
   not deployed to paid cloud accounts in this demo. The public site uses GitHub
   Pages plus the temporary tunnel.
-- **Browser storage and tools:** the demo is tested in Chrome. The UI uses no
-  stock dashboard template, and the brand and favicon are custom.
+- **Browser support:** tested in Chrome.
 
 ---
 
@@ -510,12 +476,8 @@ and backend links above were tested from outside the app.
 | [docs/QA_REPORT.md](docs/QA_REPORT.md) | Test suites, smoke steps, findings, fixes, known limits |
 | [docs/architecture.svg](docs/architecture.svg) | Rendered architecture diagram |
 | [infra/README.md](infra/README.md) | Docker, Kubernetes, AWS, Databricks, and Render notes |
-| [demo/screenshots/](demo/screenshots) | Screenshots from the live site |
-| [demo/narration.json](demo/narration.json) | Simple English narration text for the video |
 | [LICENSE](LICENSE) | MIT license |
 
 ---
 
-Built with a six-agent workflow. All data is synthetic. No env files or secrets
-in the repo. Made with care for clinical operations teams who need cited,
-reviewable work.
+All data is synthetic. No real patient data.
