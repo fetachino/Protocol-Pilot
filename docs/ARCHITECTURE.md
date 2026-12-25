@@ -310,14 +310,18 @@ browser checks and demo recording, edge-tts for narration, and ffmpeg for video.
 ### 7.1 Live demo setup
 
 - Frontend: Next.js static export deployed to GitHub Pages by GitHub Actions.
-- Backend: FastAPI container or local process exposed with a public HTTPS URL.
+- Backend: FastAPI on a Render free web service at
+  `https://protocolpilot-api.onrender.com`, with a Render Key Value instance for
+  the event queue.
+- Database: Neon free PostgreSQL with pgvector. The connection string is set as
+  `DATABASE_URL` in the Render dashboard and is not stored in the repo.
 - Demo data is seeded at startup from the labeled synthetic PDFs.
 - The frontend uses `NEXT_PUBLIC_API_BASE` to find the backend.
 
 ### 7.2 Durable cloud options
 
-- **Render**: `render.yaml` blueprint defines the API web service, a static
-  frontend, PostgreSQL with pgvector, and Redis.
+- **Render**: `render.yaml` blueprint defines the API web service and Key Value
+  instance; PostgreSQL with pgvector runs on Neon free.
 - **AWS**: S3 for PDFs behind an IAM role, ECS Fargate for the API and the
   event log worker, RDS PostgreSQL with pgvector, ElastiCache Redis, CloudWatch
   logs and alarms, and Lambda for queued event log handling. The reference
@@ -352,7 +356,7 @@ browser checks and demo recording, edge-tts for narration, and ffmpeg for video.
 | No LLM key | Use the offline deterministic extractor and template messages |
 | PDF has no text layer | Run Tesseract OCR on textless pages. If OCR is missing or still returns no text, return 422 with a clear message |
 | Backend offline in UI | Show banner and last snapshot; disable writes |
-| Public tunnel restarts | Update `NEXT_PUBLIC_API_BASE` and rebuild frontend |
+| Free API sleeps or API host changes | Pages shows the read-only snapshot; update `NEXT_PUBLIC_API_BASE` and rebuild frontend if the API URL changes |
 | LLM call fails | Log the error, keep the deterministic result, mark provider unused |
 
 ## 10. Architecture decisions

@@ -69,6 +69,7 @@ Screenshots from the run are saved in `demo/raw/screens/` (not tracked).
 | YAML manifests were only checked by file existence | Limitation review | Compose, Render, and Kubernetes YAML are parsed in tests; Compose also checked with `docker compose config` | Infra test file |
 | Public MCP access was missing | Application review | Added a working read-only MCP tool server with stdio demo and tests | `backend/app/mcp_server.py`, `demo/mcp_demo.py`, `test_mcp.py` |
 | Render blueprint had a paid-only worker and no PORT support | Deployment review | Blueprint now creates the API, Postgres 16, and Key Value on free plans; Docker CMD uses `${PORT:-8000}` and PostgreSQL URLs normalize to psycopg 3 | `render.yaml`, `backend/Dockerfile`, `backend/app/db.py` |
+| Live backend ran through a temporary tunnel and free Render Postgres expires after 30 days | Deployment review | Deployed the API and Key Value on Render free with Neon free Postgres; `render.yaml` now keeps `DATABASE_URL` in the Render dashboard and an infra test checks that no database or secret is hardcoded | `render.yaml`, `backend/tests/test_infra_assets.py`, `README.md`, `infra/README.md` |
 | Old project name appeared in early commits | Name review | Verified all current files use ProtocolPilot and added a brand-name test | `test_brand_name_is_consistent` |
 
 QA also reviewed the OCR, demo session, extractor, MCP, and documentation
