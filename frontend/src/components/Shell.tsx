@@ -34,6 +34,7 @@ function isActivePath(pathname: string, href: string): boolean {
 export default function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
   const [source, setSource] = useState<ApiSource | null>(() => getApiSource());
+  const [waking, setWaking] = useState(false);
   const [demoUsers, setDemoUsers] = useState<DemoUser[]>([]);
   const [demoUser, setDemoUser] = useState<DemoUser | null>(null);
   const [switching, setSwitching] = useState(false);
@@ -45,11 +46,19 @@ export default function Shell({ children }: { children: ReactNode }) {
       if (detail) setSource(detail);
     };
     window.addEventListener("pp-api-source", onSource);
-    // Ping the API once so the status badge tells the truth.
-    getHealth().catch(() => undefined);
+    // Ping the API once so the status badge tells the truth. If it takes more
+    // than a few seconds, the free Render instance is probably waking up.
+    const wakeTimer = window.setTimeout(() => setWaking(true), 3000);
+    getHealth()
+      .catch(() => undefined)
+      .finally(() => {
+        window.clearTimeout(wakeTimer);
+        setWaking(false);
+      });
     return () => {
       unsubscribe();
       window.removeEventListener("pp-api-source", onSource);
+      window.clearTimeout(wakeTimer);
     };
   }, []);
 
@@ -104,7 +113,13 @@ export default function Shell({ children }: { children: ReactNode }) {
   }
 
   const statusLabel =
-    source === "live" ? "Live API connected" : source === "snapshot" ? "Snapshot mode" : "Checking API";
+    source === "live"
+      ? "Live API connected"
+      : source === "snapshot"
+        ? "Snapshot mode"
+        : waking
+          ? "Waking API"
+          : "Checking API";
 
   return (
     <div className="app-frame">
@@ -214,6 +229,14 @@ export default function Shell({ children }: { children: ReactNode }) {
             <span>
               <strong>Snapshot mode.</strong> The live API is not reachable, so you are seeing bundled
               synthetic data. Uploads and edits are read-only until the API is back.
+            </span>
+          </div>
+        ) : waking && source !== "live" ? (
+          <div className="snapshot-bar" role="status">
+            <span className="snapshot-bar-dot" aria-hidden="true" />
+            <span>
+              <strong>Waking the live API.</strong> The free Render server sleeps after idle time. The
+              first request can take about 50 seconds.
             </span>
           </div>
         ) : null}

@@ -115,9 +115,13 @@ async function parseError(response: Response): Promise<ApiError> {
   return new ApiError(message, response.status);
 }
 
+// The free Render API sleeps after idle time. The first request can take
+// about 50 seconds to wake it up, so reads wait longer than a local API would.
+const READ_TIMEOUT_MS = 75000;
+
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), options.timeoutMs ?? 15000);
+  const timeout = window.setTimeout(() => controller.abort(), options.timeoutMs ?? READ_TIMEOUT_MS);
   const headers: Record<string, string> = { Accept: "application/json" };
   const token = getStoredToken();
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -320,7 +324,7 @@ export async function getProtocolRuns(id: number): Promise<{ runs: AgentRun[] }>
 export function uploadProtocol(file: File): Promise<ProtocolDetail> {
   const form = new FormData();
   form.append("file", file, file.name);
-  return write<ProtocolDetail>("/api/protocols/upload", { method: "POST", formData: form, timeoutMs: 60000 });
+  return write<ProtocolDetail>("/api/protocols/upload", { method: "POST", formData: form, timeoutMs: 120000 });
 }
 
 export interface AmendmentUploadResponse {
@@ -334,7 +338,7 @@ export function uploadAmendment(protocolId: number, file: File): Promise<Amendme
   return write<AmendmentUploadResponse>(`/api/protocols/${protocolId}/amendments`, {
     method: "POST",
     formData: form,
-    timeoutMs: 60000,
+    timeoutMs: 120000,
   });
 }
 
@@ -349,7 +353,7 @@ export function screenPatients(protocolId: number, patientIds?: number[], actor 
   return write<ScreenResponse>(`/api/protocols/${protocolId}/screen`, {
     method: "POST",
     body: { patient_ids: patientIds, actor },
-    timeoutMs: 30000,
+    timeoutMs: 90000,
   });
 }
 
@@ -371,11 +375,11 @@ export function updateChecklistItem(itemId: number, status: "open" | "done", act
 }
 
 export function runAgentHuddle(protocolId: number): Promise<AgentRun> {
-  return write<AgentRun>(`/api/protocols/${protocolId}/agents/run`, { method: "POST", timeoutMs: 45000 });
+  return write<AgentRun>(`/api/protocols/${protocolId}/agents/run`, { method: "POST", timeoutMs: 90000 });
 }
 
 export function resetDemo(): Promise<{ status: string; protocols: number }> {
-  return write<{ status: string; protocols: number }>("/api/demo/reset", { method: "POST", timeoutMs: 60000 });
+  return write<{ status: string; protocols: number }>("/api/demo/reset", { method: "POST", timeoutMs: 120000 });
 }
 
 /** Load a bundled sample PDF and return it as a File for upload. */
