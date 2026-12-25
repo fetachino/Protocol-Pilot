@@ -9,7 +9,7 @@ This file is generated from real seeded demo runs in a throwaway database and
 from the real GitHub pull request, review, and issue history. To rebuild it:
 `cd backend` then `python scripts/export_agent_log.py`.
 
-Generated: 2026-12-24 18:51 UTC
+Generated: 2026-12-25 03:15 UTC
 
 > All data here is synthetic. No real patient data is used.
 
@@ -57,6 +57,8 @@ had to pass before merge.
 | #19 | `agent/architect` | docs: add full README, live screenshots, and refreshed agent log | 2026-12-24 02:21 UTC | 2026-12-24 02:24 UTC | [PR #19](https://github.com/fetachino/Protocol-Pilot/pull/19) |
 | #20 | `agent/architect` | docs: trim README to product documentation | 2026-12-24 02:59 UTC | 2026-12-24 03:08 UTC | [PR #20](https://github.com/fetachino/Protocol-Pilot/pull/20) |
 | #21 | `agent/backend` | feat: OCR, demo roles, MCP server, Render blueprint, and README updates | 2026-12-24 18:39 UTC | 2026-12-24 18:44 UTC | [PR #21](https://github.com/fetachino/Protocol-Pilot/pull/21) |
+| #22 | `agent/architect` | docs: refresh live backend link and agent log | 2026-12-24 18:52 UTC | 2026-12-24 18:55 UTC | [PR #22](https://github.com/fetachino/Protocol-Pilot/pull/22) |
+| #24 | `agent/infra` | fix(deploy): deploy Render API with Neon Postgres and update live links | 2026-12-25 03:04 UTC | 2026-12-25 03:07 UTC | [PR #24](https://github.com/fetachino/Protocol-Pilot/pull/24) |
 
 ### QA review comments
 
@@ -243,6 +245,30 @@ Safe to merge.
 
 Safe to merge.
 
+**PR #22 · fetachino · 2026-12-24T18:55:03Z**
+
+## QA review - approved
+
+Docs-only update. All six CI checks pass. README now points to the live tunnel backend and the regenerated agent log includes PR #21. The Render blueprint remains ready for the permanent backend deployment once a Render API key is available.
+
+Safe to merge.
+
+**PR #24 · fetachino · 2026-12-25T03:15:23Z**
+
+QA review: approved for merge.
+
+Checked the diff for render.yaml, backend/tests/test_infra_assets.py, README.md, infra/README.md, docs/ARCHITECTURE.md, and docs/QA_REPORT.md.
+
+- render.yaml now creates only the free API web service and free Key Value instance. It has no Render Postgres database block.
+- DATABASE_URL is sync: false with no value or fromDatabase reference. The connection string stays in the Render dashboard, and no .env or secret is in the repo or the diff.
+- The infra test checks that databases is absent and that DATABASE_URL has no hardcoded value. The full backend suite and the Postgres + pgvector job both pass.
+- Live checks: GET https://protocolpilot-api.onrender.com/health returns 200 with database=postgresql, vector_store=pgvector, and queue=redis. The Pages app shows LIVE API CONNECTED, loads the four seeded protocols, and has 0 console errors.
+- Docs use simple English and match the new Render + Neon setup. No unrelated changes.
+
+All six CI jobs pass: repo hygiene, backend tests, Postgres + pgvector tests, frontend build/tests, evaluation gate, and browser smoke test.
+
+Follow-up after merge: run a manual Render Blueprint sync to remove the old protocolpilot-db resource, confirm the API service still keeps the Neon DATABASE_URL, recheck /health, then regenerate docs/AGENT_LOG.md with PR #24 and issue #23 in the history.
+
 ## 4. Tickets (GitHub Issues used like Jira)
 
 | Issue | Title | Labels | State | Link |
@@ -257,6 +283,7 @@ Safe to merge.
 | #8 | [PROTO-108] Build a distinct, accessible dashboard and brand | priority:P1, agent:frontend | CLOSED | [#8](https://github.com/fetachino/Protocol-Pilot/issues/8) |
 | #9 | [PROTO-109] Create labeled evaluation data and report accuracy | priority:P0, agent:qa | CLOSED | [#9](https://github.com/fetachino/Protocol-Pilot/issues/9) |
 | #10 | [PROTO-110] Deploy publicly and publish the narrated demo | priority:P1, agent:architect | CLOSED | [#10](https://github.com/fetachino/Protocol-Pilot/issues/10) |
+| #23 | [PROTO-111] Deploy permanent Render backend with Neon Postgres | priority:P1, agent:backend | CLOSED | [#23](https://github.com/fetachino/Protocol-Pilot/issues/23) |
 
 ## 5. Agent messages from the seeded synthetic demo
 
