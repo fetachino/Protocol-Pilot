@@ -250,8 +250,14 @@ def main() -> int:
         expect(opage.locator("h1.workspace-title")).to_be_visible(timeout=15000)
         expect(opage.locator(".snapshot-bar")).to_be_visible()
         shot(opage, "14-snapshot-mode", full=False)
+        # Let the API answer again. The app should retry and switch back to live data.
+        opage.unroute("**/api/**")
+        opage.unroute("**/health")
+        opage.unroute("**/metrics")
+        expect(opage.locator(".api-pill")).to_contain_text("Live API connected", timeout=15000)
+        expect(opage.locator(".snapshot-bar")).to_be_hidden(timeout=15000)
         offline.close()
-        steps.append("offline fallback shows snapshot banner and seeded data")
+        steps.append("offline fallback shows snapshot banner, then retries and returns to live data")
 
         browser.close()
 
