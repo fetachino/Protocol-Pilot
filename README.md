@@ -20,8 +20,8 @@ disagreement, a fix, and a compliance flag.
 | Citation accuracy | **100.0%** (224 of 224 rules) |
 | Visit schedule accuracy | **100.0%** (48 of 48 visits) |
 | Amendment change detection F1 | **100.0%** (exact set match 100.0%) |
-| Tests | **78 of 78 passed** (61 backend + 17 frontend; 94.3% backend coverage) |
-| Median document latency | **120.4 ms** per document |
+| Tests | **79 of 79 passed** (61 backend + 18 frontend; 94.3% backend coverage) |
+| Median document latency | **154.8 ms** per document |
 | Cost per document | **$0.0000** (offline mode, 0 tokens) |
 
 ## Problem
@@ -313,14 +313,14 @@ structured checks, visits, and amendment changes.
 | Visit schedule accuracy | **100.0%** (all 48 visits match) | 90% or higher | Pass |
 | Amendment change detection F1 | **100.0%** (exact set match 100.0%, 30 true positives) | 90% or higher | Pass |
 | Amendment changes found | HT-301: 8, HT-402: 7, HT-501: 7, HT-601: 8 | Labeled counts | Pass |
-| Test pass rate | **100.0%** (78 of 78 executed tests) | 100% | Pass |
+| Test pass rate | **100.0%** (79 of 79 executed tests) | 100% | Pass |
 | Test coverage (backend) | **94.3%** | 80% or higher | Pass |
-| Median document latency | **120.4 ms** per document | Under 3000 ms | Pass |
-| P95 document latency | **190.5 ms** | Tracked | Info |
+| Median document latency | **154.8 ms** per document | Under 3000 ms | Pass |
+| P95 document latency | **237.3 ms** | Tracked | Info |
 | Cost per document | **$0.0000** (0 tokens, offline mode) | $0.00 offline | Info |
 
-**Tests:** 78 of 78 executed tests passed: 61 backend tests (2 PostgreSQL-only
-tests are skipped on SQLite and run in the Postgres CI job) and 17 frontend
+**Tests:** 79 of 79 executed tests passed: 61 backend tests (2 PostgreSQL-only
+tests are skipped on SQLite and run in the Postgres CI job) and 18 frontend
 Vitest tests. Coverage is measured on the backend Python app by pytest-cov.
 
 **What these numbers mean:** This is a small, clean synthetic benchmark. It

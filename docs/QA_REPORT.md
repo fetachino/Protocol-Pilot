@@ -10,10 +10,10 @@ All data is synthetic. Every number below comes from a real local run or a CI ru
 | Repo hygiene (no env files, no secrets) | CI job `Repo hygiene` | Pass |
 | Backend tests with coverage | CI job `Backend tests and coverage` | 61 passed, 2 skipped on SQLite, 94.3% coverage |
 | PostgreSQL + pgvector tests | CI job `Postgres + pgvector tests` | Runs the full suite on `pgvector/pgvector:pg16` with no skips |
-| Frontend lint, unit tests, build | CI job `Frontend tests and build` | ESLint clean, 17 tests passed, 66 static pages built |
+| Frontend lint, unit tests, build | CI job `Frontend tests and build` | ESLint clean, 18 tests passed, 66 static pages built |
 | Evaluation accuracy gate | CI job `Evaluation accuracy gate` | Fails below 95% for eligibility, citations, visits, or amendment F1 |
 | Browser smoke test | CI job `Browser smoke test` | Runs the Playwright flow against a live API and static frontend |
-| Combined test pass rate | `backend/scripts/run_eval.py` | 78 of 78 executed tests passed (61 backend + 17 frontend) |
+| Combined test pass rate | `backend/scripts/run_eval.py` | 79 of 79 executed tests passed (61 backend + 18 frontend) |
 
 The two skipped backend tests are PostgreSQL-only checks. They are skipped on
 SQLite by design and run in the Postgres CI job.
@@ -70,6 +70,7 @@ Screenshots from the run are saved in `demo/raw/screens/` (not tracked).
 | Public MCP access was missing | Application review | Added a working read-only MCP tool server with stdio demo and tests | `backend/app/mcp_server.py`, `demo/mcp_demo.py`, `test_mcp.py` |
 | Render blueprint had a paid-only worker and no PORT support | Deployment review | Blueprint now creates the API, Postgres 16, and Key Value on free plans; Docker CMD uses `${PORT:-8000}` and PostgreSQL URLs normalize to psycopg 3 | `render.yaml`, `backend/Dockerfile`, `backend/app/db.py` |
 | Live backend ran through a temporary tunnel and free Render Postgres expires after 30 days | Deployment review | Deployed the API and Key Value on Render free with Neon free Postgres; `render.yaml` now keeps `DATABASE_URL` in the Render dashboard and an infra test checks that no database or secret is hardcoded | `render.yaml`, `backend/tests/test_infra_assets.py`, `README.md`, `infra/README.md` |
+| Free Render API sleeps after idle time, so the old 15 second read timeout showed snapshot mode before the API could wake | Deployment review | Read timeout raised to 75 seconds, write timeouts raised to match wake-up time, and the shell shows a "Waking the live API" notice after 3 seconds; added a Vitest test for a 55 second wake-up | `frontend/src/lib/api.ts`, `frontend/src/components/Shell.tsx`, `frontend/src/lib/api.test.ts` |
 | Old project name appeared in early commits | Name review | Verified all current files use ProtocolPilot and added a brand-name test | `test_brand_name_is_consistent` |
 
 QA also reviewed the OCR, demo session, extractor, MCP, and documentation

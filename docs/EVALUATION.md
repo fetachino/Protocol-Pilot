@@ -1,7 +1,7 @@
 # ProtocolPilot Evaluation Report
 
 - Owner: QA Tester Agent
-- Generated at: 2026-12-24T18:34:27.785974Z
+- Generated at: 2026-12-25T03:22:43.602929Z
 - Dataset: labeled synthetic PDFs under `backend/data/protocols` and `backend/data/labels`
 - Reproduce: `cd backend && python scripts/run_eval.py`
 
@@ -20,8 +20,8 @@ bundled dataset. They do not prove performance on real protocols.
 | Amendment exact set match | 100.0% | 90% or higher | Pass |
 | Test pass rate | 100.0% | 100% | Pass |
 | Test coverage | 94.3% | 80% or higher | Pass |
-| Median document latency | 120.4 ms | Under 3000 ms | Pass |
-| P95 document latency | 190.5 ms | Tracked | Info |
+| Median document latency | 154.8 ms | Under 3000 ms | Pass |
+| P95 document latency | 237.3 ms | Tracked | Info |
 | Cost per document | $0.0000 | $0.00 offline | Info |
 
 ## 2. Dataset
@@ -122,13 +122,13 @@ removed, or changed), old text, and new text all match the label.
 
 ## 4. Tests and coverage
 
-- Tests passed: 78 of 78 executed tests
+- Tests passed: 79 of 79 executed tests
 - Failed: 0
 - Skipped: 2 (PostgreSQL and pgvector checks run in the CI Postgres job)
 - Pass rate: 100.0%
 - Backend coverage: 94.3% (Backend Python app, measured by pytest-cov.)
 - Backend suite: 61 of 61 passed (100.0%), 2 skipped
-- Frontend suite: 17 of 17 passed (100.0%), 10 test files
+- Frontend suite: 18 of 18 passed (100.0%), 10 test files
 
 The evaluation script runs pytest with coverage and the frontend Vitest suite
 after the accuracy run. The same tests run in GitHub Actions CI for every pull
@@ -136,9 +136,9 @@ request, including a PostgreSQL + pgvector job and a browser smoke test.
 
 ## 5. Latency and cost
 
-- Median ingestion latency per document: 120.4 ms
-- P95 ingestion latency per document: 190.5 ms
-- Mean ingestion latency per document: 133.4 ms
+- Median ingestion latency per document: 154.8 ms
+- P95 ingestion latency per document: 237.3 ms
+- Mean ingestion latency per document: 163.5 ms
 - Total tokens: 0
 - Cost per document: $0.0000
 - Cost mode: offline deterministic (no paid LLM calls)
@@ -154,14 +154,14 @@ document. Provider adapters record tokens and cost when optional keys are set.
 
 | File | Kind | Rules | Ingestion ms | Extraction ms | Cost USD |
 | --- | --- | --- | --- | --- | --- |
-| HT-301_v1.0.pdf | base | 30 | 190.5 | 3.51 | 0.0000 |
-| HT-301_v2.0_amendment.pdf | amendment | 32 | 142.3 | 2.39 | 0.0000 |
-| HT-402_v1.0.pdf | base | 26 | 177.7 | 2.09 | 0.0000 |
-| HT-402_v2.0_amendment.pdf | amendment | 28 | 116.5 | 2.21 | 0.0000 |
-| HT-501_v1.0.pdf | base | 26 | 102.5 | 1.96 | 0.0000 |
-| HT-501_v2.0_amendment.pdf | amendment | 28 | 113.8 | 2.06 | 0.0000 |
-| HT-601_v1.0.pdf | base | 26 | 103.8 | 2.04 | 0.0000 |
-| HT-601_v2.0_amendment.pdf | amendment | 28 | 120.4 | 2.17 | 0.0000 |
+| HT-301_v1.0.pdf | base | 30 | 217.2 | 3.57 | 0.0000 |
+| HT-301_v2.0_amendment.pdf | amendment | 32 | 146.0 | 2.53 | 0.0000 |
+| HT-402_v1.0.pdf | base | 26 | 237.3 | 3.80 | 0.0000 |
+| HT-402_v2.0_amendment.pdf | amendment | 28 | 154.8 | 2.16 | 0.0000 |
+| HT-501_v1.0.pdf | base | 26 | 113.4 | 1.98 | 0.0000 |
+| HT-501_v2.0_amendment.pdf | amendment | 28 | 122.3 | 2.11 | 0.0000 |
+| HT-601_v1.0.pdf | base | 26 | 121.0 | 2.09 | 0.0000 |
+| HT-601_v2.0_amendment.pdf | amendment | 28 | 196.0 | 4.01 | 0.0000 |
 
 ## 6. What these numbers mean and what they do not
 
