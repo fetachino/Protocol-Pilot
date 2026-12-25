@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T18:34:27.785974Z",
+  "generated_at": "2026-12-25T03:22:43.602929Z",
   "dataset": {
     "documents": 8,
     "base_protocols": 4,
@@ -423,9 +423,9 @@
     }
   ],
   "latency_ms": {
-    "median": 120.36,
-    "p95": 190.48,
-    "mean": 133.42
+    "median": 154.77,
+    "p95": 237.31,
+    "mean": 163.49
   },
   "cost": {
     "total_usd": 0.0,
@@ -433,10 +433,10 @@
     "mode": "offline deterministic (no paid LLM calls)"
   },
   "tests": {
-    "passed": 78,
+    "passed": 79,
     "failed": 0,
     "skipped": 2,
-    "total": 78,
+    "total": 79,
     "pass_rate": 1.0,
     "coverage": 0.9429,
     "coverage_scope": "Backend Python app, measured by pytest-cov.",
@@ -450,10 +450,10 @@
       "note": "pytest with pytest-cov on the backend test suite. Skipped tests are PostgreSQL and pgvector checks that run in the CI Postgres job."
     },
     "frontend": {
-      "passed": 17,
+      "passed": 18,
       "failed": 0,
       "skipped": 0,
-      "total": 17,
+      "total": 18,
       "pass_rate": 1.0,
       "suites": 10,
       "note": "Vitest + Testing Library on the frontend."
@@ -466,8 +466,8 @@
       "protocol_number": "HT-301",
       "kind": "base",
       "rules": 30,
-      "ingestion_ms": 190.48,
-      "extraction_ms": 3.51,
+      "ingestion_ms": 217.21,
+      "extraction_ms": 3.57,
       "tokens": 0,
       "cost_usd": 0.0
     },
@@ -476,8 +476,8 @@
       "protocol_number": "HT-301",
       "kind": "amendment",
       "rules": 32,
-      "ingestion_ms": 142.31,
-      "extraction_ms": 2.39,
+      "ingestion_ms": 145.96,
+      "extraction_ms": 2.53,
       "tokens": 0,
       "cost_usd": 0.0,
       "changes": {
@@ -491,8 +491,8 @@
       "protocol_number": "HT-402",
       "kind": "base",
       "rules": 26,
-      "ingestion_ms": 177.74,
-      "extraction_ms": 2.09,
+      "ingestion_ms": 237.31,
+      "extraction_ms": 3.8,
       "tokens": 0,
       "cost_usd": 0.0
     },
@@ -501,8 +501,8 @@
       "protocol_number": "HT-402",
       "kind": "amendment",
       "rules": 28,
-      "ingestion_ms": 116.45,
-      "extraction_ms": 2.21,
+      "ingestion_ms": 154.77,
+      "extraction_ms": 2.16,
       "tokens": 0,
       "cost_usd": 0.0,
       "changes": {
@@ -516,8 +516,8 @@
       "protocol_number": "HT-501",
       "kind": "base",
       "rules": 26,
-      "ingestion_ms": 102.47,
-      "extraction_ms": 1.96,
+      "ingestion_ms": 113.42,
+      "extraction_ms": 1.98,
       "tokens": 0,
       "cost_usd": 0.0
     },
@@ -526,8 +526,8 @@
       "protocol_number": "HT-501",
       "kind": "amendment",
       "rules": 28,
-      "ingestion_ms": 113.75,
-      "extraction_ms": 2.06,
+      "ingestion_ms": 122.33,
+      "extraction_ms": 2.11,
       "tokens": 0,
       "cost_usd": 0.0,
       "changes": {
@@ -541,8 +541,8 @@
       "protocol_number": "HT-601",
       "kind": "base",
       "rules": 26,
-      "ingestion_ms": 103.78,
-      "extraction_ms": 2.04,
+      "ingestion_ms": 120.96,
+      "extraction_ms": 2.09,
       "tokens": 0,
       "cost_usd": 0.0
     },
@@ -551,8 +551,8 @@
       "protocol_number": "HT-601",
       "kind": "amendment",
       "rules": 28,
-      "ingestion_ms": 120.36,
-      "extraction_ms": 2.17,
+      "ingestion_ms": 195.99,
+      "extraction_ms": 4.01,
       "tokens": 0,
       "cost_usd": 0.0,
       "changes": {

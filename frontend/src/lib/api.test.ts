@@ -77,6 +77,43 @@ describe("api client fallback and errors", () => {
     });
   });
 
+  it("waits long enough for a sleeping free API to wake up", async () => {
+    vi.useFakeTimers();
+    try {
+      let capturedSignal: AbortSignal | undefined;
+      const fetchMock = vi.fn((_url: string, init?: RequestInit) => {
+        capturedSignal = init?.signal ?? undefined;
+        return new Promise<Response>((resolve) => {
+          init?.signal?.addEventListener("abort", () => resolve(jsonResponse({}, 499)));
+          window.setTimeout(
+            () =>
+              resolve(
+                jsonResponse({
+                  status: "ok",
+                  app: "ProtocolPilot API",
+                  version: "1.0.0",
+                  database: "postgresql",
+                  queue: "redis",
+                  llm_provider: "offline",
+                  vector_store: "pgvector",
+                }),
+              ),
+            55000,
+          );
+        });
+      });
+      vi.stubGlobal("fetch", fetchMock);
+      const pending = getHealth();
+      await vi.advanceTimersByTimeAsync(16000);
+      expect(capturedSignal?.aborted).toBe(false);
+      await vi.advanceTimersByTimeAsync(40000);
+      const health = await pending;
+      expect(health.status).toBe("ok");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("joins validation error messages", async () => {
     const fetchMock = vi
       .fn()
