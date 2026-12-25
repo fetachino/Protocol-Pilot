@@ -76,6 +76,9 @@ export default function Shell({ children }: { children: ReactNode }) {
     let cancelled = false;
     let attempt = 0;
     let timer: number | undefined;
+    const wakeTimer = window.setTimeout(() => {
+      if (!cancelled) setWaking(true);
+    }, 0);
 
     async function probe(): Promise<void> {
       if (cancelled) return;
@@ -83,15 +86,16 @@ export default function Shell({ children }: { children: ReactNode }) {
         schedule();
         return;
       }
-      setWaking(true);
       try {
         await getHealth();
       } catch {
-        // Keep the snapshot banner and try again below.
-      } finally {
-        setWaking(false);
+        // Keep retrying below.
       }
-      if (cancelled || getApiSource() === "live") return;
+      if (cancelled) return;
+      if (getApiSource() === "live") {
+        setWaking(false);
+        return;
+      }
       attempt += 1;
       schedule();
     }
@@ -119,6 +123,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       cancelled = true;
+      window.clearTimeout(wakeTimer);
       window.clearTimeout(timer);
       window.removeEventListener("online", onOnline);
       document.removeEventListener("visibilitychange", onVisible);
@@ -137,9 +142,8 @@ export default function Shell({ children }: { children: ReactNode }) {
       await getHealth();
     } catch {
       // The automatic retry loop keeps trying after a manual attempt fails.
-    } finally {
-      setWaking(false);
     }
+    if (getApiSource() === "live") setWaking(false);
   }
 
   useEffect(() => {
@@ -198,7 +202,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       : waking
         ? "Waking API"
         : source === "snapshot"
-          ? "Snapshot mode"
+          ? "Reconnecting API"
           : "Checking API";
 
   return (
@@ -316,8 +320,8 @@ export default function Shell({ children }: { children: ReactNode }) {
           <div className="snapshot-bar" role="status">
             <span className="snapshot-bar-dot" aria-hidden="true" />
             <span>
-              <strong>Snapshot mode.</strong> The live API is not answering yet, so you are seeing bundled
-              synthetic data. Uploads and edits stay read-only. The app retries automatically.
+              <strong>Reconnecting to the live API.</strong> You are seeing bundled synthetic data while
+              the app retries automatically. Uploads and edits stay read-only.
             </span>
             <button type="button" className="snapshot-bar-action" onClick={() => void retryNow()}>
               Try now

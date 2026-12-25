@@ -244,7 +244,7 @@ def main() -> int:
         opage.goto(f"{BASE}/", wait_until="domcontentloaded")
         expect(opage.locator(".snapshot-bar")).to_be_visible(timeout=15000)
         expect(opage.locator(".protocol-card")).to_have_count(4)
-        expect(opage.locator(".api-pill")).to_contain_text("Snapshot mode")
+        expect(opage.locator(".api-pill")).to_contain_text("Waking API")
         opage.locator(".protocol-card").first.click()
         opage.wait_for_url(re.compile(r"/protocols/\d+/$"))
         expect(opage.locator("h1.workspace-title")).to_be_visible(timeout=15000)
