@@ -10,10 +10,10 @@ All data is synthetic. Every number below comes from a real local run or a CI ru
 | Repo hygiene (no env files, no secrets) | CI job `Repo hygiene` | Pass |
 | Backend tests with coverage | CI job `Backend tests and coverage` | 61 passed, 2 skipped on SQLite, 94.3% coverage |
 | PostgreSQL + pgvector tests | CI job `Postgres + pgvector tests` | Runs the full suite on `pgvector/pgvector:pg16` with no skips |
-| Frontend lint, unit tests, build | CI job `Frontend tests and build` | ESLint clean, 18 tests passed, 66 static pages built |
+| Frontend lint, unit tests, build | CI job `Frontend tests and build` | ESLint clean, 22 tests passed, 66 static pages built |
 | Evaluation accuracy gate | CI job `Evaluation accuracy gate` | Fails below 95% for eligibility, citations, visits, or amendment F1 |
 | Browser smoke test | CI job `Browser smoke test` | Runs the Playwright flow against a live API and static frontend |
-| Combined test pass rate | `backend/scripts/run_eval.py` | 79 of 79 executed tests passed (61 backend + 18 frontend) |
+| Combined test pass rate | `backend/scripts/run_eval.py` | 83 of 83 executed tests passed (61 backend + 22 frontend) |
 
 The two skipped backend tests are PostgreSQL-only checks. They are skipped on
 SQLite by design and run in the Postgres CI job.
@@ -42,7 +42,7 @@ Compose, Render, and Kubernetes manifests.
 10. The agents page shows 6 roster cards and the stored transcript.
 11. The about page shows the exact stack, tools used (including MCP), evaluation table, seven docs, and video card.
 12. Mobile layouts at 390 px do not overflow on home, workspace, or patients.
-13. When the API is blocked, reads fall back to the synthetic snapshot with a clear banner.
+13. When the API is blocked, reads fall back to the synthetic snapshot with a clear banner. When the API answers again, the page retries and switches back to live data without a reload.
 
 Local result: all 13 steps passed, 0 page errors, 0 console errors.
 Screenshots from the run are saved in `demo/raw/screens/` (not tracked).
@@ -71,10 +71,11 @@ Screenshots from the run are saved in `demo/raw/screens/` (not tracked).
 | Render blueprint had a paid-only worker and no PORT support | Deployment review | Blueprint now creates the API, Postgres 16, and Key Value on free plans; Docker CMD uses `${PORT:-8000}` and PostgreSQL URLs normalize to psycopg 3 | `render.yaml`, `backend/Dockerfile`, `backend/app/db.py` |
 | Live backend ran through a temporary tunnel and free Render Postgres expires after 30 days | Deployment review | Deployed the API and Key Value on Render free with Neon free Postgres; `render.yaml` now keeps `DATABASE_URL` in the Render dashboard and an infra test checks that no database or secret is hardcoded | `render.yaml`, `backend/tests/test_infra_assets.py`, `README.md`, `infra/README.md` |
 | Free Render API sleeps after idle time, so the old 15 second read timeout showed snapshot mode before the API could wake | Deployment review | Read timeout raised to 75 seconds, write timeouts raised to match wake-up time, and the shell shows a "Waking the live API" notice after 3 seconds; added a Vitest test for a 55 second wake-up | `frontend/src/lib/api.ts`, `frontend/src/components/Shell.tsx`, `frontend/src/lib/api.test.ts` |
+| Snapshot mode stayed on screen forever after one failed health check, even after the free API woke up. A page loaded while the API was asleep could show "live API is not reachable" until a manual reload. The About page still mentioned a temporary tunnel. | User report and browser check | The shell retries the health check with growing pauses, rechecks when the tab comes back online or visible, and switches pages back to live data when the API answers. Gateway errors (502, 503, 504) use the snapshot fallback too. Reconnect tests, a manual "Try now" button, and the browser smoke test cover the recovery. Stale tunnel text was replaced with the Render and Neon setup. | `frontend/src/lib/api.ts`, `frontend/src/components/Shell.tsx`, `frontend/src/lib/useApiReconnect.ts`, `frontend/src/app/about/page.tsx`, `demo/ui_smoke.py` |
 | Old project name appeared in early commits | Name review | Verified all current files use ProtocolPilot and added a brand-name test | `test_brand_name_is_consistent` |
 
 QA also reviewed the OCR, demo session, extractor, MCP, and documentation
-changes. The latest full run of `backend/scripts/run_eval.py` passed all 78
+changes. The latest full run of `backend/scripts/run_eval.py` passed all 83
 executed tests with 94.3% backend coverage.
 
 ## 4. Known limits
@@ -88,7 +89,8 @@ executed tests with 94.3% backend coverage.
   MFA, and rate limits are in memory per API process.
 - The browser smoke test runs on every pull request, but it uses a local
   SQLite database, not the deployed backend. Automated checks run in Chromium.
-- The public static site can only show read-only snapshot data when the API is
-  unreachable. Writes always need the API and never pretend to save.
+- The public static site shows read-only snapshot data while the API is asleep or
+  unreachable and keeps retrying in the background. Writes always need the API
+  and never pretend to save.
 - OCR is read with Tesseract and OCR pages are recorded, but OCR output still
   needs human review for clinical documents.

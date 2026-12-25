@@ -20,8 +20,8 @@ disagreement, a fix, and a compliance flag.
 | Citation accuracy | **100.0%** (224 of 224 rules) |
 | Visit schedule accuracy | **100.0%** (48 of 48 visits) |
 | Amendment change detection F1 | **100.0%** (exact set match 100.0%) |
-| Tests | **79 of 79 passed** (61 backend + 18 frontend; 94.3% backend coverage) |
-| Median document latency | **154.8 ms** per document |
+| Tests | **83 of 83 passed** (61 backend + 22 frontend; 94.3% backend coverage) |
+| Median document latency | **85.9 ms** per document |
 | Cost per document | **$0.0000** (offline mode, 0 tokens) |
 
 ## Problem
@@ -313,14 +313,14 @@ structured checks, visits, and amendment changes.
 | Visit schedule accuracy | **100.0%** (all 48 visits match) | 90% or higher | Pass |
 | Amendment change detection F1 | **100.0%** (exact set match 100.0%, 30 true positives) | 90% or higher | Pass |
 | Amendment changes found | HT-301: 8, HT-402: 7, HT-501: 7, HT-601: 8 | Labeled counts | Pass |
-| Test pass rate | **100.0%** (79 of 79 executed tests) | 100% | Pass |
+| Test pass rate | **100.0%** (83 of 83 executed tests) | 100% | Pass |
 | Test coverage (backend) | **94.3%** | 80% or higher | Pass |
-| Median document latency | **154.8 ms** per document | Under 3000 ms | Pass |
-| P95 document latency | **237.3 ms** | Tracked | Info |
+| Median document latency | **85.9 ms** per document | Under 3000 ms | Pass |
+| P95 document latency | **208.9 ms** | Tracked | Info |
 | Cost per document | **$0.0000** (0 tokens, offline mode) | $0.00 offline | Info |
 
-**Tests:** 79 of 79 executed tests passed: 61 backend tests (2 PostgreSQL-only
-tests are skipped on SQLite and run in the Postgres CI job) and 18 frontend
+**Tests:** 83 of 83 executed tests passed: 61 backend tests (2 PostgreSQL-only
+tests are skipped on SQLite and run in the Postgres CI job) and 22 frontend
 Vitest tests. Coverage is measured on the backend Python app by pytest-cov.
 
 **What these numbers mean:** This is a small, clean synthetic benchmark. It
@@ -491,9 +491,10 @@ reproduce the evaluation with no keys and $0.00 cost.
 - **Queue:** Render Key Value free instance (Redis-compatible) for event logs.
 
 The Render web service sleeps after idle time, so the first request can take
-about 50 seconds. The Pages site shows a read-only snapshot banner for reads
-while the API is waking up or unreachable; writes stay disabled until the API
-answers.
+about 50 seconds. The Pages site shows a read-only snapshot while the API is
+waking up or unreachable. It keeps retrying in the background, checks again
+when the tab comes back online or visible, and loads live data again as soon as
+the API answers. Writes stay disabled until then.
 
 ### Backend hosting setup
 
@@ -544,8 +545,9 @@ These cloud and cluster files are deployment references and contain no secrets.
   deployment should add an identity provider and shared rate limiting.
 - **Free hosting cold starts.** The Render free web service sleeps after idle
   time, so the first request can take about 50 seconds. Neon free Postgres also
-  wakes from idle. The frontend falls back to a read-only snapshot while the API
-  is unavailable and never pretends a write succeeded.
+  wakes from idle. The frontend shows a read-only snapshot while the API is
+  unavailable, retries in the background, and loads live data again when the API
+  answers. It never pretends a write succeeded.
 - **LLM providers are wired but off by default.** The default demo uses the
   deterministic offline extractor and template messages, so tokens are 0 and cost
   is $0.00. All four provider adapters are covered by mocked tests. Real provider

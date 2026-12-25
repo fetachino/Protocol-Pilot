@@ -16,6 +16,7 @@ import {
 import { AGENT_META, AGENT_ORDER, SAMPLE_FILES, agentMeta } from "@/lib/agents";
 import { formatMs, formatPercent, formatUsd, pluralize } from "@/lib/format";
 import type { AgentMessage, DashboardData } from "@/lib/types";
+import { useApiReconnect } from "@/lib/useApiReconnect";
 
 const PREVIEW_KINDS = ["disagreement", "fix", "approval"];
 
@@ -74,6 +75,11 @@ export default function DashboardPage() {
       cancelled = true;
     };
   }, []);
+
+  // If the page first loaded snapshot data, load the live data when the API wakes.
+  useApiReconnect(() => {
+    void refreshDashboard();
+  });
 
   const stats = dashboard?.stats;
   const evaluation = dashboard?.evaluation;

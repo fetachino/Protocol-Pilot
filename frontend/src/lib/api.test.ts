@@ -7,6 +7,8 @@ import {
   getDashboard,
   getHealth,
   getProtocol,
+  retryDelayMs,
+  subscribeApiReconnect,
   uploadProtocol,
 } from "./api";
 
@@ -48,6 +50,42 @@ describe("api client fallback and errors", () => {
       message: expect.stringContaining("this change was not saved"),
     });
     await expect(askQuestion(1, "What is the HbA1c range?")).rejects.toBeInstanceOf(ApiError);
+  });
+
+  it("uses the snapshot when a waking server returns a gateway error", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({ detail: "Bad gateway" }, 503)));
+    const dashboard = await getDashboard();
+    expect(dashboard.stats.protocols).toBeGreaterThanOrEqual(4);
+    expect(getApiSource()).toBe("snapshot");
+  });
+
+  it("tells listeners when the live API comes back after snapshot mode", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    await getDashboard();
+    expect(getApiSource()).toBe("snapshot");
+
+    const onReconnect = vi.fn();
+    const unsubscribe = subscribeApiReconnect(onReconnect);
+    try {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({ status: "ok" })));
+      await getHealth();
+      expect(getApiSource()).toBe("live");
+      expect(onReconnect).toHaveBeenCalledTimes(1);
+
+      await getHealth();
+      expect(onReconnect).toHaveBeenCalledTimes(1);
+    } finally {
+      unsubscribe();
+    }
+  });
+
+  it("backs off gently while retrying a sleeping API", () => {
+    expect(retryDelayMs(0)).toBe(2000);
+    expect(retryDelayMs(1)).toBe(5000);
+    expect(retryDelayMs(2)).toBe(10000);
+    expect(retryDelayMs(3)).toBe(20000);
+    expect(retryDelayMs(4)).toBe(30000);
+    expect(retryDelayMs(50)).toBe(30000);
   });
 
   it("uses live data and marks the source as live", async () => {

@@ -10,6 +10,7 @@ import { API_BASE, assetUrl, getEvaluation, getHealth, getMetrics } from "@/lib/
 import { AGENT_ORDER, REPO_URL, agentMeta } from "@/lib/agents";
 import { formatMs, formatPercent, formatUsd } from "@/lib/format";
 import type { EvaluationReport, HealthPayload, MetricsPayload } from "@/lib/types";
+import { useApiReconnect } from "@/lib/useApiReconnect";
 
 const PALETTE = [
   { name: "Forest Ink", hex: "#132019" },
@@ -82,7 +83,7 @@ const BRAND_STACK = [
     number: "07",
     title: "PostgreSQL, Docker, Kubernetes, GitHub Actions",
     items: [
-      "PostgreSQL 16 with pgvector 384-dimension vectors; Redis list queue for events; worker process.",
+      "PostgreSQL with pgvector (16 locally, 18 on Neon) and 384-dimension vectors; Render Key Value for the Redis-compatible event queue; worker process.",
       "Dockerfiles for API and web, docker-compose, and Kubernetes manifests in infra/k8s.",
       "GitHub Actions runs hygiene, backend tests, frontend lint/test/build, and a pgvector job. Pages hosts the static frontend.",
     ],
@@ -155,10 +156,10 @@ const LIMITATIONS = [
   "Synthetic data only. No real patient data, no PHI, and no clinical use.",
   "The offline extractor uses deterministic rules over clear section headings. It handles several heading and marker styles plus OCR pages, but unusual sponsor layouts still need layout tuning and LLM extraction checks.",
   "Demo login uses two synthetic accounts and signed tokens, not SSO or MFA. Rate limits are in memory per API process, so a multi-replica deployment needs shared limits and an identity provider.",
-  "The public static site falls back to a read-only snapshot if the API is unreachable. Writes need the live API.",
+  "If the live API is asleep or offline, the public site shows bundled synthetic data read-only and retries in the background until the API answers. Writes need the live API.",
   "LLM provider adapters are tested with mocked clients but off in the default demo, so reported cost is $0.00 and token counts are zero. Real provider calls need your own API keys.",
   "Uploads are processed inside the API request (20 MB cap). The Redis worker handles event logs, not bulk ingestion.",
-  "The public API runs on a temporary tunnel, and cloud manifests are reference assets because paid AWS, Databricks, and Render accounts are not provisioned in this demo.",
+  "The public API runs on a Render free web service with a Neon free Postgres database. Free instances sleep after idle time, so the first request can take about 50 seconds. AWS, Databricks, and Kubernetes manifests are reference assets because paid cloud accounts are not provisioned in this demo.",
   "Scores come from a small labeled set of 8 synthetic PDFs and 12 synthetic patients. Treat them as a smoke test, not clinical validation.",
   "Automated browser checks run in Chromium; Safari and Firefox were not run in CI.",
 ];
@@ -168,6 +169,12 @@ export default function AboutPage() {
   const [metrics, setMetrics] = useState<MetricsPayload | null>(null);
   const [health, setHealth] = useState<HealthPayload | null>(null);
   const [loadNote, setLoadNote] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  // If the page first loaded snapshot data, load live data when the API wakes.
+  useApiReconnect(() => {
+    setReloadTick((tick) => tick + 1);
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -177,6 +184,7 @@ export default function AboutPage() {
         setEvaluation(evalData);
         setMetrics(metricsData);
         setHealth(healthData);
+        setLoadNote(null);
       })
       .catch((error: unknown) => {
         if (!cancelled) {
@@ -186,7 +194,7 @@ export default function AboutPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadTick]);
 
   const evalAvailable = Boolean(evaluation && !evaluation.available);
   const tests = evaluation?.tests;
@@ -538,7 +546,7 @@ export default function AboutPage() {
               <strong>Local:</strong> SQLite + local disk
             </span>
             <span className="mini-chip">
-              <strong>Production:</strong> PostgreSQL 16 + pgvector + Redis
+              <strong>Production:</strong> PostgreSQL 18 (Neon) + pgvector + Render Key Value
             </span>
             <span className="mini-chip">
               <strong>Files:</strong> S3 adapter or local disk
@@ -668,8 +676,8 @@ export default function AboutPage() {
           </span>
         </div>
         <p style={{ margin: "12px 0 0", color: "rgba(244,238,225,0.66)", fontSize: "0.82rem" }}>
-          The live app checks the API on load. If the API is down, it shows a snapshot banner and serves
-          bundled synthetic data read-only.
+          The live app checks the API on load. If the API is asleep or down, it shows bundled synthetic
+          data read-only and keeps retrying until the live API answers.
         </p>
       </section>
     </div>

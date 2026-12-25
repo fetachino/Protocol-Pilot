@@ -57,6 +57,7 @@ import type {
   Rule,
   RuleType,
 } from "@/lib/types";
+import { useApiReconnect } from "@/lib/useApiReconnect";
 
 type TabKey =
   | "overview"
@@ -183,6 +184,11 @@ export default function Workspace({ protocolId }: { protocolId: number }) {
       cancelled = true;
     };
   }, [protocolId]);
+
+  // If the workspace first loaded snapshot data, load live data when the API wakes.
+  useApiReconnect(() => {
+    void loadAll();
+  });
 
   const openReviews = useMemo(() => {
     if (!protocol) return [];
