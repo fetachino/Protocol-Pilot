@@ -53,8 +53,10 @@ flowchart LR
 - The UI calls the FastAPI backend with `NEXT_PUBLIC_API_BASE`.
 - A demo session card starts a Coordinator session and lets the user switch to
   the Reviewer role. The bearer token is stored in browser storage.
-- If the public demo API is asleep, the UI shows a clear offline banner and
-  keeps the last snapshot visible. It never pretends to be live.
+- If the public demo API is asleep, the UI shows a clear banner and keeps the
+  bundled snapshot visible. It retries the health check with growing pauses,
+  checks again when the tab comes back online or visible, and loads live data
+  again as soon as the API answers. It never pretends to be live.
 
 ### 3.2 Backend API
 
@@ -355,8 +357,8 @@ browser checks and demo recording, edge-tts for narration, and ffmpeg for video.
 | No REDIS_URL | Audit events are logged inline in the API process. Uploads always run inline in the API request. |
 | No LLM key | Use the offline deterministic extractor and template messages |
 | PDF has no text layer | Run Tesseract OCR on textless pages. If OCR is missing or still returns no text, return 422 with a clear message |
-| Backend offline in UI | Show banner and last snapshot; disable writes |
-| Free API sleeps or API host changes | Pages shows the read-only snapshot; update `NEXT_PUBLIC_API_BASE` and rebuild frontend if the API URL changes |
+| Backend offline in UI | Show banner and bundled snapshot; disable writes; keep retrying until the API answers |
+| Free API sleeps or API host changes | Pages shows the read-only snapshot and retries; update `NEXT_PUBLIC_API_BASE` and rebuild frontend if the API URL changes |
 | LLM call fails | Log the error, keep the deterministic result, mark provider unused |
 
 ## 10. Architecture decisions
