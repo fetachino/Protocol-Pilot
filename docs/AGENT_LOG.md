@@ -9,7 +9,7 @@ This file is generated from real seeded demo runs in a throwaway database and
 from the real GitHub pull request, review, and issue history. To rebuild it:
 `cd backend` then `python scripts/export_agent_log.py`.
 
-Generated: 2026-12-25 03:15 UTC
+Generated: 2026-12-25 03:29 UTC
 
 > All data here is synthetic. No real patient data is used.
 
@@ -59,6 +59,8 @@ had to pass before merge.
 | #21 | `agent/backend` | feat: OCR, demo roles, MCP server, Render blueprint, and README updates | 2026-12-24 18:39 UTC | 2026-12-24 18:44 UTC | [PR #21](https://github.com/fetachino/Protocol-Pilot/pull/21) |
 | #22 | `agent/architect` | docs: refresh live backend link and agent log | 2026-12-24 18:52 UTC | 2026-12-24 18:55 UTC | [PR #22](https://github.com/fetachino/Protocol-Pilot/pull/22) |
 | #24 | `agent/infra` | fix(deploy): deploy Render API with Neon Postgres and update live links | 2026-12-25 03:04 UTC | 2026-12-25 03:07 UTC | [PR #24](https://github.com/fetachino/Protocol-Pilot/pull/24) |
+| #25 | `agent/architect` | docs: regenerate agent log with Render and Neon deployment history | 2026-12-25 03:16 UTC | 2026-12-25 03:18 UTC | [PR #25](https://github.com/fetachino/Protocol-Pilot/pull/25) |
+| #26 | `agent/frontend` | fix(frontend): wait for a sleeping free API and show a waking notice | 2026-12-25 03:25 UTC | 2026-12-25 03:28 UTC | [PR #26](https://github.com/fetachino/Protocol-Pilot/pull/26) |
 
 ### QA review comments
 
@@ -268,6 +270,34 @@ Checked the diff for render.yaml, backend/tests/test_infra_assets.py, README.md,
 All six CI jobs pass: repo hygiene, backend tests, Postgres + pgvector tests, frontend build/tests, evaluation gate, and browser smoke test.
 
 Follow-up after merge: run a manual Render Blueprint sync to remove the old protocolpilot-db resource, confirm the API service still keeps the Neon DATABASE_URL, recheck /health, then regenerate docs/AGENT_LOG.md with PR #24 and issue #23 in the history.
+
+**PR #25 · fetachino · 2026-12-25T03:16:11Z**
+
+QA review: approved for merge.
+
+Docs-only update to docs/AGENT_LOG.md.
+
+- Regenerated from the real seeded demo runs and the GitHub CLI history.
+- Adds merged PR #22 and PR #24 and the clean QA review for the Render + Neon deployment.
+- Diff is 28 inserted lines and 1 timestamp change. No app code, workflow, or secret changes.
+- No control characters or secret values in the file.
+
+Safe to merge after CI passes.
+
+**PR #26 · fetachino · 2026-12-25T03:28:56Z**
+
+QA review: approved for merge.
+
+Checked the diff for frontend/src/lib/api.ts, frontend/src/components/Shell.tsx, frontend/src/lib/api.test.ts, README.md, docs/QA_REPORT.md, docs/EVALUATION.md, docs/eval_results.json, and backend/data/eval/latest.json.
+
+- Read timeout is 75 seconds so the first request can wait for a sleeping Render free instance instead of dropping into snapshot mode after 15 seconds.
+- Write timeouts cover wake-up time plus the work: upload and reset 120 seconds, screening and huddle 90 seconds.
+- The shell shows a Waking API pill and a notice after 3 seconds only while the first health check is pending and the source is not live. Snapshot mode still wins when the API really is offline.
+- New Vitest test proves the request is not aborted at 16 seconds and resolves after a 55 second wake-up.
+- Evaluation files are regenerated from a real local run: 79 of 79 tests, 94.3% coverage, all accuracy gates 100%.
+- Live write path checked from the Pages origin to the Render API: demo login 200 and screening 200 with 12 results. The live demo was reset to the seeded state afterward (4 protocols, 2 open reviews).
+
+All six CI jobs pass. Safe to merge.
 
 ## 4. Tickets (GitHub Issues used like Jira)
 
