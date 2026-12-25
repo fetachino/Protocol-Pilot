@@ -1,7 +1,8 @@
 # ProtocolPilot Render Blueprint for the permanent FastAPI backend.
-# It creates the API, PostgreSQL 16 with pgvector, and a Render Key Value
-# (Redis-compatible) instance. The frontend stays on GitHub Pages.
-# Secrets are created by Render, not stored in this file.
+# It creates the API web service and a Render Key Value (Redis-compatible)
+# instance on free plans. The PostgreSQL database lives on Neon free with
+# pgvector, and its connection string is set as DATABASE_URL in Render.
+# Secrets are entered in the Render dashboard, not stored in this file.
 services:
   - type: web
     name: protocolpilot-api
@@ -24,9 +25,7 @@ services:
       - key: CORS_ORIGINS
         value: https://fetachino.github.io
       - key: DATABASE_URL
-        fromDatabase:
-          name: protocolpilot-db
-          property: connectionString
+        sync: false
       - key: REDIS_URL
         fromService:
           type: keyvalue
@@ -37,8 +36,3 @@ services:
     name: protocolpilot-redis
     plan: free
     ipAllowList: []
-
-databases:
-  - name: protocolpilot-db
-    plan: free
-    postgresMajorVersion: "16"
