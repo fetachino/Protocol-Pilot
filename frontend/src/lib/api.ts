@@ -52,9 +52,11 @@ export function setStoredToken(token: string | null): void {
 export type ApiSource = "live" | "snapshot";
 
 type SourceListener = (source: ApiSource) => void;
+type ReconnectListener = () => void;
 
 let currentSource: ApiSource | null = null;
 const sourceListeners = new Set<SourceListener>();
+const reconnectListeners = new Set<ReconnectListener>();
 
 export function getApiSource(): ApiSource | null {
   return currentSource;
@@ -65,13 +67,31 @@ export function subscribeApiSource(listener: SourceListener): () => void {
   return () => sourceListeners.delete(listener);
 }
 
+// These listeners run only when the app switches from snapshot data back to
+// the live API. Pages use them to load live data again.
+export function subscribeApiReconnect(listener: ReconnectListener): () => void {
+  reconnectListeners.add(listener);
+  return () => reconnectListeners.delete(listener);
+}
+
 function setApiSource(next: ApiSource): void {
   if (currentSource === next) return;
+  const previous = currentSource;
   currentSource = next;
   sourceListeners.forEach((listener) => listener(next));
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent("pp-api-source", { detail: next }));
   }
+  if (previous === "snapshot" && next === "live") {
+    reconnectListeners.forEach((listener) => listener());
+  }
+}
+
+// Wait a little before each retry while a sleeping API wakes up.
+const RETRY_DELAYS_MS = [2000, 5000, 10000, 20000, 30000];
+
+export function retryDelayMs(attempt: number): number {
+  return RETRY_DELAYS_MS[Math.min(Math.max(attempt, 0), RETRY_DELAYS_MS.length - 1)];
 }
 
 export class ApiError extends Error {
@@ -154,15 +174,21 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   }
 }
 
-/** Read a live endpoint, or use the bundled snapshot when the network fails. */
+// A sleeping free server can fail before it wakes, or reply with a gateway error.
+const UNAVAILABLE_STATUSES = new Set([0, 408, 502, 503, 504]);
+
+function isApiUnavailable(error: unknown): boolean {
+  return error instanceof ApiError && UNAVAILABLE_STATUSES.has(error.status);
+}
+
+/** Read a live endpoint, or use the bundled snapshot when the API is unavailable. */
 async function read<T>(path: string, fallback?: () => T | undefined): Promise<T> {
   try {
     const data = await request<T>(path);
     setApiSource("live");
     return data;
   } catch (error) {
-    const isNetworkError = error instanceof ApiError && error.status === 0;
-    if (isNetworkError && fallback) {
+    if (isApiUnavailable(error) && fallback) {
       const value = fallback();
       if (value !== undefined) {
         setApiSource("snapshot");
@@ -180,7 +206,7 @@ async function write<T>(path: string, options: RequestOptions): Promise<T> {
     setApiSource("live");
     return data;
   } catch (error) {
-    if (error instanceof ApiError && error.status === 0) {
+    if (isApiUnavailable(error)) {
       throw new ApiError(
         "The live API is offline, so this change was not saved. The bundled snapshot is read-only. Start the backend or check NEXT_PUBLIC_API_BASE.",
         0,

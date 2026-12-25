@@ -468,6 +468,7 @@ blockquote {
 
 .snapshot-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   padding: 9px clamp(16px, 3vw, 32px);
@@ -487,6 +488,26 @@ blockquote {
   height: 9px;
   border-radius: 50%;
   background: var(--clay);
+}
+
+.snapshot-bar-action {
+  margin-left: auto;
+  padding: 4px 12px;
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.snapshot-bar-action:hover,
+.snapshot-bar-action:focus-visible {
+  color: var(--paper);
+  background: var(--ink);
 }
 
 .site-footer {

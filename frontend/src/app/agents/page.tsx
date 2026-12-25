@@ -9,6 +9,7 @@ import { getAgents, getProtocolRuns, getProtocols } from "@/lib/api";
 import { AGENT_ORDER, REPO_URL, agentMeta } from "@/lib/agents";
 import { formatMs, formatUsd, pluralize } from "@/lib/format";
 import type { AgentInfo, AgentRun, ProtocolSummary } from "@/lib/types";
+import { useApiReconnect } from "@/lib/useApiReconnect";
 
 const AGENT_DUTIES: Record<string, string[]> = {
   product_manager: [
@@ -75,6 +76,12 @@ export default function AgentsPage() {
   const [runs, setRuns] = useState<AgentRun[]>([]);
   const [selectedRunId, setSelectedRunId] = useState<number | null>(null);
   const [runsLoading, setRunsLoading] = useState(false);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  // If the page first loaded snapshot data, load live data when the API wakes.
+  useApiReconnect(() => {
+    setReloadTick((tick) => tick + 1);
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -102,7 +109,7 @@ export default function AgentsPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reloadTick]);
 
   useEffect(() => {
     if (selectedProtocolId === null) return;
@@ -131,7 +138,7 @@ export default function AgentsPage() {
     return () => {
       cancelled = true;
     };
-  }, [selectedProtocolId]);
+  }, [selectedProtocolId, reloadTick]);
 
   const orderedRoster = useMemo(() => {
     if (roster.length === 0) return [];

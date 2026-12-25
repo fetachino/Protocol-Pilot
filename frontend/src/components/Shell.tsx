@@ -11,12 +11,14 @@ import {
   getHealth,
   getStoredToken,
   loginDemoUser,
+  retryDelayMs,
   signOutDemoUser,
   subscribeApiSource,
   type ApiSource,
 } from "@/lib/api";
 import { REPO_URL } from "@/lib/agents";
 import type { DemoUser } from "@/lib/types";
+import { useApiReconnect } from "@/lib/useApiReconnect";
 
 import Logo from "./Logo";
 
@@ -38,6 +40,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const [demoUsers, setDemoUsers] = useState<DemoUser[]>([]);
   const [demoUser, setDemoUser] = useState<DemoUser | null>(null);
   const [switching, setSwitching] = useState(false);
+  const [sessionRetry, setSessionRetry] = useState(0);
 
   useEffect(() => {
     const unsubscribe = subscribeApiSource(setSource);
@@ -48,19 +51,96 @@ export default function Shell({ children }: { children: ReactNode }) {
     window.addEventListener("pp-api-source", onSource);
     // Ping the API once so the status badge tells the truth. If it takes more
     // than a few seconds, the free Render instance is probably waking up.
-    const wakeTimer = window.setTimeout(() => setWaking(true), 3000);
+    let cancelled = false;
+    const wakeTimer = window.setTimeout(() => {
+      if (!cancelled) setWaking(true);
+    }, 3000);
     getHealth()
       .catch(() => undefined)
       .finally(() => {
         window.clearTimeout(wakeTimer);
-        setWaking(false);
+        if (!cancelled) setWaking(false);
       });
     return () => {
+      cancelled = true;
       unsubscribe();
       window.removeEventListener("pp-api-source", onSource);
       window.clearTimeout(wakeTimer);
     };
   }, []);
+
+  // While the app is on snapshot data, try the health endpoint again and
+  // again. When the free API wakes up, the app switches back to live data.
+  useEffect(() => {
+    if (source !== "snapshot") return;
+    let cancelled = false;
+    let attempt = 0;
+    let timer: number | undefined;
+
+    async function probe(): Promise<void> {
+      if (cancelled) return;
+      if (document.visibilityState === "hidden") {
+        schedule();
+        return;
+      }
+      setWaking(true);
+      try {
+        await getHealth();
+      } catch {
+        // Keep the snapshot banner and try again below.
+      } finally {
+        setWaking(false);
+      }
+      if (cancelled || getApiSource() === "live") return;
+      attempt += 1;
+      schedule();
+    }
+
+    function schedule(): void {
+      if (cancelled) return;
+      timer = window.setTimeout(() => void probe(), retryDelayMs(attempt));
+    }
+
+    const onOnline = () => {
+      if (cancelled) return;
+      window.clearTimeout(timer);
+      attempt = 0;
+      void probe();
+    };
+    const onVisible = () => {
+      if (cancelled || document.visibilityState !== "visible") return;
+      window.clearTimeout(timer);
+      attempt = 0;
+      void probe();
+    };
+
+    schedule();
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [source]);
+
+  // If the page loaded while the API was asleep, try to start the demo
+  // session again once the live API answers.
+  useApiReconnect(() => {
+    setSessionRetry((tick) => tick + 1);
+  });
+
+  async function retryNow(): Promise<void> {
+    setWaking(true);
+    try {
+      await getHealth();
+    } catch {
+      // The automatic retry loop keeps trying after a manual attempt fails.
+    } finally {
+      setWaking(false);
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -97,7 +177,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [sessionRetry]);
 
   async function switchDemoUser(event: React.ChangeEvent<HTMLSelectElement>) {
     const key = event.target.value;
@@ -115,10 +195,10 @@ export default function Shell({ children }: { children: ReactNode }) {
   const statusLabel =
     source === "live"
       ? "Live API connected"
-      : source === "snapshot"
-        ? "Snapshot mode"
-        : waking
-          ? "Waking API"
+      : waking
+        ? "Waking API"
+        : source === "snapshot"
+          ? "Snapshot mode"
           : "Checking API";
 
   return (
@@ -223,21 +303,25 @@ export default function Shell({ children }: { children: ReactNode }) {
           </nav>
         </header>
 
-        {source === "snapshot" ? (
+        {source !== "live" && waking ? (
           <div className="snapshot-bar" role="status">
             <span className="snapshot-bar-dot" aria-hidden="true" />
             <span>
-              <strong>Snapshot mode.</strong> The live API is not reachable, so you are seeing bundled
-              synthetic data. Uploads and edits are read-only until the API is back.
+              <strong>Waking the live API.</strong> The free Render server sleeps after idle time, so the
+              first request can take about 50 seconds.{" "}
+              {source === "snapshot" ? "Bundled synthetic data is shown until it answers." : "Hang tight."}
             </span>
           </div>
-        ) : waking && source !== "live" ? (
+        ) : source === "snapshot" ? (
           <div className="snapshot-bar" role="status">
             <span className="snapshot-bar-dot" aria-hidden="true" />
             <span>
-              <strong>Waking the live API.</strong> The free Render server sleeps after idle time. The
-              first request can take about 50 seconds.
+              <strong>Snapshot mode.</strong> The live API is not answering yet, so you are seeing bundled
+              synthetic data. Uploads and edits stay read-only. The app retries automatically.
             </span>
+            <button type="button" className="snapshot-bar-action" onClick={() => void retryNow()}>
+              Try now
+            </button>
           </div>
         ) : null}
 
