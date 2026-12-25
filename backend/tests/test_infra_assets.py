@@ -53,7 +53,11 @@ def test_yaml_manifests_parse():
     render = yaml.safe_load((REPO_DIR / "render.yaml").read_text(encoding="utf-8"))
     names = {service["name"] for service in render["services"]}
     assert {"protocolpilot-api", "protocolpilot-redis"} <= names
-    assert render["databases"][0]["name"] == "protocolpilot-db"
+    assert "databases" not in render
+    api = next(service for service in render["services"] if service["name"] == "protocolpilot-api")
+    db_env = next(item for item in api["envVars"] if item["key"] == "DATABASE_URL")
+    assert db_env.get("sync") is False
+    assert "value" not in db_env and "fromDatabase" not in db_env
 
     docs = list(yaml.safe_load_all((REPO_DIR / "infra" / "k8s" / "protocolpilot.yaml").read_text(encoding="utf-8")))
     kinds = {doc["kind"] for doc in docs if doc}

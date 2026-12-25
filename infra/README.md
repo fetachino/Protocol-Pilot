@@ -39,6 +39,9 @@ CloudWatch log groups and alarms, and the Lambda event logger.
 
 ## Render
 
-`../render.yaml` is a Render Blueprint with the API, event worker, Redis,
-PostgreSQL, and a static frontend. Set `NEXT_PUBLIC_API_BASE` in Render after
-the API gets its public URL.
+`../render.yaml` is a Render Blueprint with the API web service and a Render Key
+Value instance on free plans. The PostgreSQL database is a Neon free project
+with pgvector; set its connection string as `DATABASE_URL` in the Render
+service environment variables. The frontend stays on GitHub Pages. Set the
+GitHub repository variable `NEXT_PUBLIC_API_BASE` to the Render API URL after
+the service is live.

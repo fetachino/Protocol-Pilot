@@ -59,17 +59,18 @@ one place:
 | **Live app** (GitHub Pages) | https://fetachino.github.io/Protocol-Pilot/ |
 | **Demo video** (MP4, 93 seconds) | https://fetachino.github.io/Protocol-Pilot/demo/protocolpilot-demo.mp4 |
 | Demo video in the repo | [`frontend/public/demo/protocolpilot-demo.mp4`](frontend/public/demo/protocolpilot-demo.mp4) |
-| **Public backend API** (temporary tunnel) | https://gazette-relax-lonely-vancouver.trycloudflare.com/health |
-| API interactive docs | https://gazette-relax-lonely-vancouver.trycloudflare.com/docs |
+| **Public backend API** (Render) | https://protocolpilot-api.onrender.com/health |
+| API interactive docs | https://protocolpilot-api.onrender.com/docs |
 | Example protocol workspace | https://fetachino.github.io/Protocol-Pilot/protocols/1/ |
 | Field guide (about, metrics, stack) | https://fetachino.github.io/Protocol-Pilot/about/ |
 | **GitHub repo** | https://github.com/fetachino/Protocol-Pilot |
 
-The frontend is hosted on GitHub Pages. The public backend runs on a temporary
-Cloudflare quick tunnel, so it may expire. When the backend is unreachable, the
-UI shows a read-only snapshot banner and never pretends a write was saved. See
-[Deployment](#deployment) for how to point the site at a permanent API with the
-included `render.yaml` blueprint.
+The frontend is hosted on GitHub Pages. The public backend runs on a Render free
+web service with a Neon free PostgreSQL database (pgvector) and a Render Key
+Value instance for the event queue. Render free instances sleep after idle time,
+so the first request can take about 50 seconds. When the backend is unreachable,
+the UI shows a read-only snapshot banner and never pretends a write was saved.
+See [Deployment](#deployment) for the hosting setup.
 
 ---
 
@@ -482,24 +483,32 @@ reproduce the evaluation with no keys and $0.00 cost.
 - **Frontend:** built and deployed to GitHub Pages by
   `.github/workflows/pages.yml`. The build uses the repository variable
   `NEXT_PUBLIC_API_BASE` for the backend URL.
-- **Backend:** FastAPI behind a temporary Cloudflare quick tunnel at
-  `https://gazette-relax-lonely-vancouver.trycloudflare.com`.
+- **Backend:** FastAPI on a Render free web service at
+  `https://protocolpilot-api.onrender.com`.
+- **Database:** Neon free PostgreSQL with pgvector. Render reads its connection
+  string from the `DATABASE_URL` environment variable set in the Render
+  dashboard; no secret is stored in this repo.
+- **Queue:** Render Key Value free instance (Redis-compatible) for event logs.
 
-The quick tunnel is not a permanent host and can expire. The Pages site stays
-online and shows a read-only snapshot banner for reads; writes are disabled
-until the API is reachable again.
+The Render web service sleeps after idle time, so the first request can take
+about 50 seconds. The Pages site shows a read-only snapshot banner for reads
+while the API is waking up or unreachable; writes stay disabled until the API
+answers.
 
-### Make the backend permanent
+### Backend hosting setup
 
-The repo includes a Render Blueprint at `render.yaml` with the FastAPI API,
-PostgreSQL 16 (with pgvector), and Render Key Value (Redis-compatible). The
-frontend stays on GitHub Pages. To use it:
+The repo includes a Render Blueprint at `render.yaml` with the FastAPI API and
+Render Key Value. The frontend stays on GitHub Pages. To recreate or move it:
 
 1. Create a new Render Blueprint from this repo on Render.
-2. After the API gets its public URL, set the GitHub repository variable
+2. Create a Neon free project and copy its PostgreSQL connection string.
+3. Set `DATABASE_URL` to that connection string in the Render API service
+   environment variables. The API creates the `vector` extension and tables on
+   start, then seeds the synthetic demo data.
+4. After the API gets its public URL, set the GitHub repository variable
    `gh variable set NEXT_PUBLIC_API_BASE --body "https://your-api.example.com"`.
-3. Rerun the Pages workflow `gh workflow run pages.yml --ref main`.
-4. Keep `CORS_ORIGINS` set to `https://fetachino.github.io` on the API service.
+5. Rerun the Pages workflow `gh workflow run pages.yml --ref main`.
+6. Keep `CORS_ORIGINS` set to `https://fetachino.github.io` on the API service.
 
 ### Other deployment references
 
@@ -533,10 +542,10 @@ These cloud and cluster files are deployment references and contain no secrets.
   per-IP rate limits. There is no SSO, MFA, or user database. Rate limits live in
   memory per API process, so multiple replicas need shared limits. A production
   deployment should add an identity provider and shared rate limiting.
-- **Live backend is temporary.** The public API runs through a cloudflared quick
-  tunnel, not a permanent cloud service. The frontend falls back to a read-only
-  snapshot if the API is unreachable and never pretends a write succeeded. Use
-  `render.yaml` or your own host for a durable API.
+- **Free hosting cold starts.** The Render free web service sleeps after idle
+  time, so the first request can take about 50 seconds. Neon free Postgres also
+  wakes from idle. The frontend falls back to a read-only snapshot while the API
+  is unavailable and never pretends a write succeeded.
 - **LLM providers are wired but off by default.** The default demo uses the
   deterministic offline extractor and template messages, so tokens are 0 and cost
   is $0.00. All four provider adapters are covered by mocked tests. Real provider
@@ -545,10 +554,9 @@ These cloud and cluster files are deployment references and contain no secrets.
   API request, with a 20 MB limit. The Redis worker handles event logs, not a
   bulk background ingestion queue.
 - **Reference infrastructure.** Docker Compose validates with
-  `docker compose config`; Kubernetes, AWS, Databricks, and Render files are
-  included as working reference assets. They were not deployed to paid cloud
-  accounts in this demo, so the public site uses GitHub Pages plus the temporary
-  tunnel.
+  `docker compose config`; the live API and queue run on Render free services
+  with Neon free Postgres. Kubernetes, AWS, and Databricks files are included as
+  working reference assets and were not deployed to paid cloud accounts.
 - **Browser support:** automated smoke tests run in Chrome (Chromium); Safari and
   Firefox were not tested in CI.
 
