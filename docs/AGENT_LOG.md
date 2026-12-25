@@ -9,7 +9,7 @@ This file is generated from real seeded demo runs in a throwaway database and
 from the real GitHub pull request, review, and issue history. To rebuild it:
 `cd backend` then `python scripts/export_agent_log.py`.
 
-Generated: 2026-12-25 03:29 UTC
+Generated: 2026-12-25 15:30 UTC
 
 > All data here is synthetic. No real patient data is used.
 
@@ -61,6 +61,8 @@ had to pass before merge.
 | #24 | `agent/infra` | fix(deploy): deploy Render API with Neon Postgres and update live links | 2026-12-25 03:04 UTC | 2026-12-25 03:07 UTC | [PR #24](https://github.com/fetachino/Protocol-Pilot/pull/24) |
 | #25 | `agent/architect` | docs: regenerate agent log with Render and Neon deployment history | 2026-12-25 03:16 UTC | 2026-12-25 03:18 UTC | [PR #25](https://github.com/fetachino/Protocol-Pilot/pull/25) |
 | #26 | `agent/frontend` | fix(frontend): wait for a sleeping free API and show a waking notice | 2026-12-25 03:25 UTC | 2026-12-25 03:28 UTC | [PR #26](https://github.com/fetachino/Protocol-Pilot/pull/26) |
+| #27 | `agent/architect` | docs: regenerate agent log with cold start fix history | 2026-12-25 03:29 UTC | 2026-12-25 03:32 UTC | [PR #27](https://github.com/fetachino/Protocol-Pilot/pull/27) |
+| #29 | `agent/frontend` | fix(frontend): recover from snapshot mode when the live API wakes | 2026-12-25 15:27 UTC | 2026-12-25 15:30 UTC | [PR #29](https://github.com/fetachino/Protocol-Pilot/pull/29) |
 
 ### QA review comments
 
@@ -299,6 +301,39 @@ Checked the diff for frontend/src/lib/api.ts, frontend/src/components/Shell.tsx,
 
 All six CI jobs pass. Safe to merge.
 
+**PR #27 · fetachino · 2026-12-25T03:30:08Z**
+
+QA review: approved for merge.
+
+Docs-only update to docs/AGENT_LOG.md.
+
+- Regenerated from the real seeded demo runs and the GitHub CLI history.
+- Adds merged PR #25 and PR #26 and their QA review comments.
+- Diff is 31 inserted lines and 1 timestamp change. No app code, workflow, or secret changes.
+- No control characters or secret values in the file.
+
+Safe to merge after CI passes.
+
+**PR #29 · fetachino · 2026-12-25T15:29:58Z**
+
+## QA Tester Agent review
+
+Checked the diff and the running app. The fix covers the real failure path:
+
+- A sleeping Render API can fail a request or return a 502/503/504 gateway error. Reads now fall back to the snapshot and the shell retries health with backoff instead of staying in snapshot mode forever.
+- The retry loop checks again on `online` and `visibilitychange`, and the snapshot banner has a "Try now" button.
+- When the API answers, the source switches back to `live`, the demo session starts again, and dashboard, workspace, agents, and about pages refresh their data without a page reload.
+- The About page no longer mentions a temporary tunnel.
+
+Verification:
+
+- All 6 CI checks pass: repo hygiene, backend tests, Postgres + pgvector tests, frontend tests and build, evaluation gate, and browser smoke.
+- Frontend tests: 22 passed.
+- Browser smoke test: all 13 steps passed, including the new offline snapshot to live recovery check.
+- Local browser check against the built static site confirmed recovery from snapshot mode to "LIVE API CONNECTED" after the API became available.
+
+QA approves this merge.
+
 ## 4. Tickets (GitHub Issues used like Jira)
 
 | Issue | Title | Labels | State | Link |
@@ -314,6 +349,7 @@ All six CI jobs pass. Safe to merge.
 | #9 | [PROTO-109] Create labeled evaluation data and report accuracy | priority:P0, agent:qa | CLOSED | [#9](https://github.com/fetachino/Protocol-Pilot/issues/9) |
 | #10 | [PROTO-110] Deploy publicly and publish the narrated demo | priority:P1, agent:architect | CLOSED | [#10](https://github.com/fetachino/Protocol-Pilot/issues/10) |
 | #23 | [PROTO-111] Deploy permanent Render backend with Neon Postgres | priority:P1, agent:backend | CLOSED | [#23](https://github.com/fetachino/Protocol-Pilot/issues/23) |
+| #28 | [PROTO-112] Keep the live site connected when the free API wakes up | priority:P1, agent:frontend | CLOSED | [#28](https://github.com/fetachino/Protocol-Pilot/issues/28) |
 
 ## 5. Agent messages from the seeded synthetic demo
 
